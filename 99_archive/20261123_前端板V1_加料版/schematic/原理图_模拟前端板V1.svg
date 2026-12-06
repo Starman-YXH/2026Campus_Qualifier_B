@@ -1,0 +1,417 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420.0mm" height="297.0mm" viewBox="0 0 420.0 297.0">
+<rect x="0" y="0" width="420.0" height="297.0" fill="#ffffff"/>
+<!-- 图框 -->
+<rect x="6" y="6" width="408.0" height="285.0" fill="none" stroke="#333" stroke-width="0.5"/>
+<rect x="8" y="8" width="404.0" height="281.0" fill="none" stroke="#999" stroke-width="0.2"/>
+<text x="14.00" y="17.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="4.6" fill="#0b2b4a" text-anchor="start" font-weight="bold">2026 电赛校赛 B 题 · 单相功率分析仪 · 模拟前端板 V1  原理图</text>
+<text x="14.00" y="21.60" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#555" text-anchor="start" font-weight="normal">Sheet 1/1    Rev.A    2026-11-23    Gerber 见 01_hardware/pcb/gerber/</text>
+<line x1="14.00" y1="23.00" x2="406.00" y2="23.00" stroke="#888" stroke-width="0.3" stroke-linecap="round"/>
+<text x="16.00" y="31.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="3.2" fill="#8a2b00" text-anchor="start" font-weight="bold">① 电压通道（隔离变压器副边 0.5~50V）</text>
+<rect x="16.00" y="36.00" width="9.00" height="26.00" fill="none" stroke="#111111" stroke-width="0.5"/>
+<circle cx="20.50" cy="40.00" r="1.10" fill="none" stroke="#111111" stroke-width="0.4"/>
+<circle cx="20.50" cy="50.00" r="1.10" fill="none" stroke="#111111" stroke-width="0.4"/>
+<text x="14.60" y="35.20" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.5" fill="#b00020" text-anchor="start" font-weight="bold">J1</text>
+<text x="20.50" y="64.50" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#111111" text-anchor="middle" font-weight="normal">V IN</text>
+<text x="20.50" y="67.20" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.0" fill="#111111" text-anchor="middle" font-weight="normal">0.5~50V</text>
+<line x1="25.00" y1="40.00" x2="32.00" y2="40.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="22.60" y="38.60" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.1" fill="#b00020" text-anchor="start" font-weight="normal">2</text>
+<line x1="25.00" y1="50.00" x2="32.00" y2="50.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="22.60" y="48.60" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.1" fill="#b00020" text-anchor="start" font-weight="normal">1</text>
+<rect x="37.50" y="39.00" width="5.00" height="2.00" fill="none" stroke="#111111" stroke-width="0.4"/>
+<line x1="34.92" y1="40.00" x2="37.50" y2="40.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="42.50" y1="40.00" x2="45.08" y2="40.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="40.00" y="37.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#b00020" text-anchor="middle" font-weight="bold">R1</text>
+<text x="40.00" y="44.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#111111" text-anchor="middle" font-weight="normal">12k</text>
+<line x1="32.00" y1="40.00" x2="34.92" y2="40.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<rect x="55.50" y="39.00" width="5.00" height="2.00" fill="none" stroke="#111111" stroke-width="0.4"/>
+<line x1="52.92" y1="40.00" x2="55.50" y2="40.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="60.50" y1="40.00" x2="63.08" y2="40.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="58.00" y="37.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#b00020" text-anchor="middle" font-weight="bold">R2</text>
+<text x="58.00" y="44.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#111111" text-anchor="middle" font-weight="normal">12k</text>
+<line x1="45.08" y1="40.00" x2="52.92" y2="40.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="44.00" y="35.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.5" fill="#0b4f9c" text-anchor="start" font-weight="bold">V_MID</text>
+<line x1="44.00" y1="36.20" x2="51.75" y2="36.20" stroke="#0b4f9c" stroke-width="0.15" stroke-linecap="round"/>
+<line x1="63.08" y1="40.00" x2="72.00" y2="40.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<rect x="72.00" y="28.00" width="26.00" height="34.00" fill="none" stroke="#111111" stroke-width="0.5"/>
+<text x="85.00" y="26.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#b00020" text-anchor="middle" font-weight="bold">T1  SPT204A  2mA/2mA</text>
+<text x="85.00" y="44.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#555" text-anchor="middle" font-weight="normal">电压互感器</text>
+<text x="85.00" y="47.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.0" fill="#555" text-anchor="middle" font-weight="normal">1:1 电流型</text>
+<line x1="68.00" y1="40.00" x2="72.00" y2="40.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="73.20" y="39.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.9" fill="#666" text-anchor="start" font-weight="normal">IN2</text>
+<line x1="68.00" y1="52.00" x2="72.00" y2="52.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="73.20" y="51.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.9" fill="#666" text-anchor="start" font-weight="normal">IN1</text>
+<line x1="98.00" y1="40.00" x2="102.00" y2="40.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="96.80" y="39.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.9" fill="#666" text-anchor="end" font-weight="normal">OUT2</text>
+<line x1="98.00" y1="52.00" x2="102.00" y2="52.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="96.80" y="51.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.9" fill="#666" text-anchor="end" font-weight="normal">OUT1</text>
+<polyline points="25.00,50.00 28.00,50.00 28.00,52.00 68.00,52.00" fill="none" stroke="#0e5c33" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="29.50" y="55.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.9" fill="#666" text-anchor="start" font-weight="normal">一次侧回路（副边 0.5~50V 输入）</text>
+<line x1="102.00" y1="40.00" x2="108.00" y2="40.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="108.00" y1="40.00" x2="108.00" y2="42.20" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="105.40" y1="42.20" x2="110.60" y2="42.20" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="106.50" y1="43.30" x2="109.50" y2="43.30" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="107.40" y1="44.40" x2="108.60" y2="44.40" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="102.00" y1="52.00" x2="118.00" y2="52.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<rect x="123.50" y="51.00" width="5.00" height="2.00" fill="none" stroke="#111111" stroke-width="0.4"/>
+<line x1="120.92" y1="52.00" x2="123.50" y2="52.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="128.50" y1="52.00" x2="131.08" y2="52.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="126.00" y="49.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#b00020" text-anchor="middle" font-weight="bold">RB1</text>
+<text x="126.00" y="56.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#111111" text-anchor="middle" font-weight="normal">470R</text>
+<line x1="131.08" y1="52.00" x2="140.00" y2="52.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="140.00" y1="52.00" x2="140.00" y2="54.20" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="137.40" y1="54.20" x2="142.60" y2="54.20" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="138.50" y1="55.30" x2="141.50" y2="55.30" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="139.40" y1="56.40" x2="140.60" y2="56.40" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<circle cx="118.00" cy="52.00" r="0.75" fill="#0e5c33"/>
+<line x1="118.00" y1="52.00" x2="118.00" y2="62.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="115.80" y1="65.50" x2="120.20" y2="65.50" stroke="#0e5c33" stroke-width="0.55" stroke-linecap="round"/>
+<line x1="115.80" y1="66.50" x2="120.20" y2="66.50" stroke="#0e5c33" stroke-width="0.55" stroke-linecap="round"/>
+<line x1="118.00" y1="62.19" x2="118.00" y2="65.50" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="118.00" y1="66.50" x2="118.00" y2="69.81" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="121.60" y="65.80" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#b00020" text-anchor="start" font-weight="bold">C1</text>
+<text x="121.60" y="68.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#111111" text-anchor="start" font-weight="normal">1uF/50V</text>
+<line x1="118.00" y1="69.81" x2="118.00" y2="76.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="108.00" y="74.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.5" fill="#0b4f9c" text-anchor="end" font-weight="bold">VB1</text>
+<line x1="103.35" y1="74.80" x2="108.00" y2="74.80" stroke="#0b4f9c" stroke-width="0.15" stroke-linecap="round"/>
+<text x="120.50" y="60.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.9" fill="#666" text-anchor="start" font-weight="normal">隔直：阻断直流流入互感器铁芯</text>
+<text x="134.00" y="76.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.5" fill="#0b4f9c" text-anchor="start" font-weight="bold">VOP</text>
+<line x1="134.00" y1="76.80" x2="138.65" y2="76.80" stroke="#0b4f9c" stroke-width="0.15" stroke-linecap="round"/>
+<line x1="118.00" y1="76.00" x2="150.00" y2="76.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<circle cx="128.00" cy="76.00" r="0.75" fill="#0e5c33"/>
+<rect x="157.50" y="75.00" width="5.00" height="2.00" fill="none" stroke="#111111" stroke-width="0.4"/>
+<line x1="154.92" y1="76.00" x2="157.50" y2="76.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="162.50" y1="76.00" x2="165.08" y2="76.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="160.00" y="73.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#b00020" text-anchor="middle" font-weight="bold">R3</text>
+<text x="160.00" y="80.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#111111" text-anchor="middle" font-weight="normal">1M</text>
+<line x1="155.08" y1="76.00" x2="168.00" y2="76.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="169.50" y="77.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.5" fill="#0b4f9c" text-anchor="start" font-weight="bold">VREF</text>
+<line x1="169.50" y1="78.20" x2="175.70" y2="78.20" stroke="#0b4f9c" stroke-width="0.15" stroke-linecap="round"/>
+<text x="130.00" y="83.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.9" fill="#666" text-anchor="start" font-weight="normal">R3/R5=1M：把 1.65V 基准注入运放同相端（直流路径）</text>
+<text x="176.00" y="31.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="3.2" fill="#8a2b00" text-anchor="start" font-weight="bold">② 双运放 MCP6002（跟随 + 偏置 + 抗混叠 + 钳位）</text>
+<polygon points="193.00,53.00 193.00,71.00 205.00,62.00" fill="none" stroke="#111111" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="187.00" y1="57.50" x2="193.00" y2="57.50" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="187.00" y1="66.50" x2="193.00" y2="66.50" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="205.00" y1="62.00" x2="213.00" y2="62.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="195.00" y="58.80" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="3.6" fill="#111111" text-anchor="middle" font-weight="normal">+</text>
+<text x="195.00" y="68.20" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="3.6" fill="#111111" text-anchor="middle" font-weight="normal">−</text>
+<text x="190.80" y="56.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#b00020" text-anchor="middle" font-weight="normal">3</text>
+<text x="190.80" y="68.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#b00020" text-anchor="middle" font-weight="normal">2</text>
+<text x="208.20" y="60.60" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#b00020" text-anchor="middle" font-weight="normal">1</text>
+<text x="197.00" y="51.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.5" fill="#b00020" text-anchor="middle" font-weight="bold">U1A</text>
+<line x1="176.00" y1="57.50" x2="185.00" y2="57.50" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="176.00" y="56.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.5" fill="#0b4f9c" text-anchor="start" font-weight="bold">VOP</text>
+<line x1="176.00" y1="56.80" x2="180.65" y2="56.80" stroke="#0b4f9c" stroke-width="0.15" stroke-linecap="round"/>
+<text x="186.50" y="60.60" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.9" fill="#666" text-anchor="start" font-weight="normal">同相输入</text>
+<polyline points="213.00,62.00 222.00,62.00 222.00,78.00 190.00,78.00 190.00,66.50" fill="none" stroke="#0e5c33" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="222.00" cy="62.00" r="0.75" fill="#0e5c33"/>
+<text x="196.00" y="80.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.9" fill="#666" text-anchor="start" font-weight="normal">单位增益反馈（跟随器）</text>
+<line x1="222.00" y1="62.00" x2="246.00" y2="62.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<rect x="255.50" y="61.00" width="5.00" height="2.00" fill="none" stroke="#111111" stroke-width="0.4"/>
+<line x1="252.92" y1="62.00" x2="255.50" y2="62.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="260.50" y1="62.00" x2="263.08" y2="62.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="258.00" y="59.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#b00020" text-anchor="middle" font-weight="bold">R4</text>
+<text x="258.00" y="66.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#111111" text-anchor="middle" font-weight="normal">1k</text>
+<line x1="263.08" y1="62.00" x2="274.00" y2="62.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<circle cx="274.00" cy="62.00" r="0.75" fill="#0e5c33"/>
+<text x="237.00" y="59.60" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.1" fill="#0b4f9c" text-anchor="start" font-weight="normal">VOUT</text>
+<line x1="274.00" y1="62.00" x2="274.00" y2="70.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="271.80" y1="73.50" x2="276.20" y2="73.50" stroke="#0e5c33" stroke-width="0.55" stroke-linecap="round"/>
+<line x1="271.80" y1="74.50" x2="276.20" y2="74.50" stroke="#0e5c33" stroke-width="0.55" stroke-linecap="round"/>
+<line x1="274.00" y1="70.19" x2="274.00" y2="73.50" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="274.00" y1="74.50" x2="274.00" y2="77.81" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="277.60" y="73.80" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#b00020" text-anchor="start" font-weight="bold">C2</text>
+<text x="277.60" y="76.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#111111" text-anchor="start" font-weight="normal">33nF</text>
+<line x1="274.00" y1="77.81" x2="274.00" y2="82.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="274.00" y1="82.00" x2="274.00" y2="84.20" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="271.40" y1="84.20" x2="276.60" y2="84.20" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="272.50" y1="85.30" x2="275.50" y2="85.30" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="273.40" y1="86.40" x2="274.60" y2="86.40" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<text x="277.60" y="79.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.9" fill="#666" text-anchor="start" font-weight="normal">fc ≈ 4.8kHz</text>
+<line x1="274.00" y1="62.00" x2="296.00" y2="62.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<circle cx="296.00" cy="62.00" r="0.75" fill="#0e5c33"/>
+<line x1="296.00" y1="50.19" x2="296.00" y2="52.80" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="296.00" y1="55.20" x2="296.00" y2="57.81" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<polygon points="294.40,55.20 297.60,55.20 296.00,52.80" fill="none" stroke="#111111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="294.40" y1="52.80" x2="297.60" y2="52.80" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="294.40" y1="52.80" x2="294.40" y2="52.10" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="297.60" y1="52.80" x2="297.60" y2="53.50" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<text x="299.40" y="54.90" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#b00020" text-anchor="start" font-weight="bold">D1</text>
+<text x="299.40" y="57.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.1" fill="#111111" text-anchor="start" font-weight="normal">BAT85</text>
+<line x1="296.00" y1="50.19" x2="296.00" y2="47.99" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="294.20" y1="47.99" x2="297.80" y2="47.99" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<text x="296.00" y="46.59" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#0b4f9c" text-anchor="middle" font-weight="bold">3V3</text>
+<line x1="296.00" y1="66.19" x2="296.00" y2="68.80" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="296.00" y1="71.20" x2="296.00" y2="73.81" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<polygon points="294.40,71.20 297.60,71.20 296.00,68.80" fill="none" stroke="#111111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="294.40" y1="68.80" x2="297.60" y2="68.80" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="294.40" y1="68.80" x2="294.40" y2="68.10" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="297.60" y1="68.80" x2="297.60" y2="69.50" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<text x="299.40" y="70.90" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#b00020" text-anchor="start" font-weight="bold">D2</text>
+<text x="299.40" y="73.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.1" fill="#111111" text-anchor="start" font-weight="normal">BAT85</text>
+<line x1="296.00" y1="62.00" x2="296.00" y2="66.19" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="296.00" y1="62.00" x2="296.00" y2="57.81" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="296.00" y1="70.00" x2="296.00" y2="72.20" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="293.40" y1="72.20" x2="298.60" y2="72.20" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="294.50" y1="73.30" x2="297.50" y2="73.30" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="295.40" y1="74.40" x2="296.60" y2="74.40" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<text x="300.00" y="62.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#0b4f9c" text-anchor="start" font-weight="bold">ADCV</text>
+<circle cx="316.00" cy="62.00" r="1.50" fill="none" stroke="#111111" stroke-width="0.4"/>
+<line x1="314.50" y1="62.00" x2="317.50" y2="62.00" stroke="#111111" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="316.00" y1="60.50" x2="316.00" y2="63.50" stroke="#111111" stroke-width="0.3" stroke-linecap="round"/>
+<text x="316.00" y="59.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.3" fill="#b00020" text-anchor="middle" font-weight="bold">TP1</text>
+<text x="316.00" y="66.20" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.1" fill="#111111" text-anchor="middle" font-weight="normal">ADCV</text>
+<line x1="296.00" y1="62.00" x2="314.50" y2="62.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="16.00" y="96.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="3.2" fill="#8a2b00" text-anchor="start" font-weight="bold">③ 电流通道（CT 二次侧，外部 SCT254AK 5A/2.5mA 飞线接入）</text>
+<rect x="16.00" y="102.00" width="9.00" height="18.00" fill="none" stroke="#111111" stroke-width="0.5"/>
+<circle cx="20.50" cy="106.00" r="1.10" fill="none" stroke="#111111" stroke-width="0.4"/>
+<circle cx="20.50" cy="116.00" r="1.10" fill="none" stroke="#111111" stroke-width="0.4"/>
+<text x="14.60" y="101.20" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.5" fill="#b00020" text-anchor="start" font-weight="bold">J4</text>
+<text x="20.50" y="128.60" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#111111" text-anchor="middle" font-weight="normal">CT 二次侧</text>
+<line x1="25.00" y1="106.00" x2="54.92" y2="106.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="22.60" y="104.60" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.1" fill="#b00020" text-anchor="start" font-weight="normal">1</text>
+<line x1="25.00" y1="116.00" x2="30.00" y2="116.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="30.00" y1="116.00" x2="30.00" y2="118.20" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="27.40" y1="118.20" x2="32.60" y2="118.20" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="28.50" y1="119.30" x2="31.50" y2="119.30" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="29.40" y1="120.40" x2="30.60" y2="120.40" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<text x="22.60" y="114.60" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.1" fill="#b00020" text-anchor="start" font-weight="normal">2</text>
+<text x="33.00" y="104.60" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.5" fill="#0b4f9c" text-anchor="start" font-weight="bold">CT+</text>
+<line x1="33.00" y1="105.40" x2="37.65" y2="105.40" stroke="#0b4f9c" stroke-width="0.15" stroke-linecap="round"/>
+<circle cx="38.00" cy="106.00" r="0.75" fill="#0e5c33"/>
+<line x1="38.00" y1="106.00" x2="38.00" y2="112.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="35.80" y1="115.50" x2="40.20" y2="115.50" stroke="#0e5c33" stroke-width="0.55" stroke-linecap="round"/>
+<line x1="35.80" y1="116.50" x2="40.20" y2="116.50" stroke="#0e5c33" stroke-width="0.55" stroke-linecap="round"/>
+<line x1="38.00" y1="112.19" x2="38.00" y2="115.50" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="38.00" y1="116.50" x2="38.00" y2="119.81" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="41.60" y="115.80" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#b00020" text-anchor="start" font-weight="bold">C3</text>
+<text x="41.60" y="118.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#111111" text-anchor="start" font-weight="normal">1uF/50V</text>
+<line x1="38.00" y1="119.81" x2="38.00" y2="124.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="26.00" y="123.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.5" fill="#0b4f9c" text-anchor="start" font-weight="bold">IOP</text>
+<line x1="26.00" y1="123.80" x2="30.65" y2="123.80" stroke="#0b4f9c" stroke-width="0.15" stroke-linecap="round"/>
+<rect x="57.50" y="105.00" width="5.00" height="2.00" fill="none" stroke="#111111" stroke-width="0.4"/>
+<line x1="54.92" y1="106.00" x2="57.50" y2="106.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="62.50" y1="106.00" x2="65.08" y2="106.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="60.00" y="103.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#b00020" text-anchor="middle" font-weight="bold">RB2</text>
+<text x="60.00" y="110.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#111111" text-anchor="middle" font-weight="normal">390R</text>
+<line x1="65.08" y1="106.00" x2="74.00" y2="106.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="74.00" y1="106.00" x2="74.00" y2="108.20" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="71.40" y1="108.20" x2="76.60" y2="108.20" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="72.50" y1="109.30" x2="75.50" y2="109.30" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="73.40" y1="110.40" x2="74.60" y2="110.40" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="38.00" y1="124.00" x2="66.00" y2="124.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<circle cx="56.00" cy="124.00" r="0.75" fill="#0e5c33"/>
+<rect x="69.50" y="123.00" width="5.00" height="2.00" fill="none" stroke="#111111" stroke-width="0.4"/>
+<line x1="66.92" y1="124.00" x2="69.50" y2="124.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="74.50" y1="124.00" x2="77.08" y2="124.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="72.00" y="121.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#b00020" text-anchor="middle" font-weight="bold">R5</text>
+<text x="72.00" y="128.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#111111" text-anchor="middle" font-weight="normal">1M</text>
+<line x1="67.08" y1="124.00" x2="80.00" y2="124.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="81.50" y="125.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.5" fill="#0b4f9c" text-anchor="start" font-weight="bold">VREF</text>
+<line x1="81.50" y1="126.20" x2="87.70" y2="126.20" stroke="#0b4f9c" stroke-width="0.15" stroke-linecap="round"/>
+<text x="44.00" y="128.60" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.9" fill="#666" text-anchor="start" font-weight="normal">RB2 为 CT 二次侧负载（手册 <400Ω）</text>
+<polygon points="138.00,103.00 138.00,121.00 150.00,112.00" fill="none" stroke="#111111" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="132.00" y1="107.50" x2="138.00" y2="107.50" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="132.00" y1="116.50" x2="138.00" y2="116.50" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="150.00" y1="112.00" x2="158.00" y2="112.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="140.00" y="108.80" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="3.6" fill="#111111" text-anchor="middle" font-weight="normal">+</text>
+<text x="140.00" y="118.20" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="3.6" fill="#111111" text-anchor="middle" font-weight="normal">−</text>
+<text x="135.80" y="106.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#b00020" text-anchor="middle" font-weight="normal">5</text>
+<text x="135.80" y="118.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#b00020" text-anchor="middle" font-weight="normal">6</text>
+<text x="153.20" y="110.60" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#b00020" text-anchor="middle" font-weight="normal">7</text>
+<text x="142.00" y="101.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.5" fill="#b00020" text-anchor="middle" font-weight="bold">U1B</text>
+<line x1="121.00" y1="107.50" x2="130.00" y2="107.50" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="121.00" y="106.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.5" fill="#0b4f9c" text-anchor="start" font-weight="bold">IOP</text>
+<line x1="121.00" y1="106.80" x2="125.65" y2="106.80" stroke="#0b4f9c" stroke-width="0.15" stroke-linecap="round"/>
+<line x1="150.00" y1="112.00" x2="158.00" y2="112.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<polyline points="158.00,112.00 166.00,112.00 166.00,128.00 136.00,128.00 136.00,116.50" fill="none" stroke="#0e5c33" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="166.00" cy="112.00" r="0.75" fill="#0e5c33"/>
+<line x1="166.00" y1="112.00" x2="190.00" y2="112.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="172.00" y="109.60" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.1" fill="#0b4f9c" text-anchor="start" font-weight="normal">IOUT</text>
+<rect x="199.50" y="111.00" width="5.00" height="2.00" fill="none" stroke="#111111" stroke-width="0.4"/>
+<line x1="196.92" y1="112.00" x2="199.50" y2="112.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="204.50" y1="112.00" x2="207.08" y2="112.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="202.00" y="109.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#b00020" text-anchor="middle" font-weight="bold">R6</text>
+<text x="202.00" y="116.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#111111" text-anchor="middle" font-weight="normal">1k</text>
+<line x1="207.08" y1="112.00" x2="218.00" y2="112.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<circle cx="218.00" cy="112.00" r="0.75" fill="#0e5c33"/>
+<line x1="218.00" y1="112.00" x2="218.00" y2="120.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="215.80" y1="123.50" x2="220.20" y2="123.50" stroke="#0e5c33" stroke-width="0.55" stroke-linecap="round"/>
+<line x1="215.80" y1="124.50" x2="220.20" y2="124.50" stroke="#0e5c33" stroke-width="0.55" stroke-linecap="round"/>
+<line x1="218.00" y1="120.19" x2="218.00" y2="123.50" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="218.00" y1="124.50" x2="218.00" y2="127.81" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="221.60" y="123.80" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#b00020" text-anchor="start" font-weight="bold">C4</text>
+<text x="221.60" y="126.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#111111" text-anchor="start" font-weight="normal">33nF</text>
+<line x1="218.00" y1="127.81" x2="218.00" y2="132.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="218.00" y1="132.00" x2="218.00" y2="134.20" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="215.40" y1="134.20" x2="220.60" y2="134.20" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="216.50" y1="135.30" x2="219.50" y2="135.30" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="217.40" y1="136.40" x2="218.60" y2="136.40" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="240.00" y1="100.19" x2="240.00" y2="102.80" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="240.00" y1="105.20" x2="240.00" y2="107.81" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<polygon points="238.40,105.20 241.60,105.20 240.00,102.80" fill="none" stroke="#111111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="238.40" y1="102.80" x2="241.60" y2="102.80" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="238.40" y1="102.80" x2="238.40" y2="102.10" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="241.60" y1="102.80" x2="241.60" y2="103.50" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<text x="243.40" y="104.90" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#b00020" text-anchor="start" font-weight="bold">D3</text>
+<text x="243.40" y="107.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.1" fill="#111111" text-anchor="start" font-weight="normal">BAT85</text>
+<line x1="240.00" y1="100.19" x2="240.00" y2="97.99" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="238.20" y1="97.99" x2="241.80" y2="97.99" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<text x="240.00" y="96.59" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#0b4f9c" text-anchor="middle" font-weight="bold">3V3</text>
+<line x1="240.00" y1="116.19" x2="240.00" y2="118.80" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="240.00" y1="121.20" x2="240.00" y2="123.81" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<polygon points="238.40,121.20 241.60,121.20 240.00,118.80" fill="none" stroke="#111111" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="238.40" y1="118.80" x2="241.60" y2="118.80" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="238.40" y1="118.80" x2="238.40" y2="118.10" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="241.60" y1="118.80" x2="241.60" y2="119.50" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<text x="243.40" y="120.90" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#b00020" text-anchor="start" font-weight="bold">D4</text>
+<text x="243.40" y="123.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.1" fill="#111111" text-anchor="start" font-weight="normal">BAT85</text>
+<line x1="240.00" y1="120.00" x2="240.00" y2="122.20" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="237.40" y1="122.20" x2="242.60" y2="122.20" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="238.50" y1="123.30" x2="241.50" y2="123.30" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="239.40" y1="124.40" x2="240.60" y2="124.40" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="218.00" y1="112.00" x2="240.00" y2="112.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<circle cx="240.00" cy="112.00" r="0.75" fill="#0e5c33"/>
+<line x1="240.00" y1="112.00" x2="240.00" y2="107.81" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="240.00" y1="112.00" x2="240.00" y2="116.19" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="244.00" y="113.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#0b4f9c" text-anchor="start" font-weight="bold">ADCI</text>
+<circle cx="260.00" cy="112.00" r="1.50" fill="none" stroke="#111111" stroke-width="0.4"/>
+<line x1="258.50" y1="112.00" x2="261.50" y2="112.00" stroke="#111111" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="260.00" y1="110.50" x2="260.00" y2="113.50" stroke="#111111" stroke-width="0.3" stroke-linecap="round"/>
+<text x="260.00" y="109.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.3" fill="#b00020" text-anchor="middle" font-weight="bold">TP2</text>
+<text x="260.00" y="116.20" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.1" fill="#111111" text-anchor="middle" font-weight="normal">ADCI</text>
+<line x1="240.00" y1="112.00" x2="258.50" y2="112.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="16.00" y="152.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="3.2" fill="#8a2b00" text-anchor="start" font-weight="bold">④ 基准 / 电源 / 去耦</text>
+<line x1="180.00" y1="168.00" x2="180.00" y2="165.80" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="178.20" y1="165.80" x2="181.80" y2="165.80" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<text x="180.00" y="164.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#0b4f9c" text-anchor="middle" font-weight="bold">3V3</text>
+<rect x="179.00" y="175.50" width="2.00" height="5.00" fill="none" stroke="#111111" stroke-width="0.4"/>
+<line x1="180.00" y1="172.92" x2="180.00" y2="175.50" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="180.00" y1="180.50" x2="180.00" y2="183.08" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="183.20" y="178.90" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#b00020" text-anchor="start" font-weight="bold">R7</text>
+<text x="183.20" y="181.60" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#111111" text-anchor="start" font-weight="normal">10k</text>
+<text x="186.00" y="188.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.5" fill="#0b4f9c" text-anchor="start" font-weight="bold">VREF</text>
+<line x1="186.00" y1="188.80" x2="192.20" y2="188.80" stroke="#0b4f9c" stroke-width="0.15" stroke-linecap="round"/>
+<circle cx="180.00" cy="188.00" r="0.75" fill="#0e5c33"/>
+<rect x="179.00" y="195.50" width="2.00" height="5.00" fill="none" stroke="#111111" stroke-width="0.4"/>
+<line x1="180.00" y1="192.92" x2="180.00" y2="195.50" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="180.00" y1="200.50" x2="180.00" y2="203.08" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="183.20" y="198.90" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#b00020" text-anchor="start" font-weight="bold">R8</text>
+<text x="183.20" y="201.60" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#111111" text-anchor="start" font-weight="normal">10k</text>
+<line x1="180.00" y1="203.08" x2="180.00" y2="208.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="180.00" y1="208.00" x2="180.00" y2="210.20" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="177.40" y1="210.20" x2="182.60" y2="210.20" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="178.50" y1="211.30" x2="181.50" y2="211.30" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="179.40" y1="212.40" x2="180.60" y2="212.40" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="180.00" y1="188.00" x2="200.00" y2="188.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="203.80" y1="191.50" x2="208.20" y2="191.50" stroke="#0e5c33" stroke-width="0.55" stroke-linecap="round"/>
+<line x1="203.80" y1="192.50" x2="208.20" y2="192.50" stroke="#0e5c33" stroke-width="0.55" stroke-linecap="round"/>
+<line x1="206.00" y1="188.19" x2="206.00" y2="191.50" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="206.00" y1="192.50" x2="206.00" y2="195.81" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="209.60" y="191.80" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#b00020" text-anchor="start" font-weight="bold">C5</text>
+<text x="209.60" y="194.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#111111" text-anchor="start" font-weight="normal">100nF</text>
+<line x1="206.00" y1="188.19" x2="206.00" y2="188.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="200.00" y1="188.00" x2="206.00" y2="188.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<circle cx="200.00" cy="188.00" r="0.75" fill="#0e5c33"/>
+<line x1="200.00" y1="188.00" x2="200.00" y2="198.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="200.00" y1="198.00" x2="200.00" y2="200.20" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="197.40" y1="200.20" x2="202.60" y2="200.20" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="198.50" y1="201.30" x2="201.50" y2="201.30" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="199.40" y1="202.40" x2="200.60" y2="202.40" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<circle cx="222.00" cy="188.00" r="1.50" fill="none" stroke="#111111" stroke-width="0.4"/>
+<line x1="220.50" y1="188.00" x2="223.50" y2="188.00" stroke="#111111" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="222.00" y1="186.50" x2="222.00" y2="189.50" stroke="#111111" stroke-width="0.3" stroke-linecap="round"/>
+<text x="222.00" y="185.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.3" fill="#b00020" text-anchor="middle" font-weight="bold">TP3</text>
+<text x="222.00" y="192.20" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.1" fill="#111111" text-anchor="middle" font-weight="normal">VREF</text>
+<line x1="206.00" y1="188.00" x2="220.50" y2="188.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="226.00" y="190.20" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.0" fill="#666" text-anchor="start" font-weight="normal">1.65V = 3V3/2</text>
+<line x1="262.00" y1="168.00" x2="262.00" y2="165.80" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="260.20" y1="165.80" x2="263.80" y2="165.80" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<text x="262.00" y="164.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#0b4f9c" text-anchor="middle" font-weight="bold">3V3</text>
+<line x1="262.00" y1="168.00" x2="262.00" y2="170.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="262.00" y1="170.00" x2="268.00" y2="170.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="271.80" y1="173.50" x2="276.20" y2="173.50" stroke="#0e5c33" stroke-width="0.55" stroke-linecap="round"/>
+<line x1="271.80" y1="174.50" x2="276.20" y2="174.50" stroke="#0e5c33" stroke-width="0.55" stroke-linecap="round"/>
+<line x1="274.00" y1="170.19" x2="274.00" y2="173.50" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="274.00" y1="174.50" x2="274.00" y2="177.81" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="277.60" y="173.80" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#b00020" text-anchor="start" font-weight="bold">C6</text>
+<text x="277.60" y="176.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#111111" text-anchor="start" font-weight="normal">100nF</text>
+<line x1="274.00" y1="170.00" x2="274.00" y2="170.19" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="268.00" y1="170.00" x2="274.00" y2="170.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="274.00" y1="177.81" x2="274.00" y2="182.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="274.00" y1="182.00" x2="274.00" y2="184.20" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="271.40" y1="184.20" x2="276.60" y2="184.20" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="272.50" y1="185.30" x2="275.50" y2="185.30" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="273.40" y1="186.40" x2="274.60" y2="186.40" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="296.00" y1="168.00" x2="296.00" y2="165.80" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="294.20" y1="165.80" x2="297.80" y2="165.80" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<text x="296.00" y="164.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#0b4f9c" text-anchor="middle" font-weight="bold">3V3</text>
+<line x1="296.00" y1="168.00" x2="296.00" y2="170.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="296.00" y1="170.00" x2="302.00" y2="170.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="305.80" y1="173.50" x2="310.20" y2="173.50" stroke="#0e5c33" stroke-width="0.55" stroke-linecap="round"/>
+<line x1="305.80" y1="174.50" x2="310.20" y2="174.50" stroke="#0e5c33" stroke-width="0.55" stroke-linecap="round"/>
+<line x1="308.00" y1="170.19" x2="308.00" y2="173.50" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="308.00" y1="174.50" x2="308.00" y2="177.81" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="311.60" y="173.80" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#b00020" text-anchor="start" font-weight="bold">C7</text>
+<text x="311.60" y="176.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#111111" text-anchor="start" font-weight="normal">1uF</text>
+<line x1="308.00" y1="170.00" x2="308.00" y2="170.19" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="302.00" y1="170.00" x2="308.00" y2="170.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="308.00" y1="177.81" x2="308.00" y2="182.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="308.00" y1="182.00" x2="308.00" y2="184.20" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="305.40" y1="184.20" x2="310.60" y2="184.20" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="306.50" y1="185.30" x2="309.50" y2="185.30" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="307.40" y1="186.40" x2="308.60" y2="186.40" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<text x="262.00" y="190.50" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.9" fill="#666" text-anchor="start" font-weight="normal">U1-8 = 3V3，U1-4 = GND；去耦就近放置</text>
+<text x="336.00" y="96.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="3.0" fill="#8a2b00" text-anchor="start" font-weight="bold">⑤ 接 F103 板</text>
+<rect x="348.00" y="102.00" width="16.00" height="40.00" fill="none" stroke="#111111" stroke-width="0.5"/>
+<text x="356.00" y="100.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#b00020" text-anchor="middle" font-weight="bold">J3</text>
+<line x1="348.00" y1="110.00" x2="340.00" y2="110.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="347.20" y="109.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.1" fill="#b00020" text-anchor="end" font-weight="normal">1</text>
+<line x1="340.00" y1="110.00" x2="340.00" y2="107.80" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="338.20" y1="107.80" x2="341.80" y2="107.80" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<text x="340.00" y="106.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#0b4f9c" text-anchor="middle" font-weight="bold">3V3</text>
+<text x="366.00" y="111.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#111111" text-anchor="start" font-weight="normal">3V3</text>
+<line x1="348.00" y1="120.00" x2="340.00" y2="120.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="347.20" y="119.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.1" fill="#b00020" text-anchor="end" font-weight="normal">2</text>
+<line x1="340.00" y1="120.00" x2="340.00" y2="122.20" stroke="#111111" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="337.40" y1="122.20" x2="342.60" y2="122.20" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="338.50" y1="123.30" x2="341.50" y2="123.30" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="339.40" y1="124.40" x2="340.60" y2="124.40" stroke="#111111" stroke-width="0.5" stroke-linecap="round"/>
+<text x="366.00" y="121.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#111111" text-anchor="start" font-weight="normal">GND</text>
+<line x1="348.00" y1="130.00" x2="340.00" y2="130.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="347.20" y="129.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.1" fill="#b00020" text-anchor="end" font-weight="normal">3</text>
+<text x="338.00" y="131.20" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.5" fill="#0b4f9c" text-anchor="end" font-weight="bold">ADCV</text>
+<line x1="331.80" y1="132.00" x2="338.00" y2="132.00" stroke="#0b4f9c" stroke-width="0.15" stroke-linecap="round"/>
+<text x="366.00" y="131.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#111111" text-anchor="start" font-weight="normal">A0 / ADCV</text>
+<line x1="348.00" y1="140.00" x2="340.00" y2="140.00" stroke="#0e5c33" stroke-width="0.35" stroke-linecap="round"/>
+<text x="347.20" y="139.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.1" fill="#b00020" text-anchor="end" font-weight="normal">4</text>
+<text x="338.00" y="141.20" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.5" fill="#0b4f9c" text-anchor="end" font-weight="bold">ADCI</text>
+<line x1="331.80" y1="142.00" x2="338.00" y2="142.00" stroke="#0b4f9c" stroke-width="0.15" stroke-linecap="round"/>
+<text x="366.00" y="141.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#111111" text-anchor="start" font-weight="normal">A1 / ADCI</text>
+<text x="339.00" y="148.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.9" fill="#666" text-anchor="start" font-weight="normal">与 ADC 基准同源：比例式测量</text>
+<line x1="14.00" y1="164.00" x2="406.00" y2="164.00" stroke="#bbb" stroke-width="0.25" stroke-linecap="round"/>
+<text x="16.00" y="172.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.9" fill="#222" text-anchor="start" font-weight="bold">设计要点</text>
+<text x="16.00" y="175.60" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.0" fill="#333" text-anchor="start" font-weight="normal">1. 电压通道：SPT204A（1:1 电流型 VT，额定输入 100V/2mA）。R1+R2=24kΩ 限流，50V(RMS)→2.08mA，符合手册"外串电阻后输入 50V~1000V"。</text>
+<text x="16.00" y="178.90" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.0" fill="#333" text-anchor="start" font-weight="normal">2. 二次侧负载 RB1=470Ω（手册：不加运放直接并电阻时要求 <500Ω，输出 ≤1V、非线性 <0.1%）。</text>
+<text x="16.00" y="182.20" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.0" fill="#333" text-anchor="start" font-weight="normal">3. 电流通道：SCT254AK 5A/2.5mA（1:2000），4A→2mA；RB2=390Ω（手册要求 <400Ω）。CT 为 Φ5 穿心式，负载线穿孔后接 J4 二次侧。</text>
+<text x="16.00" y="185.50" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.0" fill="#333" text-anchor="start" font-weight="normal">4. 偏置：R7/R8=10k/10k 分压得 1.65V，经 R3/R5=1M 注入运放同相端；C1/C3=1µF 隔直，避免直流灌入互感器铁芯（同时保证 DC 工作点）。</text>
+<text x="16.00" y="188.80" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.0" fill="#333" text-anchor="start" font-weight="normal">5. 运放：MCP6002（轨到轨、3.3V 单电源）做单位增益跟随。满量程 ±1.4V 峰值，叠 1.65V 后为 0.25~3.05V，落在 ADC 可用范围。</text>
+<text x="16.00" y="192.10" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.0" fill="#333" text-anchor="start" font-weight="normal">6. 抗混叠：R4/C2、R6/C4 = 1kΩ+33nF，fc≈4.8kHz；对 10 次谐波 500Hz 增益误差 0.5%、50Hz 相移 0.6°（两通道对称可抵消）。</text>
+<text x="16.00" y="195.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.0" fill="#333" text-anchor="start" font-weight="normal">7. 钳位：BAT85 双钳位（到 3V3 / GND）+ ADC 前 1kΩ 限流；测试点 TP1~TP4 便于示波器检查。</text>
+<text x="16.00" y="198.70" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.0" fill="#333" text-anchor="start" font-weight="normal">8. 采样：A0/A1 → PA0/PA1，均为 ADC12_INx，可用 ADC1+ADC2 双规则同步 + TIM 触发 + DMA(32bit)，保证 v/i 同一时刻采样。</text>
+<text x="16.00" y="202.00" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.0" fill="#333" text-anchor="start" font-weight="normal">9. 相位：两通道电路完全对称；VT/CT 固有相移用电阻负载标定 φ0 后在软件中补偿（讲义 §5），标定值存 Flash。</text>
+<text x="16.00" y="205.30" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.0" fill="#333" text-anchor="start" font-weight="normal">10. 注意：VT 低端（0.5V→20µA）变压器处于 1% 额定电流，非线性与噪声会放大误差，低端精度需靠过采样/量程切换，见测试记录。</text>
+<rect x="250.00" y="256.00" width="156.00" height="33.00" fill="none" stroke="#333" stroke-width="0.5"/>
+<line x1="250.00" y1="264.00" x2="406.00" y2="264.00" stroke="#333" stroke-width="0.3" stroke-linecap="round"/>
+<line x1="328.00" y1="264.00" x2="328.00" y2="289.00" stroke="#333" stroke-width="0.3" stroke-linecap="round"/>
+<text x="254.00" y="261.60" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.6" fill="#111" text-anchor="start" font-weight="bold">2026 电赛校赛 B 题 · 单相功率分析仪</text>
+<text x="254.00" y="269.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.1" fill="#333" text-anchor="start" font-weight="normal">模拟前端板 V1（VT/CT + 双运放跟随）</text>
+<text x="254.00" y="274.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.0" fill="#333" text-anchor="start" font-weight="normal">器件：SPT204A / SCT254AK / MCP6002 / BAT85</text>
+<text x="254.00" y="279.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.0" fill="#333" text-anchor="start" font-weight="normal">量程：0.5~50V RMS / 0.1~4A RMS（0~200VA）</text>
+<text x="254.00" y="284.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.0" fill="#333" text-anchor="start" font-weight="normal">PCB：120×80mm 2层 1.6mm 1oz，见 01_hardware/pcb/</text>
+<text x="331.00" y="269.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#111" text-anchor="start" font-weight="bold">Rev.A</text>
+<text x="331.00" y="274.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.1" fill="#333" text-anchor="start" font-weight="normal">2026-11-23</text>
+<text x="331.00" y="279.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.1" fill="#333" text-anchor="start" font-weight="normal">硬件组</text>
+<text x="331.00" y="284.40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.1" fill="#333" text-anchor="start" font-weight="normal">Sheet 1/1</text>
+<text x="252.00" y="292.50" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.8" fill="#666" text-anchor="start" font-weight="normal">本图与 board.py 网络表一致；Gerber / BOM / 装配图见同一目录。</text>
+</svg>
