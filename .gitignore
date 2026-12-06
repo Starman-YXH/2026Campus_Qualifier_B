@@ -91,3 +91,7 @@ fp-info-cache
 tmp/
 temp/
 *.tmp
+
+# ---------- LaTeX 公式校验工具（本机工具，非交付物）----------
+.latexcheck/
+LaTeX-渲染自检.md

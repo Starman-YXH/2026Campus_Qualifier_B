@@ -1,0 +1,72 @@
+{
+  "name": "TI_B_Instrumentation 副本（2）",
+  "owner_uuid": "6b8a99e245d54cf49697cb8ad394fea8",
+  "creator_uuid": "6b8a99e245d54cf49697cb8ad394fea8",
+  "created_at": "2026-11-28 13:26:10",
+  "updated_at": "2026-11-28 13:26:10",
+  "modifier_uuid": "6b8a99e245d54cf49697cb8ad394fea8",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  },
+  "profile": {
+    "boards": {
+      "3e4e5d87c113e90e": {
+        "uuid": "3e4e5d87c113e90e",
+        "title": "FrontendV1",
+        "zIndex": -1
+      }
+    },
+    "schematics": {
+      "240b9c508235f5e1": {
+        "uuid": "240b9c508235f5e1",
+        "name": "FrontendV1",
+        "board": "3e4e5d87c113e90e",
+        "source": "",
+        "version": "1795844303799",
+        "updateTime": 1795844303799
+      }
+    },
+    "sheets": {
+      "30968987fbc1647d": {
+        "uuid": "30968987fbc1647d",
+        "title": "FrontendV1",
+        "schematic_uuid": "240b9c508235f5e1",
+        "zIndex": 1,
+        "source": "",
+        "version": "1795844303799",
+        "updateTime": 1795844303799
+      }
+    },
+    "pcbs": {
+      "52caa9452ee66dee": {
+        "uuid": "52caa9452ee66dee",
+        "title": "FrontendV1",
+        "board": "3e4e5d87c113e90e",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1795844605633",
+        "updateTime": 1795844605633
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "6b8a99e245d54cf49697cb8ad394fea8"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  }
+}
