@@ -1,0 +1,29 @@
+# 统一换行符，避免 Windows / Linux 协作时出现「整文件 diff」
+* text=auto
+
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+*.ps1   text eol=crlf
+*.sh    text eol=lf
+
+# 二进制 / 办公文档，禁止行尾转换
+*.pdf   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.bmp   binary
+*.zip   binary
+*.7z    binary
+*.rar   binary
+*.docx  binary
+*.xlsx  binary
+*.pptx  binary
+*.step  binary
+*.stp   binary
+*.stl   binary
+*.hex   binary
+*.bin   binary
+*.elf   binary
+*.kicad_pcb  binary
+*.kicad_sch  binary
