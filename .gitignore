@@ -1,0 +1,97 @@
+# ============================================================
+# 2026 电赛校赛 B 题 — Git 忽略规则
+# 原则：只忽略「可再生成」和「本机私有」的文件；
+#       一切设计输入、原始数据、交付物必须入库。
+# ============================================================
+
+# ---------- 操作系统 / 编辑器 ----------
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# ---------- Office 临时锁文件 ----------
+~$*.doc
+~$*.docx
+~$*.xls
+~$*.xlsx
+~$*.ppt
+~$*.pptx
+
+# ---------- 编译中间产物（Keil / IAR / STM32CubeIDE / GCC）----------
+build/
+Build/
+Objects/
+Listings/
+DebugConfig/
+RTE/
+*.o
+*.d
+*.map
+*.elf
+*.axf
+*.hex
+*.bin
+*.s19
+*.lst
+*.crf
+*.dep
+*.lnp
+*.sct
+*.iex
+*.tra
+*.su
+*.uvguix.*
+JLinkLog.txt
+JLinkSettings.ini
+*.log
+
+# 例外：归档的正式固件版本允许入库
+!02_firmware/release/*.hex
+!02_firmware/release/*.bin
+!02_firmware/release/*.elf
+
+# 例外：测试原始数据可用 .bin 存放
+!04_test/**/*.bin
+
+# ---------- Python（03_algorithms 仿真脚本）----------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+*.egg-info/
+
+# ---------- MATLAB ----------
+*.asv
+*.autosave
+slprj/
+codegen/
+*.slxc
+
+# ---------- KiCad / 硬件设计 EDA ----------
+*.kicad_prl
+*-backups/
+_autosave-*
+fp-info-cache
+*.bak
+*.bck
+*.lck
+*.zip~
+
+# ---------- 临时与备份 ----------
+tmp/
+temp/
+*.tmp
+
+# ---------- LaTeX 公式校验工具（本机工具，非交付物）----------
+.latexcheck/
+LaTeX-渲染自检.md
