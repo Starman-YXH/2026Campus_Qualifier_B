@@ -1,0 +1,1010 @@
+# -*- coding: utf-8 -*-
+"""
+PCB 出图工具：自动布线 + Gerber/钻孔 + 渲染 + DRC/连通性自检 + BOM
+
+设计数据见 board.py。使用方法：
+    python pcb_fab.py            # 布线 + 自检 + 生成全部文件
+"""
+import os
+import math
+import heapq
+import csv
+import sys
+
+import board as B
+
+OUT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+GERBER_DIR = os.path.join(OUT, 'gerber')
+RENDER_DIR = os.path.join(OUT, 'render')
+DOC_DIR = os.path.join(OUT, 'doc')
+
+GRID = B.GRID
+BW, BH = B.BOARD['w'], B.BOARD['h']
+NX = int(round(BW / GRID)) + 1
+NY = int(round(BH / GRID)) + 1
+NCEL = NX * NY
+
+def cell(x, y):
+    return int(round(x / GRID)), int(round(y / GRID))
+
+def xy(i, j):
+    return i * GRID, j * GRID
+
+def idx(i, j):
+    return j * NX + i
+
+
+# ------------------------------------------------------------------ 基础数据
+PADS = B.all_pads()          # (ref, name, x, y, pad, net)
+MANUAL = getattr(B, 'MANUAL_ROUTES', {})
+NET_NAMES = [n for n in B.NETS if n != 'GND' and n not in MANUAL]
+
+def track_w(net):
+    return B.NET_CLASS.get(net, {}).get('width', B.DEFAULT_TRACK_W)
+
+
+# ------------------------------------------------------------------ 自动布线
+DIRS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+
+class Router:
+    def __init__(self, pads):
+        self.pads = pads
+        # blocked[layer][cell] = 1
+        self.blocked = [bytearray(NCEL), bytearray(NCEL)]
+        self.tracks = []
+        self.vias = []
+        self._mark_static_obstacles()
+
+    def _mark_circle(self, layer, x, y, r, val=1):
+        i0, j0 = cell(x - r, y - r)
+        i1, j1 = cell(x + r, y + r)
+        for j in range(max(0, j0), min(NY, j1 + 1)):
+            for i in range(max(0, i0), min(NX, i1 + 1)):
+                cx, cy = xy(i, j)
+                if (cx - x) ** 2 + (cy - y) ** 2 <= r * r:
+                    self.blocked[layer][idx(i, j)] = val
+
+    def _mark_seg(self, layer, p1, p2, w, val=1):
+        x1, y1 = p1; x2, y2 = p2
+        i0, j0 = cell(min(x1, x2) - w, min(y1, y2) - w)
+        i1, j1 = cell(max(x1, x2) + w, max(y1, y2) + w)
+        for j in range(max(0, j0), min(NY, j1 + 1)):
+            for i in range(max(0, i0), min(NX, i1 + 1)):
+                cx, cy = xy(i, j)
+                if seg_dist((cx, cy), p1, p2) <= w:
+                    self.blocked[layer][idx(i, j)] = val
+
+    def _mark_static_obstacles(self):
+        # 板边
+        for layer in (0, 1):
+            for j in range(NY):
+                for i in range(NX):
+                    x, y = xy(i, j)
+                    if x < B.EDGE_CLEAR or x > BW - B.EDGE_CLEAR or \
+                       y < B.EDGE_CLEAR or y > BH - B.EDGE_CLEAR:
+                        self.blocked[layer][idx(i, j)] = 1
+        # 焊盘：其它网络的焊盘在布线前动态屏蔽，这里先记下
+        # 安装孔等永久障碍
+        for (ref, name, x, y, p, net) in self.pads:
+            if p.get('npth'):
+                self._mark_circle(0, x, y, p['drill'] / 2 + 0.6)
+                self._mark_circle(1, x, y, p['drill'] / 2 + 0.6)
+
+    def pad_radius(self, p):
+        if p['shape'] == 'c':
+            return p['pw'] / 2
+        return max(p['pw'], p['ph']) / 2
+
+    def reserve_pads(self, net):
+        """把本网络之外的焊盘标记为障碍（临时），返回保存的格子以便恢复"""
+        saved = {}
+        for (ref, name, x, y, p, pnet) in self.pads:
+            if p.get('npth') or pnet == net:
+                continue
+            r = self.pad_radius(p) + B.PAD_CLEAR + 2 * B.GRID
+            for layer in (0, 1):
+                i0, j0 = cell(x - r, y - r)
+                i1, j1 = cell(x + r, y + r)
+                for j in range(max(0, j0), min(NY, j1 + 1)):
+                    for i in range(max(0, i0), min(NX, i1 + 1)):
+                        cx, cy = xy(i, j)
+                        if (cx - x) ** 2 + (cy - y) ** 2 <= r * r:
+                            k = (layer, idx(i, j))
+                            if not self.blocked[layer][idx(i, j)]:
+                                saved[k] = 1
+                                self.blocked[layer][idx(i, j)] = 1
+        return saved
+
+    def unblock_own_pad(self, a):
+        """把本网络焊盘中心附近解除屏蔽，保证引出线短且正交"""
+        x, y, p = a
+        r = p['r']
+        saved = {}
+        for layer in (0, 1):
+            i0, j0 = cell(x - r, y - r)
+            i1, j1 = cell(x + r, y + r)
+            for j in range(max(0, j0), min(NY, j1 + 1)):
+                for i in range(max(0, i0), min(NX, j1 + 1)):
+                    cx, cy = xy(i, j)
+                    if (cx - x) ** 2 + (cy - y) ** 2 <= r * r:
+                        k = (layer, idx(i, j))
+                        if self.blocked[layer][idx(i, j)]:
+                            saved[k] = 1
+                            self.blocked[layer][idx(i, j)] = 0
+        return saved
+
+    def restore(self, saved):
+        for (layer, k) in saved:
+            self.blocked[layer][k] = 0
+
+    def restore_blocks(self, saved):
+        for (layer, k) in saved:
+            self.blocked[layer][k] = 1
+
+    def free(self, i, j, layer):
+        if i < 0 or j < 0 or i >= NX or j >= NY:
+            return False
+        return self.blocked[layer][idx(i, j)] == 0
+
+    def can_via(self, i, j):
+        """过孔铜环同时落在两层，需要两层 3x3 邻域都空闲"""
+        for layer in (0, 1):
+            for dj in (-1, 0, 1):
+                for di in (-1, 0, 1):
+                    if not self.free(i + di, j + dj, layer):
+                        return False
+        return True
+
+    def astar(self, start, goal, w, layer_pref=0):
+        """start/goal: (x,y)；返回 [(x,y,layer), ...] 或 None"""
+        si, sj = cell(*start)
+        gi, gj = cell(*goal)
+        # 找最近的空闲起点/终点
+        def nearest(i0, j0):
+            if self.free(i0, j0, 0) or self.free(i0, j0, 1):
+                return i0, j0
+            for r in range(1, 8):
+                for j in range(-r, r + 1):
+                    for i in range(-r, r + 1):
+                        if max(abs(i), abs(j)) != r:
+                            continue
+                        ii, jj = i0 + i, j0 + j
+                        if self.free(ii, jj, 0) or self.free(ii, jj, 1):
+                            return ii, jj
+            return None
+        s = nearest(si, sj)
+        g = nearest(gi, gj)
+        if s is None or g is None:
+            return None
+        start_node = (s[0], s[1], 0, 0)   # (i,j,layer,dir)
+        best = None
+        openh = [(0.0, start_node)]
+        gcost = {start_node: 0.0}
+        parent = {}
+        goal_hit = None
+        while openh:
+            f, node = heapq.heappop(openh)
+            i, j, layer, d = node
+            if (i, j) == g:
+                goal_hit = node
+                break
+            cur = gcost.get(node, 1e18)
+            for nd, (di, dj) in enumerate(DIRS):
+                ni, nj = i + di, j + dj
+                if not self.free(ni, nj, layer):
+                    continue
+                turn = 0.0 if (d == nd or d == 4) else 1.5
+                base = 1.0 if layer == 0 else 2.5
+                ng = cur + base + turn
+                nn = (ni, nj, layer, nd)
+                if ng < gcost.get(nn, 1e18) - 1e-9:
+                    gcost[nn] = ng
+                    parent[nn] = node
+                    h = (abs(ni - g[0]) + abs(nj - g[1])) * 1.0
+                    heapq.heappush(openh, (ng + h, nn))
+            # 换层
+            other = 1 - layer
+            if self.can_via(i, j):
+                nn = (i, j, other, 4)
+                ng = cur + 60.0
+                if ng < gcost.get(nn, 1e18) - 1e-9:
+                    gcost[nn] = ng
+                    parent[nn] = node
+                    h = (abs(i - g[0]) + abs(j - g[1])) * 1.0
+                    heapq.heappush(openh, (ng + h, nn))
+        if goal_hit is None:
+            return None
+        path = []
+        n = goal_hit
+        while n is not None:
+            path.append(n)
+            n = parent.get(n)
+        path.reverse()
+        return path
+
+    def snapshot(self):
+        return (bytearray(self.blocked[0]), bytearray(self.blocked[1]),
+                len(self.tracks), len(self.vias))
+
+    def add_manual(self, net, segs):
+        """手动布线（大电流 2.5mm 走线等）：直接加入并占用栅格，后续网络绕开"""
+        for s in segs:
+            pts = s['pts']
+            self.tracks.append(dict(net=net, layer=s['layer'], w=s['w'], pts=pts))
+            for i in range(len(pts) - 1):
+                self._mark_seg(s['layer'], pts[i], pts[i + 1],
+                               s['w'] / 2 + B.CLEARANCE + B.GRID)
+
+    def restore_snapshot(self, s):
+        self.blocked[0][:] = s[0]
+        self.blocked[1][:] = s[1]
+        del self.tracks[s[2]:]
+        del self.vias[s[3]:]
+
+    def route_net(self, net, start_idx=0):
+        pads = [(x, y, dict(p, r=self.pad_radius(p)))
+                for (ref, name, x, y, p, pn) in self.pads if pn == net]
+        if len(pads) < 2:
+            return []
+        saved = self.reserve_pads(net)
+        w = track_w(net)
+        remaining = pads[1:]
+        cur = pads[start_idx]
+        remaining = [p for i, p in enumerate(pads) if i != start_idx]
+        order = [cur]
+        while remaining:
+            remaining.sort(key=lambda q: (q[0] - cur[0]) ** 2 + (q[1] - cur[1]) ** 2)
+            cur = remaining.pop(0)
+            order.append(cur)
+        segs = []
+        for k in range(len(order) - 1):
+            a, b = order[k], order[k + 1]
+            sa = self.unblock_own_pad(a)
+            sb = self.unblock_own_pad(b)
+            path = self.astar((a[0], a[1]), (b[0], b[1]), w)
+            if path is None:
+                path = self.astar((b[0], b[1]), (a[0], a[1]), w)
+                if path is not None:
+                    a, b = b, a
+                    sa, sb = sb, sa
+            if path is None:
+                self.restore_blocks(sa)
+                self.restore_blocks(sb)
+                self.restore(saved)
+                return None
+            self.restore_blocks(sa)
+            self.restore_blocks(sb)
+            # 折线（焊盘中心 → 正交引出 → 栅格路径 → 换层 → 正交引入）
+            cur_layer = path[0][2]
+            pts = [(a[0], a[1])]
+            pts += orth_connect((a[0], a[1]), xy(path[0][0], path[0][1]))[1:]
+            for (i, j, l, d) in path[1:]:
+                p = xy(i, j)
+                if l != cur_layer:
+                    segs.append(dict(net=net, layer=cur_layer, w=w, pts=simplify(pts)))
+                    self.vias.append(dict(x=p[0], y=p[1], net=net))
+                    # 过孔按焊盘尺寸占用栅格，防止后续网络贴太近
+                    for layer in (0, 1):
+                        ii0, jj0 = cell(p[0] - 1.4, p[1] - 1.4)
+                        ii1, jj1 = cell(p[0] + 1.4, p[1] + 1.4)
+                        for jj in range(max(0, jj0), min(NY, jj1 + 1)):
+                            for ii in range(max(0, ii0), min(NX, ii1 + 1)):
+                                if (xy(ii, jj)[0] - p[0]) ** 2 + (xy(ii, jj)[1] - p[1]) ** 2 <= 1.4 ** 2:
+                                    self.blocked[layer][idx(ii, jj)] = 1
+                    pts = [p]
+                    cur_layer = l
+                else:
+                    pts.append(p)
+            pts += orth_connect(pts[-1], (b[0], b[1]))[1:]
+            this_seg = dict(net=net, layer=cur_layer, w=w, pts=simplify(pts))
+            segs.append(this_seg)
+            # 按实际走线几何做占用标记（半径 0.95mm，保证 0.65/0.85 间距）
+            for s in segs[-2:]:
+                for i2 in range(len(s['pts']) - 1):
+                    self._mark_seg(s['layer'], s['pts'][i2], s['pts'][i2 + 1], 0.95)
+        self.restore(saved)
+        self.tracks.extend(segs)
+        return segs
+
+
+def simplify(pts):
+    if len(pts) <= 2:
+        return pts
+    out = [pts[0]]
+    for i in range(1, len(pts) - 1):
+        a, b, c = out[-1], pts[i], pts[i + 1]
+        if (a[0] == b[0] == c[0]) or (a[1] == b[1] == c[1]):
+            continue
+        out.append(b)
+    out.append(pts[-1])
+    return out
+
+
+def orth_connect(a, b):
+    """焊盘中心到栅格点的正交引出"""
+    if abs(a[0] - b[0]) < 1e-9 or abs(a[1] - b[1]) < 1e-9:
+        return [a, b]
+    return [a, (b[0], a[1]), b]
+
+
+def router_main():
+    r = Router(PADS)
+    # 先放手动布线（大电流走线），自动布线绕开
+    for mnet, msegs in MANUAL.items():
+        r.add_manual(mnet, msegs)
+    # 先布短网络（每段短），再布长网络
+    def net_span(net):
+        ps = [(x, y) for (ref, name, x, y, p, pn) in PADS if pn == net]
+        xs = [p[0] for p in ps]; ys = [p[1] for p in ps]
+        return (len(ps), max(xs) - min(xs) + max(ys) - min(ys))
+    order = sorted(NET_NAMES, key=net_span)
+    n_pads = {n: len(B.NETS[n]) for n in NET_NAMES}
+    failed = []
+    for net in order:
+        snap = r.snapshot()
+        ok = False
+        for si in range(n_pads[net]):
+            if r.route_net(net, si) is not None:
+                ok = True
+                break
+            r.restore_snapshot(snap)
+        if not ok:
+            failed.append(net)
+    # 对失败网络多轮重试
+    for _ in range(4):
+        if not failed:
+            break
+        still = []
+        for net in failed:
+            snap = r.snapshot()
+            ok = False
+            for si in range(n_pads[net]):
+                if r.route_net(net, si) is not None:
+                    ok = True
+                    break
+                r.restore_snapshot(snap)
+            if not ok:
+                still.append(net)
+        if len(still) == len(failed):
+            failed = still
+            break
+        failed = still
+    return r, failed
+
+
+def seg_dist(p, a, b):
+    ax, ay = a; bx, by = b
+    px, py = p
+    dx, dy = bx - ax, by - ay
+    if dx == 0 and dy == 0:
+        return math.hypot(px - ax, py - ay)
+    t = ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)
+    t = max(0.0, min(1.0, t))
+    cx, cy = ax + t * dx, ay + t * dy
+    return math.hypot(px - cx, py - cy)
+
+
+def seg_seg_dist(p1, p2, p3, p4):
+    def orient(a, b, c):
+        return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+    def onseg(a, b, c):
+        return min(a[0], b[0]) - 1e-9 <= c[0] <= max(a[0], b[0]) + 1e-9 and \
+               min(a[1], b[1]) - 1e-9 <= c[1] <= max(a[1], b[1]) + 1e-9
+    o1, o2, o3, o4 = orient(p1, p2, p3), orient(p1, p2, p4), orient(p3, p4, p1), orient(p3, p4, p2)
+    if ((o1 > 0) != (o2 > 0)) and ((o3 > 0) != (o4 > 0)):
+        return 0.0
+    d = min(seg_dist(p1, p3, p4), seg_dist(p2, p3, p4),
+            seg_dist(p3, p1, p2), seg_dist(p4, p1, p2))
+    return d
+
+
+# ------------------------------------------------------------------ 校验
+def verify(pads, tracks, vias=()):
+    errors = []
+    # 1) 连通性
+    parent = {}
+    def find(a):
+        parent.setdefault(a, a)
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+    def union(a, b):
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[ra] = rb
+    for t in tracks:
+        pts = t['pts']
+        for k in range(len(pts) - 1):
+            union((t['net'], 't', t['id'], k), (t['net'], 't', t['id'], k + 1))
+    # 焊盘吸附到最近走线端点（同一焊盘/同一节点可连接多段走线）
+    for (ref, name, x, y, p, net) in pads:
+        if net is None or net == 'GND':
+            continue
+        hits = []
+        for t in tracks:
+            if t['net'] != net:
+                continue
+            for k, pt in enumerate(t['pts']):
+                if math.hypot(x - pt[0], y - pt[1]) <= 0.02:
+                    hits.append((t['id'], k))
+        if not hits:
+            errors.append(f'[连通] {ref}.{name} ({net}) 未接到任何走线')
+        else:
+            for (tid, k) in hits:
+                union((net, 'p', ref, name), (net, 't', tid, k))
+    # 走线之间共点（含过孔换层）也要连起来
+    for net in B.NETS:
+        if net == 'GND':
+            continue
+        pts = []
+        for t in tracks:
+            if t['net'] != net:
+                continue
+            for k, pt in enumerate(t['pts']):
+                pts.append((t['id'], k, pt))
+        for i in range(len(pts)):
+            for j in range(i + 1, len(pts)):
+                if math.hypot(pts[i][2][0] - pts[j][2][0], pts[i][2][1] - pts[j][2][1]) <= 0.02:
+                    union((net, 't', pts[i][0], pts[i][1]), (net, 't', pts[j][0], pts[j][1]))
+    for net, plist in B.NETS.items():
+        if net == 'GND':
+            continue
+        roots = set()
+        for spec in plist:
+            roots.add(find((net, 'p', spec.split('.')[0], spec.split('.')[1])))
+        if len(roots) > 1:
+            errors.append(f'[连通] 网络 {net} 分成 {len(roots)} 段')
+    # 2) 间距
+    for a in range(len(tracks)):
+        for b in range(a + 1, len(tracks)):
+            ta, tb = tracks[a], tracks[b]
+            if ta['net'] == tb['net'] or ta['layer'] != tb['layer']:
+                continue
+            need = (ta['w'] + tb['w']) / 2 + B.CLEARANCE
+            pa, pb = ta['pts'], tb['pts']
+            mind = 1e9
+            for i in range(len(pa) - 1):
+                for j in range(len(pb) - 1):
+                    mind = min(mind, seg_seg_dist(pa[i], pa[i + 1], pb[j], pb[j + 1]))
+            if mind < need - 1e-6:
+                errors.append(f'[间距] 走线 {ta["net"]} ↔ {tb["net"]} = {mind:.2f} < {need:.2f}')
+    # 走线-焊盘
+    for t in tracks:
+        for (ref, name, x, y, p, net) in pads:
+            if p.get('npth') or net == t['net']:
+                continue
+            r = (p['pw'] / 2 if p['shape'] == 'c' else max(p['pw'], p['ph']) / 2)
+            need = r + t['w'] / 2 + B.CLEARANCE
+            for i in range(len(t['pts']) - 1):
+                d = seg_dist((x, y), t['pts'][i], t['pts'][i + 1])
+                if d < need - 1e-6:
+                    errors.append(f'[间距] 走线 {t["net"]} ↔ 焊盘 {ref}.{name}({net}) = {d:.2f} < {need:.2f}')
+                    break
+    # 过孔间距
+    for v in vias:
+        for t in tracks:
+            if t['net'] == v['net']:
+                continue
+            need = B.VIA_PAD / 2 + t['w'] / 2 + B.CLEARANCE
+            for i in range(len(t['pts']) - 1):
+                dd = seg_dist((v['x'], v['y']), t['pts'][i], t['pts'][i + 1])
+                if dd < need - 1e-6:
+                    errors.append(f'[间距] 过孔 {v["net"]} ↔ 走线 {t["net"]} = {dd:.2f} < {need:.2f}')
+                    break
+        for (ref, name, x, y, p, net) in pads:
+            if p.get('npth') or net == v['net']:
+                continue
+            r = (p['pw'] / 2 if p['shape'] == 'c' else max(p['pw'], p['ph']) / 2)
+            need = r + B.VIA_PAD / 2 + B.CLEARANCE
+            dd = math.hypot(v['x'] - x, v['y'] - y)
+            if dd < need - 1e-6:
+                errors.append(f'[间距] 过孔 {v["net"]} ↔ 焊盘 {ref}.{name}({net}) = {dd:.2f} < {need:.2f}')
+    # 焊盘-焊盘
+    for a in range(len(pads)):
+        for b in range(a + 1, len(pads)):
+            ra, na, xa, ya, pa_, neta = pads[a]
+            rb, nb, xb, yb, pb_, netb = pads[b]
+            if neta == netb or pa_.get('npth') or pb_.get('npth'):
+                continue
+            rr = (pa_['pw'] / 2 if pa_['shape'] == 'c' else max(pa_['pw'], pa_['ph']) / 2) + \
+                 (pb_['pw'] / 2 if pb_['shape'] == 'c' else max(pb_['pw'], pb_['ph']) / 2)
+            d = math.hypot(xa - xb, ya - yb)
+            if d < rr + B.CLEARANCE - 1e-6:
+                errors.append(f'[间距] 焊盘 {ra}.{na}({neta}) ↔ {rb}.{nb}({netb}) = {d:.2f} < {rr + B.CLEARANCE:.2f}')
+    return errors
+
+
+# ------------------------------------------------------------------ Gerber
+class Gerber:
+    def __init__(self, name):
+        self.name = name
+        self.lines = ['G04 %s - 2026 CUP B frontend V1*' % name,
+                      '%FSLAX46Y46*%', '%MOMM*%', 'G01*']
+        self.ap = {}
+        self.ap_id = 10
+        self.body = []
+        self.pol = 'D'
+
+    def aperture(self, key, shape, *params):
+        if key in self.ap:
+            return self.ap[key]
+        d = self.ap_id
+        self.ap_id += 1
+        if shape == 'C':
+            self.lines.append('%%ADD%dC,%.4f*%%' % (d, params[0]))
+        elif shape == 'O':
+            self.lines.append('%%ADD%dO,%.4fX%.4f*%%' % (d, params[0], params[1]))
+        elif shape == 'R':
+            self.lines.append('%%ADD%dR,%.4fX%.4f*%%' % (d, params[0], params[1]))
+        else:
+            raise ValueError(shape)
+        self.ap[key] = d
+        return d
+
+    def setpol(self, p):
+        if p != self.pol:
+            self.body.append('%%LP%s*%%' % p)
+            self.pol = p
+
+    def flash(self, key, x, y):
+        self.body.append('D%02d*' % self.ap[key])
+        self.body.append('X%dY%dD03*' % (xcoord(x), ycoord(y)))
+
+    def draw(self, ap, pts):
+        self.body.append('D%02d*' % self.ap[ap])
+        self.body.append('X%dY%dD02*' % (xcoord(pts[0][0]), ycoord(pts[0][1])))
+        for p in pts[1:]:
+            self.body.append('X%dY%dD01*' % (xcoord(p[0]), ycoord(p[1])))
+
+    def region(self, pts):
+        self.body.append('G36*')
+        self.body.append('X%dY%dD02*' % (xcoord(pts[0][0]), ycoord(pts[0][1])))
+        for p in pts[1:]:
+            self.body.append('X%dY%dD01*' % (xcoord(p[0]), ycoord(p[1])))
+        self.body.append('X%dY%dD01*' % (xcoord(pts[0][0]), ycoord(pts[0][1])))
+        self.body.append('G37*')
+
+    def save(self, path):
+        with open(path, 'w', encoding='ascii') as f:
+            f.write('\n'.join(self.lines + self.body + ['M02*']) + '\n')
+
+
+def xcoord(v):
+    return int(round(v * 1e6))
+
+ycoord = xcoord
+ap_code = lambda d: d
+
+def fmt_ap(d):
+    return 'D%02d*' % d
+
+
+def board_outline_pts(inset=0.0):
+    w, h = BW - 2 * inset, BH - 2 * inset
+    r = B.BOARD['corner_r']
+    x0, y0 = inset, inset
+    x1, y1 = inset + w, inset + h
+    return [(x0 + r, y0), (x1 - r, y0), (x1, y0 + r), (x1, y1 - r),
+            (x1 - r, y1), (x0 + r, y1), (x0, y1 - r), (x0, y0 + r)]
+
+
+def gen_gerbers(pads, tracks, vias):
+    os.makedirs(GERBER_DIR, exist_ok=True)
+    F = Gerber('F.Cu')
+    Bc = Gerber('B.Cu')
+    Fs = Gerber('F.SilkS')
+    Bs = Gerber('B.SilkS')
+    Fm = Gerber('F.Mask')
+    Bm = Gerber('B.Mask')
+    Ec = Gerber('Edge.Cuts')
+
+    # 焊盘
+    for (ref, name, x, y, p, net) in pads:
+        if p.get('npth'):
+            continue
+        if p['shape'] == 'c':
+            key = ('C', round(p['pw'], 3))
+            d = F.aperture(key, 'C', p['pw'])
+            d2 = Bc.aperture(key + ('B',), 'C', p['pw'])
+            F.flash(key, x, y)
+            Bc.flash(key + ('B',), x, y)
+            mk = ('C', round(p['pw'] + 0.1, 3))
+            Fm.aperture(mk, 'C', p['pw'] + 0.1)
+            Bm.aperture(mk + ('B',), 'C', p['pw'] + 0.1)
+            Fm.flash(mk, x, y)
+            Bm.flash(mk + ('B',), x, y)
+        else:
+            raise NotImplementedError
+
+    # 过孔铜环（顶层 + 底层）
+    for v in vias:
+        vk = ('VIA', round(B.VIA_PAD, 3))
+        F.aperture(vk, 'C', B.VIA_PAD)
+        Bc.aperture(vk + ('B',), 'C', B.VIA_PAD)
+        F.flash(vk, v['x'], v['y'])
+        Bc.flash(vk + ('B',), v['x'], v['y'])
+
+    # 走线
+    for t in tracks:
+        layer = t['layer']
+        key = ('T', round(t['w'], 3))
+        if layer == 0:
+            F.aperture(key, 'C', t['w'])
+            F.draw(key, t['pts'])
+        else:
+            k2 = ('TB', round(t['w'], 3))
+            Bc.aperture(k2, 'C', t['w'])
+            Bc.draw(k2, t['pts'])
+
+    # 底层铺地
+    Bc.setpol('D')
+    Bc.region(board_outline_pts(0.6))
+    # 挖空：非 GND 焊盘 + 所有底层走线 + 安装孔
+    Bc.setpol('C')
+    cleared = set()
+    for (ref, name, x, y, p, net) in pads:
+        if net == 'GND' or p.get('npth'):
+            continue
+        r = (p['pw'] / 2 if p['shape'] == 'c' else max(p['pw'], p['ph']) / 2) + B.CLEARANCE
+        key = ('CLR', round(r * 2, 3))
+        if key not in cleared:
+            Bc.aperture(key, 'C', r * 2)
+            cleared.add(key)
+        Bc.flash(key, x, y)
+    for (ref, name, x, y, p, net) in pads:
+        if not p.get('npth'):
+            continue
+        r = p['drill'] / 2 + 0.6
+        key = ('CLRN', round(r * 2, 3))
+        if key not in cleared:
+            Bc.aperture(key, 'C', r * 2)
+            cleared.add(key)
+        Bc.flash(key, x, y)
+    for v in vias:
+        r = B.VIA_PAD / 2 + B.CLEARANCE
+        key = ('CLRV', round(r * 2, 3))
+        if key not in cleared:
+            Bc.aperture(key, 'C', r * 2)
+            cleared.add(key)
+        Bc.flash(key, v['x'], v['y'])
+    for t in tracks:
+        if t['layer'] != 1:
+            continue
+        r = t['w'] + 2 * B.CLEARANCE
+        key = ('CLRT', round(r, 3))
+        if key not in cleared:
+            Bc.aperture(key, 'C', r)
+            cleared.add(key)
+        Bc.draw(key, t['pts'])
+    Bc.setpol('D')
+    # 重新画底层焊盘 / 过孔 / 走线（保证非 GND 焊盘与铺地隔离、GND 焊盘与铺地相连）
+    for (ref, name, x, y, p, net) in pads:
+        if p.get('npth'):
+            continue
+        key = ('C', round(p['pw'], 3)) + ('B',)
+        Bc.setpol('D')
+        Bc.flash(key, x, y)
+    for v in vias:
+        vk = ('VIA', round(B.VIA_PAD, 3)) + ('B',)
+        Bc.setpol('D')
+        Bc.flash(vk, v['x'], v['y'])
+    for t in tracks:
+        if t['layer'] != 1:
+            continue
+        Bc.setpol('D')
+        Bc.draw(('TB', round(t['w'], 3)), t['pts'])
+
+    # 丝印
+    sil = 0.15
+    for (ref, name, x, y, p, net) in pads:
+        if p.get('npth'):
+            continue
+        pass
+    for part in B.PARTS:
+        fp = B.FP[part['fp']]
+        bx1, by1, bx2, by2 = fp['body']
+        pts = [B.rot_xy(px, py, part['rot']) for (px, py) in
+               [(bx1, by1), (bx2, by1), (bx2, by2), (bx1, by2), (bx1, by1)]]
+        pts = [(part['x'] + dx, part['y'] + dy) for (dx, dy) in pts]
+        key = ('S', sil)
+        Fs.aperture(key, 'C', sil)
+        Fs.draw(key, pts)
+        # 参考号 + 值
+        rox, roy = fp['ref_off']
+        dx, dy = B.rot_xy(rox, roy, part['rot'])
+        if part['fp'] != 'mount':
+            add_text(Fs, part['ref'], part['x'] + dx, part['y'] + dy, 1.3, 0)
+        vox, voy = fp['val_off']
+        dx, dy = B.rot_xy(vox, voy, part['rot'])
+        if part['fp'] not in ('mount',):
+            add_text(Fs, part['val'], part['x'] + dx, part['y'] + dy, 1.0, 0)
+        # DIP-8 一脚标记
+        if part['fp'] == 'dip8':
+            cx, cy = part['x'] - 2.6, part['y'] - 0.8
+            Fs.draw(key, [(cx - 0.9, cy - 0.9), (cx + 0.9, cy - 0.9),
+                          (cx + 0.9, cy + 0.9), (cx - 0.9, cy + 0.9), (cx - 0.9, cy - 0.9)])
+    # 丝印文字
+    for (text, x, y, size, rot) in B.SILK_TEXT:
+        add_text(Fs, text, x, y, size * 1.0, rot)
+    # 额外丝印线段（CT 穿线箭头 / 中心孔标识等）
+    for pts in getattr(B, 'SILK_LINES', []):
+        Fs.draw(key, [(px, py) for (px, py) in pts])
+    # 板框
+    key = ('E', 0.15)
+    Ec.aperture(key, 'C', 0.15)
+    Ec.draw(key, board_outline_pts(0.0) + [board_outline_pts(0.0)[0]])
+
+    F.save(os.path.join(GERBER_DIR, 'Gerber_TopLayer.GTL'))
+    Bc.save(os.path.join(GERBER_DIR, 'Gerber_BottomLayer.GBL'))
+    Fs.save(os.path.join(GERBER_DIR, 'Gerber_TopSilkscreenLayer.GTO'))
+    Bs.save(os.path.join(GERBER_DIR, 'Gerber_BottomSilkscreenLayer.GBO'))
+    Fm.save(os.path.join(GERBER_DIR, 'Gerber_TopSolderMaskLayer.GTS'))
+    Bm.save(os.path.join(GERBER_DIR, 'Gerber_BottomSolderMaskLayer.GBS'))
+    Ec.save(os.path.join(GERBER_DIR, 'Gerber_BoardOutlineLayer.GKO'))
+    # 钻孔
+    pth, npth = [], []
+    for (ref, name, x, y, p, net) in pads:
+        if p.get('npth'):
+            npth.append((p['drill'], x, y))
+        else:
+            pth.append((p['drill'], x, y))
+    for v in vias:
+        pth.append((B.VIA_DRILL, v['x'], v['y']))
+    write_drill(os.path.join(GERBER_DIR, 'Drill_PTH_Through.DRL'), pth)
+    write_drill(os.path.join(GERBER_DIR, 'Drill_NPTH_Through.DRL'), npth)
+
+
+def write_drill(path, holes):
+    tools = {}
+    for (d, x, y) in holes:
+        tools.setdefault(round(d, 3), []).append((x, y))
+    lines = ['M48', ';DRILL file', ';FORMAT={-:-/ absolute / metric / decimal}', 'METRIC,TZ']
+    for k, (d, _) in enumerate(sorted(tools.items()), start=1):
+        lines.append('T%dC%.3f' % (k, d))
+    lines += ['%', 'G90', 'G05']
+    for k, (d, pts) in enumerate(sorted(tools.items()), start=1):
+        lines.append('T%d' % k)
+        for (x, y) in pts:
+            lines.append('X%.3fY%.3f' % (x, y))
+    lines.append('T0')
+    lines.append('M30')
+    with open(path, 'w', encoding='ascii') as f:
+        f.write('\n'.join(lines) + '\n')
+
+
+# ------------------------------------------------------------------ 5x7 笔画字体（丝印/装配图）
+FONT = {
+ 'A': ["01110","10001","10001","11111","10001","10001","10001"],
+ 'B': ["11110","10001","10001","11110","10001","10001","11110"],
+ 'C': ["01110","10001","10000","10000","10000","10001","01110"],
+ 'D': ["11110","10001","10001","10001","10001","10001","11110"],
+ 'E': ["11111","10000","10000","11110","10000","10000","11111"],
+ 'F': ["11111","10000","10000","11110","10000","10000","10000"],
+ 'G': ["01110","10001","10000","10111","10001","10001","01111"],
+ 'H': ["10001","10001","10001","11111","10001","10001","10001"],
+ 'I': ["01110","00100","00100","00100","00100","00100","01110"],
+ 'J': ["00111","00010","00010","00010","00010","10010","01100"],
+ 'K': ["10001","10010","10100","11000","10100","10010","10001"],
+ 'L': ["10000","10000","10000","10000","10000","10000","11111"],
+ 'M': ["10001","11011","10101","10101","10001","10001","10001"],
+ 'N': ["10001","11001","10101","10011","10001","10001","10001"],
+ 'O': ["01110","10001","10001","10001","10001","10001","01110"],
+ 'P': ["11110","10001","10001","11110","10000","10000","10000"],
+ 'Q': ["01110","10001","10001","10001","10101","10010","01101"],
+ 'R': ["11110","10001","10001","11110","10100","10010","10001"],
+ 'S': ["01111","10000","10000","01110","00001","00001","11110"],
+ 'T': ["11111","00100","00100","00100","00100","00100","00100"],
+ 'U': ["10001","10001","10001","10001","10001","10001","01110"],
+ 'V': ["10001","10001","10001","10001","10001","01010","00100"],
+ 'W': ["10001","10001","10001","10101","10101","11011","10001"],
+ 'X': ["10001","10001","01010","00100","01010","10001","10001"],
+ 'Y': ["10001","10001","01010","00100","00100","00100","00100"],
+ 'Z': ["11111","00001","00010","00100","01000","10000","11111"],
+ '0': ["01110","10001","10011","10101","11001","10001","01110"],
+ '1': ["00100","01100","00100","00100","00100","00100","01110"],
+ '2': ["01110","10001","00001","00010","00100","01000","11111"],
+ '3': ["11111","00010","00100","00010","00001","10001","01110"],
+ '4': ["00010","00110","01010","10010","11111","00010","00010"],
+ '5': ["11111","10000","11110","00001","00001","10001","01110"],
+ '6': ["00110","01000","10000","11110","10001","10001","01110"],
+ '7': ["11111","00001","00010","00100","01000","01000","01000"],
+ '8': ["01110","10001","10001","01110","10001","10001","01110"],
+ '9': ["01110","10001","10001","01111","00001","00010","01100"],
+ ' ': ["00000"] * 7,
+ '-': ["00000","00000","00000","11111","00000","00000","00000"],
+ '.': ["00000","00000","00000","00000","00000","01100","01100"],
+ '/': ["00001","00001","00010","00100","01000","10000","10000"],
+ '(': ["00010","00100","01000","01000","01000","00100","00010"],
+ ')': ["01000","00100","00010","00010","00010","00100","01000"],
+ '+': ["00000","00100","00100","11111","00100","00100","00000"],
+ '~': ["00000","00000","01001","10110","00000","00000","00000"],
+}
+
+
+def text_cells(text, x, y, h, rot=0):
+    """返回字符像素中心点列表（h=字符高度 mm）"""
+    cw = h * 5 / 7.0
+    gap = cw * 0.45
+    out = []
+    cx = 0.0
+    for ch in str(text).upper():
+        g = FONT.get(ch, FONT[' '])
+        for row in range(7):
+            for col in range(5):
+                if g[row][col] == '1':
+                    px = cx + (col + 0.5) * cw / 5.0
+                    py = y + (6 - row + 0.5) * h / 7.0
+                    out.append((px, py))
+        cx += cw + gap
+    if rot:
+        out = [(px, py) for (px, py) in
+               [(x + (py - y), y - (px - x)) for (px, py) in out]]
+    else:
+        out = [(x + px, py) for (px, py) in out]
+    return out
+
+
+def add_text(g, text, x, y, h, rot=0):
+    cw = h * 5 / 7.0
+    key = ('TXT', round(cw * 0.9 / 5.0, 3))
+    if key not in g.ap:
+        g.aperture(key, 'C', max(0.15, h * 0.16))
+    for (px, py) in text_cells(text, x, y, h, rot):
+        g.flash(key, px, py)
+
+
+# ------------------------------------------------------------------ 渲染
+def render(pads, tracks, vias):
+    os.makedirs(RENDER_DIR, exist_ok=True)
+    from PIL import Image, ImageDraw, ImageFont
+    S = 10  # px/mm
+    W, H = int(BW * S), int(BH * S)
+    try:
+        font = ImageFont.truetype(r'C:\Windows\Fonts\msyh.ttc', 12)
+        font_s = ImageFont.truetype(r'C:\Windows\Fonts\msyh.ttc', 9)
+    except Exception:
+        font = ImageFont.load_default()
+        font_s = font
+
+    def mk(bg):
+        img = Image.new('RGB', (W, H), bg)
+        return img, ImageDraw.Draw(img)
+
+    def P(x, y):
+        return (x * S, (BH - y) * S)
+
+    def ell(draw, cx, cy, r, **kw):
+        x0, y0 = P(cx - r, cy + r)
+        x1, y1 = P(cx + r, cy - r)
+        draw.ellipse([min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)], **kw)
+
+    # 主视图
+    img, d = mk((18, 22, 28))
+    # 底铺地
+    pts = board_outline_pts(0.6)
+    d.polygon([P(x, y) for (x, y) in pts], fill=(24, 48, 72))
+    # 底层走线
+    for t in tracks:
+        if t['layer'] != 1:
+            continue
+        d.line([P(x, y) for (x, y) in t['pts']], fill=(40, 90, 140),
+               width=max(1, int(t['w'] * S)), joint='curve')
+    # 顶层走线
+    for t in tracks:
+        if t['layer'] != 0:
+            continue
+        d.line([P(x, y) for (x, y) in t['pts']], fill=(200, 70, 50),
+               width=max(1, int(t['w'] * S)), joint='curve')
+    # 焊盘
+    for (ref, name, x, y, p, net) in pads:
+        if p.get('npth'):
+            continue
+        r = p['pw'] / 2
+        if net == 'GND':
+            col = (230, 200, 60)
+        else:
+            col = (240, 170, 60)
+        ell(d, x, y, r, fill=col)
+    # 钻孔
+    for (ref, name, x, y, p, net) in pads:
+        ell(d, x, y, p['drill'] / 2, fill=(10, 10, 12))
+    # 过孔
+    for v in vias:
+        ell(d, v['x'], v['y'], B.VIA_PAD / 2, fill=(230, 190, 160))
+        ell(d, v['x'], v['y'], B.VIA_DRILL / 2, fill=(10, 10, 12))
+    # 丝印
+    for part in B.PARTS:
+        fp = B.FP[part['fp']]
+        bx1, by1, bx2, by2 = fp['body']
+        pts = [B.rot_xy(px, py, part['rot']) for (px, py) in
+               [(bx1, by1), (bx2, by1), (bx2, by2), (bx1, by2), (bx1, by1)]]
+        pts = [(part['x'] + dx, part['y'] + dy) for (dx, dy) in pts]
+        d.line([P(x, y) for (x, y) in pts], fill=(245, 245, 240), width=1)
+        if part['fp'] != 'mount':
+            d.text(P(part['x'], part['y'] + 1.0), part['ref'], font=font_s,
+                   fill=(255, 220, 120), anchor='mm')
+    # 板框
+    d.line([P(x, y) for (x, y) in board_outline_pts(0.0) + [board_outline_pts(0.0)[0]]],
+           fill=(150, 220, 150), width=2)
+    img.save(os.path.join(RENDER_DIR, 'PCB_top.png'))
+
+    # 装配图
+    img2, d2 = mk((250, 250, 245))
+    for (ref, name, x, y, p, net) in pads:
+        if p.get('npth'):
+            ell(d2, x, y, p['drill'] / 2, outline=(120, 120, 120), width=1)
+            continue
+        ell(d2, x, y, p['pw'] / 2, fill=(185, 185, 185))
+    for part in B.PARTS:
+        fp = B.FP[part['fp']]
+        bx1, by1, bx2, by2 = fp['body']
+        pts = [B.rot_xy(px, py, part['rot']) for (px, py) in
+               [(bx1, by1), (bx2, by1), (bx2, by2), (bx1, by2), (bx1, by1)]]
+        pts = [(part['x'] + dx, part['y'] + dy) for (dx, dy) in pts]
+        d2.line([P(x, y) for (x, y) in pts], fill=(20, 20, 20), width=1)
+        d2.text(P(part['x'], part['y']), part['ref'], font=font, fill=(0, 0, 160), anchor='mm')
+        d2.text(P(part['x'], part['y'] - 1.6), part['val'], font=font_s, fill=(120, 0, 0), anchor='mm')
+    d2.line([P(x, y) for (x, y) in board_outline_pts(0.0) + [board_outline_pts(0.0)[0]]],
+            fill=(0, 0, 0), width=2)
+    img2.save(os.path.join(RENDER_DIR, 'PCB_assembly.png'))
+    return img, img2
+
+
+# ------------------------------------------------------------------ BOM
+BOM_NOTE = {
+    'J1': 'KF301-2P 5.08mm 接线端子（电压通道 AC 输入 0.5~50V）',
+    'J2': 'KF301-2P 5.08mm 接线端子（电流通道负载回路进出）',
+    'J3': '2.54 单排针 1x4（3V3 / GND / A0 / A1 接 F103 板）',
+    'C104': '0.1uF/50V 径向电容（串在一次回路，草图的"滤波"）',
+    'R1': '1kΩ 轴向 1/4W（草图限流电阻）',
+    'RC': '510Ω 轴向 1/4W（电压通道 burden 采样电阻）',
+    'RD': '510Ω 轴向 1/4W（电流通道 burden 采样电阻）',
+    'RA': '10kΩ 轴向 1/4W（1.65V 偏置分压上臂）',
+    'RB': '10kΩ 轴向 1/4W（1.65V 偏置分压下臂）',
+    'T1': 'SPT204A 电流型电压互感器 2mA/2mA（竖直 4 脚）',
+    'T2': 'SCT254AK 穿心式电流互感器 5A/2.5mA（Φ5 穿心孔）',
+    'U1': 'DIP-8 焊盘留位，**不装件**（以后插 LM358）；只接 3=BIAS、4=GND、8=3V3，其余 5 脚不接',
+    'P1': '板上大焊盘 Φ3.0/Φ1.2，无需采购（电流线穿 CT 后焊此处）',
+    'P2': '板上大焊盘 Φ3.0/Φ1.2，无需采购（电流线穿 CT 后焊此处）',
+}
+
+def gen_bom():
+    os.makedirs(os.path.join(OUT, '..', 'bom'), exist_ok=True)
+    rows = []
+    for part in B.PARTS:
+        if part['fp'] == 'mount':
+            continue
+        fp = B.FP[part['fp']]
+        rows.append(dict(
+            位号=part['ref'], 型号值=part['val'],
+            封装=fp['desc'], 数量=1,
+            备注=BOM_NOTE.get(part['ref'], '')))
+    rows.sort(key=lambda r: (r['封装'], r['型号值']))
+    path = os.path.join(OUT, '..', 'bom', 'BOM_前端板V1.csv')
+    with open(path, 'w', encoding='utf-8-sig', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=['位号', '型号值', '封装', '数量', '备注'])
+        w.writeheader()
+        for r in rows:
+            w.writerow(r)
+    return rows, path
+
+
+if __name__ == '__main__':
+    print('开始自动布线 ...')
+    r, failed = router_main()
+    print('布线失败网络:', failed if failed else '无')
+    for k, t in enumerate(r.tracks):
+        t['id'] = k
+    pads = PADS
+    errs = verify(pads, r.tracks, r.vias)
+    print('校验问题数:', len(errs))
+    for e in errs[:40]:
+        print('  ', e)
+    if errs:
+        print('存在校验问题，先不生成 Gerber'); sys.exit(1)
+    print('过孔数:', len(r.vias), ' 走线段数:', len(r.tracks))
+    gen_gerbers(pads, r.tracks, r.vias)
+    render(pads, r.tracks, r.vias)
+    rows, p = gen_bom()
+    print('Gerber/渲染/BOM 已生成')
