@@ -1,0 +1,15 @@
+M48
+;DRILL file
+;FORMAT={-:-/ absolute / metric / decimal}
+METRIC,TZ
+T1C3.200
+%
+G90
+G05
+T1
+X5.000Y5.000
+X95.000Y5.000
+X5.000Y75.000
+X95.000Y75.000
+T0
+M30

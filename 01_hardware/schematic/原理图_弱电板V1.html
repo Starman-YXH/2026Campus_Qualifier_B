@@ -1,0 +1,527 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+@page { size: 420mm 297mm; margin: 0; }
+html,body { margin:0; padding:0; background:#fff; }
+svg { display:block; width:420mm; height:297mm; }
+</style></head><body><svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420.0 297.0">
+<rect x="0" y="0" width="420.0" height="297.0" fill="#fff"/>
+<text x="12" y="11" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="4.8" fill="#0b2b4a" text-anchor="start" font-weight="bold">2026 电赛校赛 B 题 · 单相功率分析仪 · 弱电（低压）板 V1 — 原理图 / 接线图</text>
+<text x="12" y="17.5" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.1" fill="#555" text-anchor="start">板框 100×80mm ｜ 2 层 ｜ 1.6mm ｜ 蓝丸 STM32F103C8T6 + LM358 偏置 + LM2596-5.0 离散电源 ｜ 依据《PCB 设计指南》第 5 节</text>
+<rect x="12" y="26" width="92" height="50" fill="#f8fbff" stroke="#123" stroke-width="0.25"/>
+<rect x="12" y="26" width="92" height="6.6" fill="#dceaf7" stroke="#123" stroke-width="0.25"/>
+<text x="14" y="30.7" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#0b2b4a" text-anchor="start" font-weight="bold">J5p  2×5 排母（接强电板）</text>
+<circle cx="18" cy="39.0" r="0.4" fill="#123"/>
+<text x="19.6" y="39.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#999" text-anchor="start">1</text>
+<line x1="18" y1="39.0" x2="25" y2="39.0" stroke="#004a9f" stroke-width="0.22"/>
+<text x="26" y="39.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#004a9f" text-anchor="start">ADC0</text>
+<circle cx="18" cy="45.4" r="0.4" fill="#123"/>
+<text x="19.6" y="46.15" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#999" text-anchor="start">3</text>
+<line x1="18" y1="45.4" x2="25" y2="45.4" stroke="#004a9f" stroke-width="0.22"/>
+<text x="26" y="46.15" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#004a9f" text-anchor="start">ADC1</text>
+<circle cx="18" cy="51.8" r="0.4" fill="#123"/>
+<text x="19.6" y="52.55" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#999" text-anchor="start">5</text>
+<line x1="18" y1="51.8" x2="25" y2="51.8" stroke="#004a9f" stroke-width="0.22"/>
+<text x="26" y="52.55" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#004a9f" text-anchor="start">ADC2</text>
+<circle cx="18" cy="58.2" r="0.4" fill="#123"/>
+<text x="19.6" y="58.95" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#999" text-anchor="start">7</text>
+<line x1="18" y1="58.2" x2="25" y2="58.2" stroke="#004a9f" stroke-width="0.22"/>
+<text x="26" y="58.95" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#004a9f" text-anchor="start">ADC3</text>
+<circle cx="18" cy="64.6" r="0.4" fill="#123"/>
+<text x="19.6" y="65.35" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#999" text-anchor="start">9</text>
+<line x1="18" y1="64.6" x2="25" y2="64.6" stroke="#123" stroke-width="0.22"/>
+<text x="26" y="65.35" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#123" text-anchor="start">NC</text>
+<circle cx="54" cy="39.0" r="0.4" fill="#123"/>
+<text x="55.6" y="39.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#999" text-anchor="start">2</text>
+<line x1="54" y1="39.0" x2="61" y2="39.0" stroke="#123" stroke-width="0.22"/>
+<text x="62" y="39.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#123" text-anchor="start">VBIAS</text>
+<circle cx="54" cy="45.4" r="0.4" fill="#123"/>
+<text x="55.6" y="46.15" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#999" text-anchor="start">4</text>
+<line x1="54" y1="45.4" x2="61" y2="45.4" stroke="#123" stroke-width="0.22"/>
+<text x="62" y="46.15" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#123" text-anchor="start">VBIAS</text>
+<circle cx="54" cy="51.8" r="0.4" fill="#123"/>
+<text x="55.6" y="52.55" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#999" text-anchor="start">6</text>
+<line x1="54" y1="51.8" x2="61" y2="51.8" stroke="#123" stroke-width="0.22"/>
+<text x="62" y="52.55" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#123" text-anchor="start">VBIAS</text>
+<circle cx="54" cy="58.2" r="0.4" fill="#123"/>
+<text x="55.6" y="58.95" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#999" text-anchor="start">8</text>
+<line x1="54" y1="58.2" x2="61" y2="58.2" stroke="#123" stroke-width="0.22"/>
+<text x="62" y="58.95" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#123" text-anchor="start">VBIAS</text>
+<circle cx="54" cy="64.6" r="0.4" fill="#123"/>
+<text x="55.6" y="65.35" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#999" text-anchor="start">10</text>
+<line x1="54" y1="64.6" x2="61" y2="64.6" stroke="#123" stroke-width="0.22"/>
+<text x="62" y="65.35" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#123" text-anchor="start">NC</text>
+<text x="14" y="70" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#666" text-anchor="start">P 端→ADC；N 端=VBIAS(1.65V 星形)；9/10 空</text>
+<rect x="12" y="82" width="92" height="44" fill="#f8fbff" stroke="#123" stroke-width="0.25"/>
+<rect x="12" y="82" width="92" height="6.6" fill="#dceaf7" stroke="#123" stroke-width="0.25"/>
+<text x="14" y="86.7" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#0b2b4a" text-anchor="start" font-weight="bold">U1  LM358（5V / VBIAS 跟随器）</text>
+<circle cx="18" cy="95.0" r="0.4" fill="#123"/>
+<text x="16.6" y="95.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#999" text-anchor="end">1</text>
+<line x1="18" y1="95.0" x2="36" y2="95.0" stroke="#123" stroke-width="0.22"/>
+<text x="37" y="95.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#123" text-anchor="start">VBIAS</text>
+<text x="57" y="95.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.6" fill="#888" text-anchor="start">OUT1</text>
+<circle cx="18" cy="101.2" r="0.4" fill="#123"/>
+<text x="16.6" y="101.95" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#999" text-anchor="end">2</text>
+<line x1="18" y1="101.2" x2="36" y2="101.2" stroke="#123" stroke-width="0.22"/>
+<text x="37" y="101.95" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#123" text-anchor="start">VBIAS</text>
+<text x="57" y="101.95" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.6" fill="#888" text-anchor="start">IN1−</text>
+<circle cx="18" cy="107.4" r="0.4" fill="#123"/>
+<text x="16.6" y="108.15" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#999" text-anchor="end">3</text>
+<line x1="18" y1="107.4" x2="36" y2="107.4" stroke="#123" stroke-width="0.22"/>
+<text x="37" y="108.15" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#123" text-anchor="start">DIV</text>
+<text x="57" y="108.15" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.6" fill="#888" text-anchor="start">IN1+</text>
+<circle cx="18" cy="113.6" r="0.4" fill="#123"/>
+<text x="16.6" y="114.35" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#999" text-anchor="end">4</text>
+<line x1="18" y1="113.6" x2="36" y2="113.6" stroke="#0b6b3a" stroke-width="0.22"/>
+<text x="37" y="114.35" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#0b6b3a" text-anchor="start">AGND</text>
+<text x="57" y="114.35" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.6" fill="#888" text-anchor="start">GND</text>
+<text x="14" y="120" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#666" text-anchor="start">5/6/7 脚（第二运放）不接；8 脚接 5V</text>
+<rect x="12" y="132" width="92" height="44" fill="#f8fbff" stroke="#123" stroke-width="0.25"/>
+<rect x="12" y="132" width="92" height="6.6" fill="#dceaf7" stroke="#123" stroke-width="0.25"/>
+<text x="14" y="136.7" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#0b2b4a" text-anchor="start" font-weight="bold">偏置：3V3 → R6 → DIV → R7 → AGND</text>
+<text x="15" y="145" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.8" fill="#333" text-anchor="start">R6 10k ｜ R7 10k</text>
+<text x="15" y="150.5" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.8" fill="#333" text-anchor="start">C3 10µF(+) ‖ C4 100nF</text>
+<line x1="15" y1="156" x2="57" y2="156" stroke="#004a9f" stroke-width="0.3"/>
+<text x="58" y="157" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.8" fill="#004a9f" text-anchor="start">DIV = 1.65V</text>
+<text x="15" y="162" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#004a9f" text-anchor="start">DIV → U1 脚3（IN1+）与 TP3</text>
+<text x="15" y="167" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#0b6b3a" text-anchor="start">VBIAS = U1 脚1=脚2 → J5p 2/4/6/8、TP4</text>
+<text x="15" y="172" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#8a2b00" text-anchor="start">C3 正极接 DIV、负极接 AGND（有极性）</text>
+<rect x="12" y="182" width="92" height="40" fill="#f8fbff" stroke="#123" stroke-width="0.25"/>
+<rect x="12" y="182" width="92" height="6.6" fill="#dceaf7" stroke="#123" stroke-width="0.25"/>
+<text x="14" y="186.7" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#0b2b4a" text-anchor="start" font-weight="bold">J6  UART（1×4 排针）</text>
+<circle cx="18" cy="194.0" r="0.4" fill="#123"/>
+<text x="16.6" y="194.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#999" text-anchor="end">1</text>
+<line x1="18" y1="194.0" x2="34" y2="194.0" stroke="#a03000" stroke-width="0.22"/>
+<text x="35" y="194.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#a03000" text-anchor="start">3V3</text>
+<text x="54" y="194.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.55" fill="#888" text-anchor="start">3V3</text>
+<circle cx="18" cy="200.4" r="0.4" fill="#123"/>
+<text x="16.6" y="201.15" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#999" text-anchor="end">2</text>
+<line x1="18" y1="200.4" x2="34" y2="200.4" stroke="#123" stroke-width="0.22"/>
+<text x="35" y="201.15" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#123" text-anchor="start">TX</text>
+<text x="54" y="201.15" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.55" fill="#888" text-anchor="start">PA9</text>
+<circle cx="18" cy="206.8" r="0.4" fill="#123"/>
+<text x="16.6" y="207.55" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#999" text-anchor="end">3</text>
+<line x1="18" y1="206.8" x2="34" y2="206.8" stroke="#123" stroke-width="0.22"/>
+<text x="35" y="207.55" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#123" text-anchor="start">RX</text>
+<text x="54" y="207.55" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.55" fill="#888" text-anchor="start">PA10</text>
+<circle cx="18" cy="213.2" r="0.4" fill="#123"/>
+<text x="16.6" y="213.95" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#999" text-anchor="end">4</text>
+<line x1="18" y1="213.2" x2="34" y2="213.2" stroke="#444" stroke-width="0.22"/>
+<text x="35" y="213.95" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#444" text-anchor="start">DGND</text>
+<text x="54" y="213.95" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.55" fill="#888" text-anchor="start">DGND</text>
+<text x="14" y="217.5" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#666" text-anchor="start">115200 8N1，TX/RX 交叉接 USB-TTL</text>
+<rect x="112" y="26" width="160" height="122.0" fill="#f8fbff" stroke="#123" stroke-width="0.25"/>
+<rect x="112" y="26" width="160" height="6.6" fill="#dceaf7" stroke="#123" stroke-width="0.25"/>
+<text x="114" y="30.7" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#0b2b4a" text-anchor="start" font-weight="bold">U0  蓝丸 STM32F103C8T6（2×20 排母，排距 17.78 / 针距 2.54）</text>
+<text x="118" y="37.5" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#0b6b3a" text-anchor="start">左排 1→20（从上到下）</text>
+<text x="266" y="37.5" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#0b6b3a" text-anchor="end">右排 1→20（从上到下）</text>
+<circle cx="115" cy="43.0" r="0.4" fill="#123"/>
+<line x1="115" y1="43.0" x2="118.0" y2="43.0" stroke="#c00" stroke-width="0.22"/>
+<text x="118.8" y="43.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="start">PB12</text>
+<text x="128.5" y="43.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="start">L1</text>
+<text x="134.0" y="43.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#c00" text-anchor="start">NC</text>
+<circle cx="269" cy="43.0" r="0.4" fill="#123"/>
+<line x1="266.0" y1="43.0" x2="269" y2="43.0" stroke="#444" stroke-width="0.22"/>
+<text x="265.2" y="43.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="end">GND</text>
+<text x="255.5" y="43.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="end">R1</text>
+<text x="250.0" y="43.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#444" text-anchor="end">DGND</text>
+<line x1="156" y1="43.0" x2="228" y2="43.0" stroke="#e4e8ee" stroke-width="0.12"/>
+<circle cx="115" cy="48.35" r="0.4" fill="#123"/>
+<line x1="115" y1="48.35" x2="118.0" y2="48.35" stroke="#c00" stroke-width="0.22"/>
+<text x="118.8" y="49.1" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="start">PB13</text>
+<text x="128.5" y="49.1" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="start">L2</text>
+<text x="134.0" y="49.1" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#c00" text-anchor="start">NC</text>
+<circle cx="269" cy="48.35" r="0.4" fill="#123"/>
+<line x1="266.0" y1="48.35" x2="269" y2="48.35" stroke="#444" stroke-width="0.22"/>
+<text x="265.2" y="49.1" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="end">GND</text>
+<text x="255.5" y="49.1" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="end">R2</text>
+<text x="250.0" y="49.1" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#444" text-anchor="end">DGND</text>
+<line x1="156" y1="48.35" x2="228" y2="48.35" stroke="#e4e8ee" stroke-width="0.12"/>
+<circle cx="115" cy="53.7" r="0.4" fill="#123"/>
+<line x1="115" y1="53.7" x2="118.0" y2="53.7" stroke="#c00" stroke-width="0.22"/>
+<text x="118.8" y="54.45" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="start">PB14</text>
+<text x="128.5" y="54.45" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="start">L3</text>
+<text x="134.0" y="54.45" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#c00" text-anchor="start">NC</text>
+<circle cx="269" cy="53.7" r="0.4" fill="#123"/>
+<line x1="266.0" y1="53.7" x2="269" y2="53.7" stroke="#a03000" stroke-width="0.22"/>
+<text x="265.2" y="54.45" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="end">3V3</text>
+<text x="255.5" y="54.45" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="end">R3</text>
+<text x="250.0" y="54.45" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#a03000" text-anchor="end">3V3</text>
+<line x1="156" y1="53.7" x2="228" y2="53.7" stroke="#e4e8ee" stroke-width="0.12"/>
+<circle cx="115" cy="59.05" r="0.4" fill="#123"/>
+<line x1="115" y1="59.05" x2="118.0" y2="59.05" stroke="#c00" stroke-width="0.22"/>
+<text x="118.8" y="59.8" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="start">PB15</text>
+<text x="128.5" y="59.8" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="start">L4</text>
+<text x="134.0" y="59.8" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#c00" text-anchor="start">NC</text>
+<circle cx="269" cy="59.05" r="0.4" fill="#123"/>
+<line x1="266.0" y1="59.05" x2="269" y2="59.05" stroke="#c00" stroke-width="0.22"/>
+<text x="265.2" y="59.8" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="end">NRST</text>
+<text x="255.5" y="59.8" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="end">R4</text>
+<text x="250.0" y="59.8" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#c00" text-anchor="end">NC</text>
+<line x1="156" y1="59.05" x2="228" y2="59.05" stroke="#e4e8ee" stroke-width="0.12"/>
+<circle cx="115" cy="64.4" r="0.4" fill="#123"/>
+<line x1="115" y1="64.4" x2="118.0" y2="64.4" stroke="#c00" stroke-width="0.22"/>
+<text x="118.8" y="65.15" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="start">PA8</text>
+<text x="128.5" y="65.15" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="start">L5</text>
+<text x="134.0" y="65.15" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#c00" text-anchor="start">NC</text>
+<circle cx="269" cy="64.4" r="0.4" fill="#123"/>
+<line x1="266.0" y1="64.4" x2="269" y2="64.4" stroke="#c00" stroke-width="0.22"/>
+<text x="265.2" y="65.15" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="end">PB11</text>
+<text x="255.5" y="65.15" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="end">R5</text>
+<text x="250.0" y="65.15" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#c00" text-anchor="end">NC</text>
+<line x1="156" y1="64.4" x2="228" y2="64.4" stroke="#e4e8ee" stroke-width="0.12"/>
+<circle cx="115" cy="69.75" r="0.4" fill="#123"/>
+<line x1="115" y1="69.75" x2="118.0" y2="69.75" stroke="#123" stroke-width="0.22"/>
+<text x="118.8" y="70.5" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="start">PA9</text>
+<text x="128.5" y="70.5" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="start">L6</text>
+<text x="134.0" y="70.5" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#123" text-anchor="start">TX</text>
+<circle cx="269" cy="69.75" r="0.4" fill="#123"/>
+<line x1="266.0" y1="69.75" x2="269" y2="69.75" stroke="#c00" stroke-width="0.22"/>
+<text x="265.2" y="70.5" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="end">PB10</text>
+<text x="255.5" y="70.5" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="end">R6</text>
+<text x="250.0" y="70.5" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#c00" text-anchor="end">NC</text>
+<line x1="156" y1="69.75" x2="228" y2="69.75" stroke="#e4e8ee" stroke-width="0.12"/>
+<circle cx="115" cy="75.1" r="0.4" fill="#123"/>
+<line x1="115" y1="75.1" x2="118.0" y2="75.1" stroke="#123" stroke-width="0.22"/>
+<text x="118.8" y="75.85" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="start">PA10</text>
+<text x="128.5" y="75.85" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="start">L7</text>
+<text x="134.0" y="75.85" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#123" text-anchor="start">RX</text>
+<circle cx="269" cy="75.1" r="0.4" fill="#123"/>
+<line x1="266.0" y1="75.1" x2="269" y2="75.1" stroke="#123" stroke-width="0.22"/>
+<text x="265.2" y="75.85" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="end">PB1</text>
+<text x="255.5" y="75.85" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="end">R7</text>
+<text x="250.0" y="75.85" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#123" text-anchor="end">GEAR1</text>
+<line x1="156" y1="75.1" x2="228" y2="75.1" stroke="#e4e8ee" stroke-width="0.12"/>
+<circle cx="115" cy="80.44999999999999" r="0.4" fill="#123"/>
+<line x1="115" y1="80.44999999999999" x2="118.0" y2="80.44999999999999" stroke="#c00" stroke-width="0.22"/>
+<text x="118.8" y="81.19999999999999" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="start">PA11</text>
+<text x="128.5" y="81.19999999999999" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="start">L8</text>
+<text x="134.0" y="81.19999999999999" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#c00" text-anchor="start">NC</text>
+<circle cx="269" cy="80.44999999999999" r="0.4" fill="#123"/>
+<line x1="266.0" y1="80.44999999999999" x2="269" y2="80.44999999999999" stroke="#123" stroke-width="0.22"/>
+<text x="265.2" y="81.19999999999999" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="end">PB0</text>
+<text x="255.5" y="81.19999999999999" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="end">R8</text>
+<text x="250.0" y="81.19999999999999" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#123" text-anchor="end">GEAR0</text>
+<line x1="156" y1="80.44999999999999" x2="228" y2="80.44999999999999" stroke="#e4e8ee" stroke-width="0.12"/>
+<circle cx="115" cy="85.8" r="0.4" fill="#123"/>
+<line x1="115" y1="85.8" x2="118.0" y2="85.8" stroke="#c00" stroke-width="0.22"/>
+<text x="118.8" y="86.55" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="start">PA12</text>
+<text x="128.5" y="86.55" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="start">L9</text>
+<text x="134.0" y="86.55" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#c00" text-anchor="start">NC</text>
+<circle cx="269" cy="85.8" r="0.4" fill="#123"/>
+<line x1="266.0" y1="85.8" x2="269" y2="85.8" stroke="#004a9f" stroke-width="0.22"/>
+<text x="265.2" y="86.55" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="end">PA7</text>
+<text x="255.5" y="86.55" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="end">R9</text>
+<text x="250.0" y="86.55" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#004a9f" text-anchor="end">ADC3</text>
+<line x1="156" y1="85.8" x2="228" y2="85.8" stroke="#e4e8ee" stroke-width="0.12"/>
+<circle cx="115" cy="91.15" r="0.4" fill="#123"/>
+<line x1="115" y1="91.15" x2="118.0" y2="91.15" stroke="#c00" stroke-width="0.22"/>
+<text x="118.8" y="91.9" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="start">PA15</text>
+<text x="128.5" y="91.9" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="start">L10</text>
+<text x="134.0" y="91.9" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#c00" text-anchor="start">NC</text>
+<circle cx="269" cy="91.15" r="0.4" fill="#123"/>
+<line x1="266.0" y1="91.15" x2="269" y2="91.15" stroke="#004a9f" stroke-width="0.22"/>
+<text x="265.2" y="91.9" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="end">PA6</text>
+<text x="255.5" y="91.9" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="end">R10</text>
+<text x="250.0" y="91.9" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#004a9f" text-anchor="end">ADC2</text>
+<line x1="156" y1="91.15" x2="228" y2="91.15" stroke="#e4e8ee" stroke-width="0.12"/>
+<circle cx="115" cy="96.5" r="0.4" fill="#123"/>
+<line x1="115" y1="96.5" x2="118.0" y2="96.5" stroke="#c00" stroke-width="0.22"/>
+<text x="118.8" y="97.25" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="start">PB3</text>
+<text x="128.5" y="97.25" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="start">L11</text>
+<text x="134.0" y="97.25" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#c00" text-anchor="start">NC</text>
+<circle cx="269" cy="96.5" r="0.4" fill="#123"/>
+<line x1="266.0" y1="96.5" x2="269" y2="96.5" stroke="#004a9f" stroke-width="0.22"/>
+<text x="265.2" y="97.25" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="end">PA5</text>
+<text x="255.5" y="97.25" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="end">R11</text>
+<text x="250.0" y="97.25" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#004a9f" text-anchor="end">ADC1</text>
+<line x1="156" y1="96.5" x2="228" y2="96.5" stroke="#e4e8ee" stroke-width="0.12"/>
+<circle cx="115" cy="101.85" r="0.4" fill="#123"/>
+<line x1="115" y1="101.85" x2="118.0" y2="101.85" stroke="#c00" stroke-width="0.22"/>
+<text x="118.8" y="102.6" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="start">PB4</text>
+<text x="128.5" y="102.6" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="start">L12</text>
+<text x="134.0" y="102.6" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#c00" text-anchor="start">NC</text>
+<circle cx="269" cy="101.85" r="0.4" fill="#123"/>
+<line x1="266.0" y1="101.85" x2="269" y2="101.85" stroke="#004a9f" stroke-width="0.22"/>
+<text x="265.2" y="102.6" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="end">PA4</text>
+<text x="255.5" y="102.6" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="end">R12</text>
+<text x="250.0" y="102.6" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#004a9f" text-anchor="end">ADC0</text>
+<line x1="156" y1="101.85" x2="228" y2="101.85" stroke="#e4e8ee" stroke-width="0.12"/>
+<circle cx="115" cy="107.19999999999999" r="0.4" fill="#123"/>
+<line x1="115" y1="107.19999999999999" x2="118.0" y2="107.19999999999999" stroke="#c00" stroke-width="0.22"/>
+<text x="118.8" y="107.94999999999999" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="start">PB5</text>
+<text x="128.5" y="107.94999999999999" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="start">L13</text>
+<text x="134.0" y="107.94999999999999" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#c00" text-anchor="start">NC</text>
+<circle cx="269" cy="107.19999999999999" r="0.4" fill="#123"/>
+<line x1="266.0" y1="107.19999999999999" x2="269" y2="107.19999999999999" stroke="#c00" stroke-width="0.22"/>
+<text x="265.2" y="107.94999999999999" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="end">PA3</text>
+<text x="255.5" y="107.94999999999999" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="end">R13</text>
+<text x="250.0" y="107.94999999999999" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#c00" text-anchor="end">NC</text>
+<line x1="156" y1="107.19999999999999" x2="228" y2="107.19999999999999" stroke="#e4e8ee" stroke-width="0.12"/>
+<circle cx="115" cy="112.55" r="0.4" fill="#123"/>
+<line x1="115" y1="112.55" x2="118.0" y2="112.55" stroke="#c00" stroke-width="0.22"/>
+<text x="118.8" y="113.3" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="start">PB6</text>
+<text x="128.5" y="113.3" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="start">L14</text>
+<text x="134.0" y="113.3" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#c00" text-anchor="start">NC</text>
+<circle cx="269" cy="112.55" r="0.4" fill="#123"/>
+<line x1="266.0" y1="112.55" x2="269" y2="112.55" stroke="#c00" stroke-width="0.22"/>
+<text x="265.2" y="113.3" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="end">PA2</text>
+<text x="255.5" y="113.3" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="end">R14</text>
+<text x="250.0" y="113.3" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#c00" text-anchor="end">NC</text>
+<line x1="156" y1="112.55" x2="228" y2="112.55" stroke="#e4e8ee" stroke-width="0.12"/>
+<circle cx="115" cy="117.89999999999999" r="0.4" fill="#123"/>
+<line x1="115" y1="117.89999999999999" x2="118.0" y2="117.89999999999999" stroke="#c00" stroke-width="0.22"/>
+<text x="118.8" y="118.64999999999999" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="start">PB7</text>
+<text x="128.5" y="118.64999999999999" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="start">L15</text>
+<text x="134.0" y="118.64999999999999" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#c00" text-anchor="start">NC</text>
+<circle cx="269" cy="117.89999999999999" r="0.4" fill="#123"/>
+<line x1="266.0" y1="117.89999999999999" x2="269" y2="117.89999999999999" stroke="#c00" stroke-width="0.22"/>
+<text x="265.2" y="118.64999999999999" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="end">PA1</text>
+<text x="255.5" y="118.64999999999999" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="end">R15</text>
+<text x="250.0" y="118.64999999999999" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#c00" text-anchor="end">NC</text>
+<line x1="156" y1="117.89999999999999" x2="228" y2="117.89999999999999" stroke="#e4e8ee" stroke-width="0.12"/>
+<circle cx="115" cy="123.25" r="0.4" fill="#123"/>
+<line x1="115" y1="123.25" x2="118.0" y2="123.25" stroke="#123" stroke-width="0.22"/>
+<text x="118.8" y="124.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="start">PB8</text>
+<text x="128.5" y="124.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="start">L16</text>
+<text x="134.0" y="124.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#123" text-anchor="start">SCL</text>
+<circle cx="269" cy="123.25" r="0.4" fill="#123"/>
+<line x1="266.0" y1="123.25" x2="269" y2="123.25" stroke="#c00" stroke-width="0.22"/>
+<text x="265.2" y="124.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="end">PA0</text>
+<text x="255.5" y="124.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="end">R16</text>
+<text x="250.0" y="124.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#c00" text-anchor="end">NC</text>
+<line x1="156" y1="123.25" x2="228" y2="123.25" stroke="#e4e8ee" stroke-width="0.12"/>
+<circle cx="115" cy="128.6" r="0.4" fill="#123"/>
+<line x1="115" y1="128.6" x2="118.0" y2="128.6" stroke="#123" stroke-width="0.22"/>
+<text x="118.8" y="129.35" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="start">PB9</text>
+<text x="128.5" y="129.35" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="start">L17</text>
+<text x="134.0" y="129.35" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#123" text-anchor="start">SDA</text>
+<circle cx="269" cy="128.6" r="0.4" fill="#123"/>
+<line x1="266.0" y1="128.6" x2="269" y2="128.6" stroke="#c00" stroke-width="0.22"/>
+<text x="265.2" y="129.35" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="end">PC15</text>
+<text x="255.5" y="129.35" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="end">R17</text>
+<text x="250.0" y="129.35" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#c00" text-anchor="end">NC</text>
+<line x1="156" y1="128.6" x2="228" y2="128.6" stroke="#e4e8ee" stroke-width="0.12"/>
+<circle cx="115" cy="133.95" r="0.4" fill="#123"/>
+<line x1="115" y1="133.95" x2="118.0" y2="133.95" stroke="#a03000" stroke-width="0.22"/>
+<text x="118.8" y="134.7" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="start">5V</text>
+<text x="128.5" y="134.7" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="start">L18</text>
+<text x="134.0" y="134.7" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#a03000" text-anchor="start">5V</text>
+<circle cx="269" cy="133.95" r="0.4" fill="#123"/>
+<line x1="266.0" y1="133.95" x2="269" y2="133.95" stroke="#c00" stroke-width="0.22"/>
+<text x="265.2" y="134.7" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="end">PC14</text>
+<text x="255.5" y="134.7" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="end">R18</text>
+<text x="250.0" y="134.7" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#c00" text-anchor="end">NC</text>
+<line x1="156" y1="133.95" x2="228" y2="133.95" stroke="#e4e8ee" stroke-width="0.12"/>
+<circle cx="115" cy="139.3" r="0.4" fill="#123"/>
+<line x1="115" y1="139.3" x2="118.0" y2="139.3" stroke="#444" stroke-width="0.22"/>
+<text x="118.8" y="140.05" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="start">GND</text>
+<text x="128.5" y="140.05" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="start">L19</text>
+<text x="134.0" y="140.05" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#444" text-anchor="start">DGND</text>
+<circle cx="269" cy="139.3" r="0.4" fill="#123"/>
+<line x1="266.0" y1="139.3" x2="269" y2="139.3" stroke="#c00" stroke-width="0.22"/>
+<text x="265.2" y="140.05" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="end">PC13</text>
+<text x="255.5" y="140.05" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="end">R19</text>
+<text x="250.0" y="140.05" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#c00" text-anchor="end">NC</text>
+<line x1="156" y1="139.3" x2="228" y2="139.3" stroke="#e4e8ee" stroke-width="0.12"/>
+<circle cx="115" cy="144.64999999999998" r="0.4" fill="#123"/>
+<line x1="115" y1="144.64999999999998" x2="118.0" y2="144.64999999999998" stroke="#a03000" stroke-width="0.22"/>
+<text x="118.8" y="145.39999999999998" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="start">3V3</text>
+<text x="128.5" y="145.39999999999998" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="start">L20</text>
+<text x="134.0" y="145.39999999999998" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#a03000" text-anchor="start">3V3</text>
+<circle cx="269" cy="144.64999999999998" r="0.4" fill="#123"/>
+<line x1="266.0" y1="144.64999999999998" x2="269" y2="144.64999999999998" stroke="#c00" stroke-width="0.22"/>
+<text x="265.2" y="145.39999999999998" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#333" text-anchor="end">VBAT</text>
+<text x="255.5" y="145.39999999999998" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#999" text-anchor="end">R20</text>
+<text x="250.0" y="145.39999999999998" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#c00" text-anchor="end">NC</text>
+<line x1="156" y1="144.64999999999998" x2="228" y2="144.64999999999998" stroke="#e4e8ee" stroke-width="0.12"/>
+<rect x="112" y="156" width="74" height="40" fill="#f8fbff" stroke="#123" stroke-width="0.25"/>
+<rect x="112" y="156" width="74" height="6.6" fill="#dceaf7" stroke="#123" stroke-width="0.25"/>
+<text x="114" y="160.7" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#0b2b4a" text-anchor="start" font-weight="bold">OLED（1×4 排母）</text>
+<circle cx="118" cy="168.0" r="0.4" fill="#123"/>
+<text x="116.6" y="168.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#999" text-anchor="end">1</text>
+<line x1="118" y1="168.0" x2="132" y2="168.0" stroke="#444" stroke-width="0.22"/>
+<text x="133" y="168.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#444" text-anchor="start">DGND</text>
+<text x="152" y="168.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.55" fill="#888" text-anchor="start">DGND</text>
+<circle cx="118" cy="174.4" r="0.4" fill="#123"/>
+<text x="116.6" y="175.15" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#999" text-anchor="end">2</text>
+<line x1="118" y1="174.4" x2="132" y2="174.4" stroke="#a03000" stroke-width="0.22"/>
+<text x="133" y="175.15" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#a03000" text-anchor="start">3V3</text>
+<text x="152" y="175.15" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.55" fill="#888" text-anchor="start">3V3</text>
+<circle cx="118" cy="180.8" r="0.4" fill="#123"/>
+<text x="116.6" y="181.55" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#999" text-anchor="end">3</text>
+<line x1="118" y1="180.8" x2="132" y2="180.8" stroke="#123" stroke-width="0.22"/>
+<text x="133" y="181.55" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#123" text-anchor="start">SCL</text>
+<text x="152" y="181.55" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.55" fill="#888" text-anchor="start">PB8</text>
+<circle cx="118" cy="187.2" r="0.4" fill="#123"/>
+<text x="116.6" y="187.95" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#999" text-anchor="end">4</text>
+<line x1="118" y1="187.2" x2="132" y2="187.2" stroke="#123" stroke-width="0.22"/>
+<text x="133" y="187.95" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#123" text-anchor="start">SDA</text>
+<text x="152" y="187.95" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.55" fill="#888" text-anchor="start">PB9</text>
+<rect x="190" y="156" width="82" height="40" fill="#f8fbff" stroke="#123" stroke-width="0.25"/>
+<rect x="190" y="156" width="82" height="6.6" fill="#dceaf7" stroke="#123" stroke-width="0.25"/>
+<text x="192" y="160.7" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#0b2b4a" text-anchor="start" font-weight="bold">J7  SWD（1×4 排针）</text>
+<circle cx="196" cy="168.0" r="0.4" fill="#123"/>
+<text x="194.6" y="168.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#999" text-anchor="end">1</text>
+<line x1="196" y1="168.0" x2="210" y2="168.0" stroke="#a03000" stroke-width="0.22"/>
+<text x="211" y="168.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#a03000" text-anchor="start">3V3</text>
+<circle cx="196" cy="174.4" r="0.4" fill="#123"/>
+<text x="194.6" y="175.15" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#999" text-anchor="end">2</text>
+<line x1="196" y1="174.4" x2="210" y2="174.4" stroke="#c00" stroke-width="0.22"/>
+<text x="211" y="175.15" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#c00" text-anchor="start">PA13/PA14 悬空</text>
+<circle cx="196" cy="180.8" r="0.4" fill="#123"/>
+<text x="194.6" y="181.55" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#999" text-anchor="end">3</text>
+<line x1="196" y1="180.8" x2="210" y2="180.8" stroke="#c00" stroke-width="0.22"/>
+<text x="211" y="181.55" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#c00" text-anchor="start">PA13/PA14 悬空</text>
+<circle cx="196" cy="187.2" r="0.4" fill="#123"/>
+<text x="194.6" y="187.95" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#999" text-anchor="end">4</text>
+<line x1="196" y1="187.2" x2="210" y2="187.2" stroke="#444" stroke-width="0.22"/>
+<text x="211" y="187.95" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#444" text-anchor="start">DGND</text>
+<text x="192" y="189" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#c00" text-anchor="start">PA13/PA14 焊盘不连板内网 →</text>
+<text x="192" y="193" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#c00" text-anchor="start">装好后飞 2 根线到蓝丸底部 4 针</text>
+<rect x="280" y="26" width="128" height="84" fill="#f8fbff" stroke="#123" stroke-width="0.25"/>
+<rect x="280" y="26" width="128" height="6.6" fill="#dceaf7" stroke="#123" stroke-width="0.25"/>
+<text x="282" y="30.7" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#0b2b4a" text-anchor="start" font-weight="bold">电源：J8(7.4V) → LM2596-5.0 → 5V</text>
+<rect x="283" y="35.4" width="122" height="8.2" fill="#fff8ee" stroke="#c96" stroke-width="0.25"/>
+<text x="285" y="40.8" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#a03000" text-anchor="start" font-weight="bold">J8</text>
+<text x="297" y="40.8" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.5" fill="#333" text-anchor="start">KF301-2P  1=+VIN  2=DGND</text>
+<rect x="283" y="45.3" width="122" height="8.2" fill="#fff8ee" stroke="#c96" stroke-width="0.25"/>
+<text x="285" y="50.699999999999996" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#a03000" text-anchor="start" font-weight="bold">C1</text>
+<text x="297" y="50.699999999999996" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.5" fill="#333" text-anchor="start">220µF/25V  (+ 接 VIN)</text>
+<rect x="283" y="55.199999999999996" width="122" height="8.2" fill="#fff8ee" stroke="#c96" stroke-width="0.25"/>
+<text x="285" y="60.599999999999994" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#a03000" text-anchor="start" font-weight="bold">U2</text>
+<text x="297" y="60.599999999999994" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.5" fill="#333" text-anchor="start">LM2596-5.0 TO-220-5  1=VIN 2=SW 3=GND 4=FB 5=ON/OFF</text>
+<rect x="283" y="65.10000000000001" width="122" height="8.2" fill="#fff8ee" stroke="#c96" stroke-width="0.25"/>
+<text x="285" y="70.5" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#a03000" text-anchor="start" font-weight="bold">L1</text>
+<text x="297" y="70.5" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.5" fill="#333" text-anchor="start">100µH  SW → 5V</text>
+<rect x="283" y="75.00000000000001" width="122" height="8.2" fill="#fff8ee" stroke="#c96" stroke-width="0.25"/>
+<text x="285" y="80.4" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#a03000" text-anchor="start" font-weight="bold">C2</text>
+<text x="297" y="80.4" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.5" fill="#333" text-anchor="start">220µF/10V  (+ 接 5V)</text>
+<rect x="283" y="84.90000000000002" width="122" height="8.2" fill="#fff8ee" stroke="#c96" stroke-width="0.25"/>
+<text x="285" y="90.30000000000001" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#a03000" text-anchor="start" font-weight="bold">D9</text>
+<text x="297" y="90.30000000000001" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.5" fill="#333" text-anchor="start">SS34  阳极=DGND，阴极=SW</text>
+<text x="283" y="100" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.6" fill="#a03000" text-anchor="start">5V → 蓝丸 L18 / U1 脚8 / OLED VDD / TP1</text>
+<text x="283" y="104.5" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.6" fill="#666" text-anchor="start">3V3 由蓝丸板载 LDO；开关回路面积要小、远离模拟区</text>
+<rect x="280" y="116" width="128" height="50" fill="#f8fbff" stroke="#123" stroke-width="0.25"/>
+<rect x="280" y="116" width="128" height="6.6" fill="#dceaf7" stroke="#123" stroke-width="0.25"/>
+<text x="282" y="120.7" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#0b2b4a" text-anchor="start" font-weight="bold">档位跳线 JP2 / JP3</text>
+<text x="283" y="128.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#333" text-anchor="start">JP2-1</text>
+<line x1="294" y1="128.0" x2="304" y2="128.0" stroke="#a03000" stroke-width="0.22"/>
+<text x="305" y="128.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#a03000" text-anchor="start">3V3</text>
+<text x="283" y="134.05" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#333" text-anchor="start">JP2-2</text>
+<line x1="294" y1="133.3" x2="304" y2="133.3" stroke="#123" stroke-width="0.22"/>
+<text x="305" y="134.05" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#123" text-anchor="start">GEAR0</text>
+<text x="283" y="139.35" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#333" text-anchor="start">JP2-3</text>
+<line x1="294" y1="138.6" x2="304" y2="138.6" stroke="#444" stroke-width="0.22"/>
+<text x="305" y="139.35" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#444" text-anchor="start">DGND</text>
+<text x="283" y="144.65" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#333" text-anchor="start">JP3-1</text>
+<line x1="294" y1="143.9" x2="304" y2="143.9" stroke="#a03000" stroke-width="0.22"/>
+<text x="305" y="144.65" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#a03000" text-anchor="start">3V3</text>
+<text x="283" y="149.95" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#333" text-anchor="start">JP3-2</text>
+<line x1="294" y1="149.2" x2="304" y2="149.2" stroke="#123" stroke-width="0.22"/>
+<text x="305" y="149.95" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#123" text-anchor="start">GEAR1</text>
+<text x="283" y="155.25" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#333" text-anchor="start">JP3-3</text>
+<line x1="294" y1="154.5" x2="304" y2="154.5" stroke="#444" stroke-width="0.22"/>
+<text x="305" y="155.25" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#444" text-anchor="start">DGND</text>
+<text x="283" y="161" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#666" text-anchor="start">00=50V / 01=5V / 10=220V；换档必须断电</text>
+<rect x="280" y="172" width="128" height="26" fill="#f8fbff" stroke="#123" stroke-width="0.25"/>
+<rect x="280" y="172" width="128" height="6.6" fill="#dceaf7" stroke="#123" stroke-width="0.25"/>
+<text x="282" y="176.7" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#0b2b4a" text-anchor="start" font-weight="bold">J8  电池（KF301-2P）</text>
+<circle cx="286" cy="184.0" r="0.4" fill="#123"/>
+<text x="284.6" y="184.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#999" text-anchor="end">1</text>
+<line x1="286" y1="184.0" x2="302" y2="184.0" stroke="#a03000" stroke-width="0.22"/>
+<text x="303" y="184.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#a03000" text-anchor="start">VIN</text>
+<circle cx="286" cy="190.4" r="0.4" fill="#123"/>
+<text x="284.6" y="191.15" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#999" text-anchor="end">2</text>
+<line x1="286" y1="190.4" x2="302" y2="190.4" stroke="#444" stroke-width="0.22"/>
+<text x="303" y="191.15" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.75" fill="#444" text-anchor="start">DGND</text>
+<rect x="280" y="204" width="128" height="44" fill="#f8fbff" stroke="#123" stroke-width="0.25"/>
+<rect x="280" y="204" width="128" height="6.6" fill="#dceaf7" stroke="#123" stroke-width="0.25"/>
+<text x="282" y="208.7" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#0b2b4a" text-anchor="start" font-weight="bold">测试盘 TP1~TP7（Φ1.8 裸铜）</text>
+<circle cx="286" cy="218.0" r="1.0" fill="#c60"/>
+<text x="288" y="218.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#333" text-anchor="start">TP1=5V</text>
+<circle cx="316" cy="218.0" r="1.0" fill="#c60"/>
+<text x="318" y="218.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#333" text-anchor="start">TP2=3V3</text>
+<circle cx="346" cy="218.0" r="1.0" fill="#c60"/>
+<text x="348" y="218.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#333" text-anchor="start">TP3=DIV</text>
+<circle cx="376" cy="218.0" r="1.0" fill="#c60"/>
+<text x="378" y="218.75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#333" text-anchor="start">TP4=VBIAS</text>
+<circle cx="286" cy="227.5" r="1.0" fill="#c60"/>
+<text x="288" y="228.25" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#333" text-anchor="start">TP5=PA4/ADC0</text>
+<circle cx="316" cy="227.5" r="1.0" fill="#c60"/>
+<text x="318" y="228.25" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#333" text-anchor="start">TP6=PA5/ADC1</text>
+<circle cx="346" cy="227.5" r="1.0" fill="#c60"/>
+<text x="348" y="228.25" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#333" text-anchor="start">TP7=AGND</text>
+<text x="283" y="242" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.55" fill="#555" text-anchor="start">上电自检：5V≈5.0V、3V3≈3.3V、DIV/VBIAS≈1.65V、PA4~PA7 静态≈1.65V</text>
+<rect x="12" y="228" width="290" height="34" fill="#f8fbff" stroke="#123" stroke-width="0.25"/>
+<rect x="12" y="228" width="290" height="6.6" fill="#dceaf7" stroke="#123" stroke-width="0.25"/>
+<text x="14" y="232.7" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.4" fill="#0b2b4a" text-anchor="start" font-weight="bold">地：AGND 与 DGND 仅在 P_LINK（0Ω）单点相连</text>
+<text x="15" y="240" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#0b6b3a" text-anchor="start">AGND（左侧模拟区铺铜）：R7 下端、C3−、C4.2、U1 脚4、TP7、P_LINK-1</text>
+<text x="15" y="245" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.6" fill="#444" text-anchor="start">DGND（其余铺铜）：蓝丸 GND、OLED GND、J6/J7 GND、J8-2、C1−、C2−、D9 阳极、U2-3/5、JP2-3、JP3-3、P_LINK-2</text>
+<text x="15" y="250" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.7" fill="#8a2b00" text-anchor="start">P_LINK 必须装 0Ω；未装时两块地不通、ADC 读数会漂。底层铺铜已按此分区，勿自己短接！</text>
+<text x="15" y="255" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#555" text-anchor="start">四路 ADC（PA4~PA7）走线尽量短；I2C（PB8/PB9）走底层，不穿模拟区。</text>
+<text x="15" y="259.5" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.65" fill="#555" text-anchor="start">线宽：信号 0.30mm；5V/3V3/VIN 0.60mm；地 0.80mm（铺铜）；过孔 0.40/0.80 盖油。</text>
+<line x1="266" y1="237" x2="266" y2="240.0" stroke="#123" stroke-width="0.3"/>
+<line x1="264.0" y1="240.0" x2="268.0" y2="240.0" stroke="#123" stroke-width="0.3"/>
+<line x1="264.7" y1="241.1" x2="267.3" y2="241.1" stroke="#123" stroke-width="0.3"/>
+<line x1="265.4" y1="242.2" x2="266.6" y2="242.2" stroke="#123" stroke-width="0.3"/>
+<text x="268.6" y="241.8" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.8" fill="#0b6b3a" text-anchor="start">AGND</text>
+<line x1="286" y1="237" x2="286" y2="240.0" stroke="#123" stroke-width="0.3"/>
+<line x1="284.0" y1="240.0" x2="288.0" y2="240.0" stroke="#123" stroke-width="0.3"/>
+<line x1="284.7" y1="241.1" x2="287.3" y2="241.1" stroke="#123" stroke-width="0.3"/>
+<line x1="285.4" y1="242.2" x2="286.6" y2="242.2" stroke="#123" stroke-width="0.3"/>
+<text x="288.6" y="241.8" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.8" fill="#444" text-anchor="start">DGND</text>
+<rect x="12" y="266" width="290" height="26" fill="#fcfdff" stroke="#123" stroke-width="0.25"/>
+<rect x="12" y="266" width="290" height="6.6" fill="#dceaf7" stroke="#123" stroke-width="0.25"/>
+<text x="14" y="270.7" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.3" fill="#0b2b4a" text-anchor="start" font-weight="bold">网络表（与 board.py 一致，装配核对用）</text>
+<text x="15" y="277.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.5" fill="#a03000" text-anchor="start" font-weight="bold">VIN</text>
+<text x="28" y="277.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#333" text-anchor="start">J8.1, C1.1, U2.1</text>
+<text x="15" y="278.85" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.5" fill="#a03000" text-anchor="start" font-weight="bold">SW</text>
+<text x="28" y="278.85" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#333" text-anchor="start">U2.2, L1.1, D9.K</text>
+<text x="15" y="280.7" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.5" fill="#a03000" text-anchor="start" font-weight="bold">5V</text>
+<text x="28" y="280.7" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#333" text-anchor="start">L1.2, C2.1, U2.4, U0.L18, U1.8, TP1.1</text>
+<text x="15" y="282.55" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.5" fill="#a03000" text-anchor="start" font-weight="bold">3V3</text>
+<text x="28" y="282.55" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#333" text-anchor="start">U0.L20, U0.R3, OLED.2, JP2.1, JP3.1, R6.1, J6.1, J7.1, TP2.1</text>
+<text x="15" y="284.4" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.5" fill="#123" text-anchor="start" font-weight="bold">VBIAS</text>
+<text x="28" y="284.4" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#333" text-anchor="start">U1.1, U1.2, J5p.2, J5p.4, J5p.6, J5p.8, TP4.1</text>
+<text x="15" y="286.25" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.5" fill="#123" text-anchor="start" font-weight="bold">DIV</text>
+<text x="28" y="286.25" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#333" text-anchor="start">R6.2, R7.1, U1.3, C3.1, C4.1, TP3.1</text>
+<text x="15" y="288.1" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.5" fill="#004a9f" text-anchor="start" font-weight="bold">ADC0</text>
+<text x="28" y="288.1" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#333" text-anchor="start">J5p.1, U0.R12, TP5.1</text>
+<text x="15" y="289.95" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.5" fill="#004a9f" text-anchor="start" font-weight="bold">ADC1</text>
+<text x="28" y="289.95" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#333" text-anchor="start">J5p.3, U0.R11, TP6.1</text>
+<text x="15" y="291.8" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.5" fill="#004a9f" text-anchor="start" font-weight="bold">ADC2</text>
+<text x="28" y="291.8" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#333" text-anchor="start">J5p.5, U0.R10</text>
+<text x="161" y="277.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.5" fill="#004a9f" text-anchor="start" font-weight="bold">ADC3</text>
+<text x="174" y="277.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#333" text-anchor="start">J5p.7, U0.R9</text>
+<text x="161" y="278.85" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.5" fill="#123" text-anchor="start" font-weight="bold">SCL</text>
+<text x="174" y="278.85" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#333" text-anchor="start">U0.L16, OLED.3</text>
+<text x="161" y="280.7" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.5" fill="#123" text-anchor="start" font-weight="bold">SDA</text>
+<text x="174" y="280.7" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#333" text-anchor="start">U0.L17, OLED.4</text>
+<text x="161" y="282.55" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.5" fill="#123" text-anchor="start" font-weight="bold">TX</text>
+<text x="174" y="282.55" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#333" text-anchor="start">U0.L6, J6.2</text>
+<text x="161" y="284.4" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.5" fill="#123" text-anchor="start" font-weight="bold">RX</text>
+<text x="174" y="284.4" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#333" text-anchor="start">U0.L7, J6.3</text>
+<text x="161" y="286.25" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.5" fill="#123" text-anchor="start" font-weight="bold">GEAR0</text>
+<text x="174" y="286.25" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#333" text-anchor="start">U0.R8, JP2.2</text>
+<text x="161" y="288.1" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.5" fill="#123" text-anchor="start" font-weight="bold">GEAR1</text>
+<text x="174" y="288.1" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#333" text-anchor="start">U0.R7, JP3.2</text>
+<text x="161" y="289.95" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.5" fill="#0b6b3a" text-anchor="start" font-weight="bold">AGND</text>
+<text x="174" y="289.95" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#333" text-anchor="start">R7.2, C3.2, C4.2, U1.4, TP7.1, P_LINK.1</text>
+<text x="161" y="291.8" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.5" fill="#444" text-anchor="start" font-weight="bold">DGND</text>
+<text x="174" y="291.8" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.3" fill="#333" text-anchor="start">U0.L19, U0.R1, U0.R2, OLED.1, J6.4, J7.4, J8.2, C1.2, C2.2, D9.A, U2.3, U2.5, JP2.3, JP3.3, P_LINK.2</text>
+<rect x="308" y="266" width="100" height="26" fill="#fcfdff" stroke="#123" stroke-width="0.25"/>
+<rect x="308" y="266" width="100" height="6.6" fill="#dceaf7" stroke="#123" stroke-width="0.25"/>
+<text x="310" y="270.7" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="2.2" fill="#0b2b4a" text-anchor="start" font-weight="bold">图签</text>
+<text x="310" y="276.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.55" fill="#666" text-anchor="start">图名</text>
+<text x="319" y="276.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.55" fill="#123" text-anchor="start">弱电板 V1 原理图/接线图</text>
+<text x="370" y="276.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.55" fill="#666" text-anchor="start">版本</text>
+<text x="380" y="276.0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.55" fill="#123" text-anchor="start">V1.0</text>
+<text x="310" y="281.2" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.55" fill="#666" text-anchor="start">板框</text>
+<text x="319" y="281.2" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.55" fill="#123" text-anchor="start">100×80mm 2层 1.6mm</text>
+<text x="370" y="281.2" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.55" fill="#666" text-anchor="start">图号</text>
+<text x="380" y="281.2" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.55" fill="#123" text-anchor="start">B-LV-01</text>
+<text x="310" y="286.4" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.55" fill="#666" text-anchor="start">主控</text>
+<text x="319" y="286.4" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.55" fill="#123" text-anchor="start">江协板蓝丸 F103C8T6</text>
+<text x="370" y="286.4" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.55" fill="#666" text-anchor="start">依据</text>
+<text x="380" y="286.4" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="1.55" fill="#123" text-anchor="start">指南第5节</text>
+</svg></body></html>
