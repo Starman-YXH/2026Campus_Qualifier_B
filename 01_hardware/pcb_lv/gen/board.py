@@ -15,8 +15,66 @@ LM2596-5.0 离散电源 / OLED 1×4 排母 / UART / SWD / 档位跳线 / 7 个�
 import math
 
 BOARD = dict(w=100.0, h=80.0, corner_r=3.0, thickness=1.6, copper=1.0)
-EDGE_CLEAR = 0.6
+EDGE_CLEAR = 0.6          # 板边（直边）留空，用于铺铜/布线边界（V1 遗留值）
 GRID = 0.635
+HOLE_CLEAR = 0.30         # 孔边到孔边最小间距（嘉立创EDA otherClearance 默认 0.30mm）
+EDGE_CU_CLEAR = 0.30      # 铜（走线/过孔/焊盘/铺铜）到板框（3mm 倒角多边形）最小间隙
+
+
+def board_polygon(inset=0.0):
+    """板框倒角多边形（逆时针）：100×80，四角 45° 倒角 corner_r=3mm，不是圆弧。
+    inset = 向内垂直偏移距离（倒角边按 45° 法向平移 inset）。"""
+    w, h, r = BOARD['w'], BOARD['h'], BOARD['corner_r']
+    c = r + inset * (2 ** 0.5 - 1.0)     # 倒角斜边与直边的交点到板角的距离
+    return [(c, inset), (w - c, inset), (w - inset, c), (w - inset, h - c),
+            (w - c, h - inset), (c, h - inset), (inset, h - c), (inset, c)]
+
+
+def outline_signed_dist(x, y):
+    """点到板框倒角多边形的有符号距离：板内为正，板外为负。"""
+    poly = board_polygon(0.0)
+    best = 1e18
+    n = len(poly)
+    for i in range(n):
+        ax, ay = poly[i]
+        bx, by = poly[(i + 1) % n]
+        ex, ey = bx - ax, by - ay
+        L = (ex * ex + ey * ey) ** 0.5
+        d = (ex * (y - ay) - ey * (x - ax)) / L      # 逆时针多边形：内部在左侧为正
+        if d < best:
+            best = d
+    return best
+
+
+def clip_poly(subject, clip):
+    """凸多边形裁剪（Sutherland–Hodgman）：返回 subject ∩ clip（clip 为逆时针凸多边形）。"""
+    def inside(p, a, b):
+        return (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) >= -1e-12
+
+    def inter(p, q, a, b):
+        x1, y1 = p; x2, y2 = q; x3, y3 = a; x4, y4 = b
+        den = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4)
+        if abs(den) < 1e-15:
+            return q
+        t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / den
+        return (round(x1 + t * (x2 - x1), 4), round(y1 + t * (y2 - y1), 4))
+
+    out = list(subject)
+    for i in range(len(clip)):
+        a, b = clip[i], clip[(i + 1) % len(clip)]
+        inp, out = out, []
+        if not inp:
+            break
+        s = inp[-1]
+        for e in inp:
+            if inside(e, a, b):
+                if not inside(s, a, b):
+                    out.append(inter(s, e, a, b))
+                out.append(e)
+            elif inside(s, a, b):
+                out.append(inter(s, e, a, b))
+            s = e
+    return out
 
 # ---------------------------------------------------------------- 封装库
 FP = {}
@@ -218,6 +276,12 @@ POURS = [
         [(0.6, 0.6), (99.4, 0.6), (99.4, 23.4), (0.6, 23.4)],
         [(42.6, 23.4), (99.4, 23.4), (99.4, 79.4), (42.6, 79.4)]]),
 ]
+
+# V1.1：铺铜按倒角多边形裁剪（内缩 EDGE_CU_CLEAR+0.3=0.6mm），不再让四角铜皮探出倒角边
+_POUR_CLIP = board_polygon(0.6)
+for _pz in POURS:
+    _pz['polys'] = [clip_poly(_poly, _POUR_CLIP) for _poly in _pz['polys']]
+    assert all(len(_p) >= 3 for _p in _pz['polys']), '铺铜裁剪失败: %s' % _pz['net']
 
 
 # 电源部分手动布线（LM2596 开关回路 + 5V 分配）：宽 0.6mm，走线短、回路面积小

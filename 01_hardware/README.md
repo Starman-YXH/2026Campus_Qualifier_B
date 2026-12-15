@@ -60,14 +60,17 @@
 
 ---
 
-### 弱电（低压）板 V1（`pcb_lv/`，2026-12）
+### 弱电（低压）板 V1.1（`pcb_lv/`，2026-12）
+
+> **V1.1 修正**（嘉立创EDA 专业版导入后 DRC 实测）：① 孔到孔 ≥0.30mm（过孔避让 U1.2 / J5p.6 脚孔，实测最小 0.361mm）；② 铜到板框（3mm 倒角多边形）≥0.30mm（3V3 右上角收边、铺铜按倒角裁剪）；③ 原理图全网络标签化，网表与 PCB 逐字一致（导入后**不要点"导入更新"**）。
 
 | 文件 | 说明 |
 | --- | --- |
-| `pcb_lv/Gerber_弱电板V1_嘉立创.zip` | **弱电板打样文件**（100×80mm，2 层） |
+| `pcb_lv/Gerber_弱电板V1_嘉立创.zip` | **弱电板打样文件**（100×80mm，2 层，V1.1） |
 | `pcb_lv/doc/PCB布局图_弱电板V1.pdf` | A3 布局图 |
 | `pcb_lv/doc/1比1核对图_弱电板V1.pdf` | A4 1:1，核对蓝丸排母 17.78/2.54 与 LM2596 1.7mm 脚距 |
-| `pcb_lv/doc/弱电板设计说明与打样指南.md` | 元件/网络表、装配顺序、调试判据、安全红线 |
+| `pcb_lv/doc/弱电板设计说明与打样指南.md` | 元件/网络表、V1.1 修订、装配顺序、调试判据、安全红线 |
+| `pcb_lv/kicad/` | KiCad 7 工程（.kicad_sch/.kicad_pcb/.kicad_pro）+ `弱电板V1_KiCad导入包.zip` + 导入说明 |
 | `schematic/原理图_弱电板V1.pdf` | A3 原理图/接线图（引脚图 + 网络表） |
 | `bom_lv/BOM_弱电板V1.xlsx` · `.csv` | 弱电板 BOM（26 个位号） |
-| `pcb_lv/gen/` | 弱电板设计源文件（board/pcb_fab/build_docs/gen_sch/self_check_lv） |
+| `pcb_lv/gen/` | 弱电板设计源文件（board/pcb_fab/gen_kicad/validate_kicad/build_docs/gen_sch/self_check_lv） |

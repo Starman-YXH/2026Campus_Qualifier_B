@@ -92,7 +92,8 @@ refs = sorted(p.properties[0].value for p in sch.schematicSymbols
 print('  元件位号:', ' '.join(refs))
 want_refs = sorted(p['ref'] for p in B.PARTS if p['fp'] != 'mount')
 check(refs == want_refs, '位号与 board.py 一致')
-check(len(sch.libSymbols) == 15, 'lib_symbols=15')
+# V1.1：去掉 GND/+PWR 两个电源符号（改用网络标签），lib_symbols 15 → 13
+check(len(sch.libSymbols) == 13, 'lib_symbols=13 (V1.1 去掉 GND/+PWR 电源符号)')
 
 print()
 print('总结果:', '全部通过 ✅' if ok else '存在失败 ❌')

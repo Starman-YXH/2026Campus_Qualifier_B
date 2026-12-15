@@ -44,6 +44,15 @@ def track_w(net):
     return B.NET_CLASS.get(net, {}).get('width', B.DEFAULT_TRACK_W)
 
 
+# ---- V1.1 新规则：孔到孔 ≥0.30mm / 铜到板框（倒角多边形）≥0.30mm ----
+HOLE_CLEAR = getattr(B, 'HOLE_CLEAR', 0.30)          # 孔边到孔边（嘉立创EDA otherClearance 默认 0.30）
+EDGE_CU_CLEAR = getattr(B, 'EDGE_CU_CLEAR', 0.30)    # 铜到板框（safeSpacing 板框↔导线 默认 0.30）
+HOLE_MARGIN = HOLE_CLEAR + 0.05                      # 布线器留 0.05 余量 → ≥0.35
+_MAX_HALF = max([B.DEFAULT_TRACK_W / 2.0] + [c.get('width', 0) / 2.0 for c in B.NET_CLASS.values()])
+# 走线中心/过孔中心 / 焊盘中心到板框的最小距离（保证铜边≥EDGE_CU_CLEAR）
+EDGE_MARGIN = EDGE_CU_CLEAR + max(_MAX_HALF, B.VIA_PAD / 2.0) + 0.05
+
+
 # ------------------------------------------------------------------ 自动布线
 DIRS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
 
@@ -79,13 +88,13 @@ class Router:
                         self.hard[layer][idx(i, j)] = 1
 
     def _mark_static_obstacles(self):
-        # 板边
+        # 板框：按 100×80 四角 3mm 45° 倒角多边形（B.board_polygon）判定，
+        # 中心距板框 < EDGE_MARGIN 的栅格禁布（保证走线/过孔铜边距板边 ≥0.30mm）
         for layer in (0, 1):
             for j in range(NY):
                 for i in range(NX):
                     x, y = xy(i, j)
-                    if x < B.EDGE_CLEAR or x > BW - B.EDGE_CLEAR or \
-                       y < B.EDGE_CLEAR or y > BH - B.EDGE_CLEAR:
+                    if B.outline_signed_dist(x, y) < EDGE_MARGIN:
                         self.blocked[layer][idx(i, j)] = 1
         # 焊盘：其它网络的焊盘在布线前动态屏蔽，这里先记下
         # 安装孔等永久障碍
@@ -152,13 +161,31 @@ class Router:
             return False
         return self.blocked[layer][idx(i, j)] == 0
 
+    def hole_ok(self, x, y, drill=None):
+        """V1.1：孔到孔（孔边到孔边）≥HOLE_MARGIN，对所有焊盘孔（含同网络）与已放过的过孔。
+        嘉立创EDA DRC 的 otherClearance/holeClearance 默认 0.30mm；这里布线留 0.35mm。"""
+        drill = B.VIA_DRILL if drill is None else drill
+        for (ref, name, px, py, p, pnet) in self.pads:
+            pd = p.get('drill', 0)
+            if pd <= 0:
+                continue
+            if math.hypot(x - px, y - py) - drill / 2.0 - pd / 2.0 < HOLE_MARGIN:
+                return False
+        for v in self.vias:
+            if math.hypot(x - v['x'], y - v['y']) - drill < HOLE_MARGIN:
+                return False
+        return True
+
     def can_via(self, i, j):
-        """过孔铜环同时落在两层，需要两层 3x3 邻域都空闲"""
+        """过孔铜环同时落在两层，需要两层 3x3 邻域都空闲；且满足孔到孔规则"""
         for layer in (0, 1):
             for dj in (-1, 0, 1):
                 for di in (-1, 0, 1):
                     if not self.free(i + di, j + dj, layer):
                         return False
+        x, y = xy(i, j)
+        if not self.hole_ok(x, y):
+            return False
         return True
 
     def astar(self, start, goal, w, layer_pref=0):
@@ -548,6 +575,38 @@ def verify(pads, tracks, vias=()):
             d = math.hypot(xa - xb, ya - yb)
             if d < rr + B.CLEARANCE - 1e-6:
                 errors.append(f'[间距] 焊盘 {ra}.{na}({neta}) ↔ {rb}.{nb}({netb}) = {d:.2f} < {rr + B.CLEARANCE:.2f}')
+    # 3) 孔到孔（V1.1）：焊盘孔 / 过孔 / NPTH 之间，孔边到孔边 ≥ B.HOLE_CLEAR (0.30mm)
+    holes = []
+    for (ref, name, x, y, p, net) in pads:
+        if p.get('drill', 0) > 0:
+            holes.append(('%s.%s' % (ref, name), p['drill'], x, y))
+    for k, v in enumerate(vias):
+        holes.append(('过孔%s(%.2f,%.2f)' % (v['net'], v['x'], v['y']), B.VIA_DRILL, v['x'], v['y']))
+    for i in range(len(holes)):
+        for j in range(i + 1, len(holes)):
+            a, b = holes[i], holes[j]
+            gap = math.hypot(a[2] - b[2], a[3] - b[3]) - a[1] / 2.0 - b[1] / 2.0
+            if gap < B.HOLE_CLEAR - 1e-6:
+                errors.append('[孔距] %s ↔ %s = %.3f < %.2f' % (a[0], b[0], gap, B.HOLE_CLEAR))
+    # 4) 铜到板框（100×80 四角 3mm 45° 倒角多边形）≥ EDGE_CU_CLEAR (0.30mm)
+    def _edge_err(label, dcu):
+        if dcu < EDGE_CU_CLEAR - 1e-6:
+            errors.append('[板边] %s 铜边距板框 %.3f < %.2f' % (label, dcu, EDGE_CU_CLEAR))
+
+    for t in tracks:
+        worst = min(B.outline_signed_dist(px, py) for (px, py) in t['pts'])
+        _edge_err('走线 %s' % t['net'], worst - t['w'] / 2.0)
+    for v in vias:
+        _edge_err('过孔 %s(%.2f,%.2f)' % (v['net'], v['x'], v['y']),
+                  B.outline_signed_dist(v['x'], v['y']) - B.VIA_PAD / 2.0)
+    for (ref, name, x, y, p, net) in pads:
+        r = 0.0 if p.get('npth') else (p['pw'] / 2.0 if p['shape'] == 'c' else max(p['pw'], p['ph']) / 2.0)
+        _edge_err('焊盘 %s.%s%s' % (ref, name, '(NPTH)' if p.get('npth') else ''),
+                  B.outline_signed_dist(x, y) - r)
+    for pz in getattr(B, 'POURS', []):
+        for poly in pz['polys']:
+            worst = min(B.outline_signed_dist(px, py) for (px, py) in poly)
+            _edge_err('铺铜 %s' % pz['net'], worst)
     return errors
 
 

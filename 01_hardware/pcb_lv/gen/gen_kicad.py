@@ -491,33 +491,9 @@ def lib_symbols():
                 [S('symbol'), 'TP_1_1',
                  _pin('passive', 'line', 0, 0, 90, 1.524, '1', '1')]])
 
-    lib.append([S('symbol'), 'LV_V1:GND',
-                [S('power')], [S('pin_names'), [S('offset'), 0]],
-                [S('in_bom'), S('yes')], [S('on_board'), S('yes')],
-                _prop('Reference', '#PWR', 0, -6.35, 0, hide=True),
-                _prop('Value', 'GND', 0, -3.81, 0),
-                _prop('Footprint', '', 0, 0, 0, hide=True),
-                _prop('Datasheet', '~', 0, 0, 0, hide=True),
-                [S('symbol'), 'GND_0_1',
-                 _poly([(0, 0), (0, -1.27)]),
-                 _poly([(-1.27, -1.27), (1.27, -1.27)]),
-                 _poly([(-0.762, -1.905), (0.762, -1.905)]),
-                 _poly([(-0.254, -2.54), (0.254, -2.54)])],
-                [S('symbol'), 'GND_1_1',
-                 _pin('power_in', 'line', 0, 0, 270, 0, 'GND', '1')]])
-
-    lib.append([S('symbol'), 'LV_V1:+PWR',
-                [S('power')], [S('pin_names'), [S('offset'), 0]],
-                [S('in_bom'), S('yes')], [S('on_board'), S('yes')],
-                _prop('Reference', '#PWR', 0, 3.81, 0, hide=True),
-                _prop('Value', 'V+', 0, 3.81, 0),
-                _prop('Footprint', '', 0, 0, 0, hide=True),
-                _prop('Datasheet', '~', 0, 0, 0, hide=True),
-                [S('symbol'), '+PWR_0_1',
-                 _poly([(0, 0), (0, 1.27)]),
-                 _poly([(-0.762, 1.27), (0, 2.54), (0.762, 1.27)])],
-                [S('symbol'), '+PWR_1_1',
-                 _pin('power_in', 'line', 0, 0, 90, 0, 'V+', '1')]])
+    # V1.1：不再提供 GND / +PWR 电源符号 —— 嘉立创EDA 导入 KiCad 时会把电源符号
+    # 按符号名生成 "LV_V1_GND" / "LV_V1_+PWR" 之类网络，与 PCB 网名（AGND/DGND/VIN/5V/3V3）
+    # 不一致 → "网表错误" / 导入更新把 PCB 网表冲掉。所有网络统一改用网络标签（label）标注。
     return lib
 
 
@@ -629,13 +605,13 @@ def build_kicad_sch():
             [S('uuid'), '"%s"' % ROOT_UUID],
             [S('paper'), 'A3'],
             [S('title_block'),
-             [S('title'), '2026 电赛校赛 B 题 单相功率分析仪 - 弱电（低压）板 V1'],
+             [S('title'), '2026 电赛校赛 B 题 单相功率分析仪 - 弱电（低压）板 V1.1'],
              [S('date'), '2026-12-11'],
-             [S('rev'), 'A'],
+             [S('rev'), 'V1.1'],
              [S('company'), '硬件组'],
              [S('comment'), 1, '蓝丸2x20排母 / LM2596-5.0 离散电源 / LM358 VBIAS 1.65V 跟随'],
              [S('comment'), 2, 'J5p 四路差分输入(2/4/6/8 接 VBIAS) / AGND-DGND 经 P_LINK 0R 单点'],
-             [S('comment'), 3, '网络表与 board.py 完全一致']]]
+             [S('comment'), 3, 'V1.1：全部网络用标签标注（无电源符号），原理图网表与 PCB 网表逐字一致']]]
     root.append(lib_symbols())
 
     wires, labels, symbols, noconn = [], [], [], []
@@ -661,27 +637,22 @@ def build_kicad_sch():
                           [S('pts'), [S('xy'), ax, ay], [S('xy'), bx, by]],
                           [S('stroke'), [S('width'), 0], [S('type'), S('default')]],
                           [S('uuid'), U('wire', part['ref'], pnum)]])
-            if net in ('AGND', 'DGND'):
-                pwr_idx += 1
-                symbols.append(_power_instance('LV_V1:GND', net, '#PWR%02d' % pwr_idx, bx, by))
-            elif net in ('VIN', '5V', '3V3'):
-                pwr_idx += 1
-                symbols.append(_power_instance('LV_V1:+PWR', net, '#PWR%02d' % pwr_idx, bx, by))
+            if sdir_x < 0:
+                ang, just = 180, 'left'
+            elif sdir_x > 0:
+                ang, just = 0, 'left'
+            elif sdir_y < 0:
+                ang, just = 90, 'left'
             else:
-                if sdir_x < 0:
-                    ang, just = 180, 'left'
-                elif sdir_x > 0:
-                    ang, just = 0, 'left'
-                elif sdir_y < 0:
-                    ang, just = 90, 'left'
-                else:
-                    ang, just = 270, 'left'
-                labels.append([S('label'), net,
-                               [S('at'), bx, by, ang],
-                               [S('effects'),
-                                [S('font'), [S('size'), 1.27, 1.27]],
-                                [S('justify'), S(just), S('bottom')]],
-                               [S('uuid'), U('label', part['ref'], pnum)]])
+                ang, just = 270, 'left'
+            # V1.1：AGND/DGND/VIN/5V/3V3 也一律用网络标签（与 PCB 网名逐字一致），
+            # 避免导入嘉立创EDA时电源符号被改名为 LV_V1_GND / LV_V1_+PWR。
+            labels.append([S('label'), net,
+                           [S('at'), bx, by, ang],
+                           [S('effects'),
+                            [S('font'), [S('size'), 1.27, 1.27]],
+                            [S('justify'), S(just), S('bottom')]],
+                           [S('uuid'), U('label', part['ref'], pnum)]])
     root.extend(wires)
     root.extend(labels)
     root.extend(noconn)
@@ -723,23 +694,33 @@ def kicad_pro():
     }
 
 
-README_IMPORT = '''# 弱电板 V1 · 导入嘉立创EDA专业版说明
+README_IMPORT = '''# 弱电板 V1.1 · 导入嘉立创EDA专业版说明
 
-本目录是 KiCad 7 工程（LVboard_V1.kicad_{sch,pcb,pro}）。
+本目录是 KiCad 7 工程（LVboard_V1.kicad_{sch,pcb,pro}）。**V1.1 修订**（相对 V1.0）：
+1. 过孔避让 U1.2 / J5p.6 的脚孔：所有孔对孔边到孔边 ≥0.30mm（布线器加了几何规则）；
+2. 3V3 右上角（设计坐标 (97.7,-79.4) 附近）收边：走线/过孔/焊盘/铺铜到板框（100×80 四角 3mm 45° 倒角）≥0.30mm；
+3. **原理图网络标签与 PCB 网名完全一致**（全部用 label，不再用电源符号，避免导入时出现 `LV_V1_GND` / `LV_V1_+PWR` 网络）。
 
 ## 导入步骤
 1. 打开 https://pro.lceda.cn/editor （专业版）
 2. 文件 → 导入 → KiCad → 选 `弱电板V1_KiCad导入包.zip`（官方要求 zip 形式）
 3. 解析后在工程列表打开
 
-## 导入后必做
-- **重建铺铜**：底层 AGND/DGND 两块铺铜是 zone(fill yes)，导入后需手动重建才显示填充
-- **重设 DRC 规则**：间距 0.25mm / 线宽 0.3mm（电源 0.6mm）/ 过孔 0.4-0.8
-- 自定义符号/封装会降级为普通件：焊盘、走线、网络都保留，符号↔封装关联可能要重新指定
-- 蓝丸排母 40 脚引脚名（PB12...VBAT）以丝印/符号脚名为准；排距 17.78mm、针距 2.54mm
+## 导入后必做（按顺序）
+1. **不要点"导入更新 / 应用网表"**：本版原理图网表与 PCB 网表已逐焊盘一致（见 gen/self_check_lv.py 的"网表一致"检查）。
+   若 DRC 仍报"网表错误（导入更新）"，**忽略即可**（KiCad 转换链路的比对提示，不影响 PCB 与 Gerber）；
+   一旦点了"导入更新"，PCB 焊盘网络会被清空/改名 → 必须重新导入本 zip。
+2. **改 DRC 规则**（设计 → 设计规则）：
+   - 物理 → 过孔尺寸 → viaSize：**过孔内直径最小 0.5 → 0.4**（本板过孔 孔 0.4 / 盘 0.8，嘉立创标准工艺；要改"过孔外直径"不用动）；
+   - 间距 → 安全间距：**铺铜/内电层** 这一行/列里的 `0.254` 改成 **0.25**（铺铜×导线可改 0.2）；文字/图片×铺铜 的 `0.254` 也改 0.25；
+   - 其他间距 → 孔到孔保持 **0.3**（本版所有孔对孔边距 ≥0.30，不用降）。
+3. **重建铺铜**：设计 → 重建铺铜（Shift+B）；底层 AGND/DGND 两块铺铜是 zone，导入后需手动重建才显示填充。
+4. **跑 DRC**：设计 → 检查 DRC。预期：间距类 0 违规；"网表错误（导入更新）"1 条可忽略。
+5. 自定义符号/封装会降级为普通件：焊盘、走线、网络都保留，符号↔封装关联可能要重新指定；
+   蓝丸排母 40 脚引脚名（PB12...VBAT）以丝印/符号脚名为准；排距 17.78mm、针距 2.54mm。
 
 ## 与 Gerber 的关系
-打样仍用 `01_hardware/pcb_lv/Gerber_弱电板V1_嘉立创.zip`（已过 DRC/铺铜/解析自检）。
+打样仍用 `01_hardware/pcb_lv/Gerber_弱电板V1_嘉立创.zip`（V1.1 已重新生成：孔到孔、铜到板边、网表三项自检全绿）。
 导入 EDA 仅用于查看/编辑，不要用 EDA 重导出的 Gerber 覆盖打样包。
 
 ## 直接打开（不经过嘉立创EDA）

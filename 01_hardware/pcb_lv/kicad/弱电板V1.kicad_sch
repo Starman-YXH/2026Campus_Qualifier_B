@@ -4,13 +4,13 @@
   (uuid "\"ebb9fe6d-641d-5be1-858d-fba98bcf36b4\"")
   (paper "A3")
   (title_block
-    (title "2026 电赛校赛 B 题 单相功率分析仪 - 弱电（低压）板 V1")
+    (title "2026 电赛校赛 B 题 单相功率分析仪 - 弱电（低压）板 V1.1")
     (date "2026-12-11")
-    (rev "A")
+    (rev "V1.1")
     (company "硬件组")
     (comment 1 "蓝丸2x20排母 / LM2596-5.0 离散电源 / LM358 VBIAS 1.65V 跟随")
     (comment 2 "J5p 四路差分输入(2/4/6/8 接 VBIAS) / AGND-DGND 经 P_LINK 0R 单点")
-    (comment 3 "网络表与 board.py 完全一致")
+    (comment 3 "V1.1：全部网络用标签标注（无电源符号），原理图网表与 PCB 网表逐字一致")
   )
   (lib_symbols
     (symbol
@@ -2827,245 +2827,6 @@
         )
       )
     )
-    (symbol
-      "LV_V1:GND"
-      (power)
-      (pin_names
-        (offset 0)
-      )
-      (in_bom yes)
-      (on_board yes)
-      (property
-        "Reference"
-        "#PWR"
-        (at 0 -6.35 0)
-        (effects
-          (font
-            (size 1.27 1.27)
-          )
-          hide
-        )
-      )
-      (property
-        "Value"
-        "GND"
-        (at 0 -3.81 0)
-        (effects
-          (font
-            (size 1.27 1.27)
-          )
-        )
-      )
-      (property
-        "Footprint"
-        ""
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)
-          )
-          hide
-        )
-      )
-      (property
-        "Datasheet"
-        "~"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)
-          )
-          hide
-        )
-      )
-      (symbol
-        "GND_0_1"
-        (polyline
-          (pts
-            (xy 0 0)
-            (xy 0 -1.27)
-          )
-          (stroke
-            (width 0.254)
-            (type default)
-          )
-          (fill
-            (type none)
-          )
-        )
-        (polyline
-          (pts
-            (xy -1.27 -1.27)
-            (xy 1.27 -1.27)
-          )
-          (stroke
-            (width 0.254)
-            (type default)
-          )
-          (fill
-            (type none)
-          )
-        )
-        (polyline
-          (pts
-            (xy -0.762 -1.905)
-            (xy 0.762 -1.905)
-          )
-          (stroke
-            (width 0.254)
-            (type default)
-          )
-          (fill
-            (type none)
-          )
-        )
-        (polyline
-          (pts
-            (xy -0.254 -2.54)
-            (xy 0.254 -2.54)
-          )
-          (stroke
-            (width 0.254)
-            (type default)
-          )
-          (fill
-            (type none)
-          )
-        )
-      )
-      (symbol
-        "GND_1_1"
-        (pin
-          power_in
-          line
-          (at 0 0 270)
-          (length 0)
-          (name
-            "GND"
-            (effects
-              (font
-                (size 1.27 1.27)
-              )
-            )
-          )
-          (number
-            "1"
-            (effects
-              (font
-                (size 1.27 1.27)
-              )
-            )
-          )
-        )
-      )
-    )
-    (symbol
-      "LV_V1:+PWR"
-      (power)
-      (pin_names
-        (offset 0)
-      )
-      (in_bom yes)
-      (on_board yes)
-      (property
-        "Reference"
-        "#PWR"
-        (at 0 3.81 0)
-        (effects
-          (font
-            (size 1.27 1.27)
-          )
-          hide
-        )
-      )
-      (property
-        "Value"
-        "V+"
-        (at 0 3.81 0)
-        (effects
-          (font
-            (size 1.27 1.27)
-          )
-        )
-      )
-      (property
-        "Footprint"
-        ""
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)
-          )
-          hide
-        )
-      )
-      (property
-        "Datasheet"
-        "~"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27)
-          )
-          hide
-        )
-      )
-      (symbol
-        "+PWR_0_1"
-        (polyline
-          (pts
-            (xy 0 0)
-            (xy 0 1.27)
-          )
-          (stroke
-            (width 0.254)
-            (type default)
-          )
-          (fill
-            (type none)
-          )
-        )
-        (polyline
-          (pts
-            (xy -0.762 1.27)
-            (xy 0 2.54)
-            (xy 0.762 1.27)
-          )
-          (stroke
-            (width 0.254)
-            (type default)
-          )
-          (fill
-            (type none)
-          )
-        )
-      )
-      (symbol
-        "+PWR_1_1"
-        (pin
-          power_in
-          line
-          (at 0 0 90)
-          (length 0)
-          (name
-            "V+"
-            (effects
-              (font
-                (size 1.27 1.27)
-              )
-            )
-          )
-          (number
-            "1"
-            (effects
-              (font
-                (size 1.27 1.27)
-              )
-            )
-          )
-        )
-      )
-    )
   )
   (wire
     (pts
@@ -4025,6 +3786,28 @@
     (uuid a276deb3-8243-5f34-aaaa-d0a869ae3e72)
   )
   (label
+    "VIN"
+    (at 96.57 24.73 180)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 4c0c37bb-ce51-53bf-8f2e-8a133927f079)
+  )
+  (label
+    "DGND"
+    (at 96.57 27.27 180)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 1d74bca1-1163-5fa0-a85c-60fd7804e955)
+  )
+  (label
     "DIV"
     (at 143.49 92.92 180)
     (effects
@@ -4058,6 +3841,39 @@
     (uuid cc60fb48-0f4e-5542-9b83-caaf4f12c3d4)
   )
   (label
+    "5V"
+    (at 160 78.95 90)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid c984ea51-89c6-58fa-9b61-5725d8a690ee)
+  )
+  (label
+    "AGND"
+    (at 160 117.05 270)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid f9e5f628-04ab-5e96-b482-d03b0c2c704b)
+  )
+  (label
+    "3V3"
+    (at 212 87.84 90)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 8df5449c-a3dc-58bf-a49f-b3d0ef58cd56)
+  )
+  (label
     "DIV"
     (at 212 108.16 270)
     (effects
@@ -4080,6 +3896,17 @@
     (uuid 1899fca6-15cd-5570-927c-909a1c6910a7)
   )
   (label
+    "AGND"
+    (at 264 108.16 270)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 3154f55b-a561-5b00-abf8-8fb7ea50290f)
+  )
+  (label
     "DIV"
     (at 108 123.84 90)
     (effects
@@ -4091,6 +3918,17 @@
     (uuid 2c74c219-2a01-5ade-bd22-ef51e02b6cd8)
   )
   (label
+    "AGND"
+    (at 108 144.16 270)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 2f171af1-d607-57f7-80aa-32770d1030d3)
+  )
+  (label
     "DIV"
     (at 160 123.84 90)
     (effects
@@ -4100,6 +3938,72 @@
       (justify left bottom)
     )
     (uuid 255bc724-42fa-5da7-9d86-f4997008774c)
+  )
+  (label
+    "AGND"
+    (at 160 144.16 270)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 6a138f39-710d-5a9c-a933-74251e5cbf73)
+  )
+  (label
+    "AGND"
+    (at 212 123.84 90)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 50dc38f1-bb30-5153-b209-9965edc7a904)
+  )
+  (label
+    "DGND"
+    (at 212 144.16 270)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid c0119197-311f-54ae-adba-7c4af2fcb4c9)
+  )
+  (label
+    "DGND"
+    (at 65.59 41.87 0)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 188e2d5b-2c8d-59cd-b646-06657ab041dc)
+  )
+  (label
+    "DGND"
+    (at 65.59 44.41 0)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 54991462-3849-5ecb-ae74-455004e444ec)
+  )
+  (label
+    "3V3"
+    (at 65.59 46.95 0)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 9ead7835-310b-5086-bf89-4b8540b50e57)
   )
   (label
     "TX"
@@ -4212,6 +4116,61 @@
     (uuid ea5c81f3-6c6d-5a5d-8d4c-3ed7eb24b5e7)
   )
   (label
+    "5V"
+    (at 22.41 85.05 180)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid e03d794b-e54b-5517-99c9-4057539016e6)
+  )
+  (label
+    "DGND"
+    (at 22.41 87.59 180)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 6864e791-1d53-534f-9d2e-e039e5923234)
+  )
+  (label
+    "3V3"
+    (at 22.41 90.13 180)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 624b8df1-2ee4-5c82-a4f2-a8ee4592f5b4)
+  )
+  (label
+    "DGND"
+    (at 96.57 166.19 180)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid a47cb313-bebe-5bc0-bc48-499e6d1dd800)
+  )
+  (label
+    "3V3"
+    (at 96.57 168.73 180)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 0e5f8658-4f4a-574b-b972-692c448df0b7)
+  )
+  (label
     "SCL"
     (at 96.57 171.27 180)
     (effects
@@ -4232,6 +4191,17 @@
       (justify left bottom)
     )
     (uuid bfc4a7c4-a13e-5ac2-9afb-554bbb8b81cd)
+  )
+  (label
+    "3V3"
+    (at 148.57 166.19 180)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 0678b5d7-5c05-58dd-80d1-73e2d6014f0a)
   )
   (label
     "TX"
@@ -4256,6 +4226,50 @@
     (uuid 564461e4-ec12-57f5-86c0-6a7b825ad3ca)
   )
   (label
+    "DGND"
+    (at 148.57 173.81 180)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid f9b6fbec-e088-58f6-bf89-93286cd7b900)
+  )
+  (label
+    "3V3"
+    (at 200.57 166.19 180)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 6068188f-ad7f-5dde-899e-8d0bd93cb464)
+  )
+  (label
+    "DGND"
+    (at 200.57 173.81 180)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 1efbabf1-9181-5da0-b7ee-1405d5a2b44c)
+  )
+  (label
+    "3V3"
+    (at 252.57 167.46 180)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 47e6de30-39ac-5042-9b05-928ad571e403)
+  )
+  (label
     "GEAR0"
     (at 252.57 170 180)
     (effects
@@ -4265,6 +4279,28 @@
       (justify left bottom)
     )
     (uuid 364397a2-d7c4-5486-9b6e-751115fd8581)
+  )
+  (label
+    "DGND"
+    (at 252.57 172.54 180)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid a8e32588-9d1e-5888-91f9-4a8d64c57073)
+  )
+  (label
+    "3V3"
+    (at 304.57 167.46 180)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 2446e01a-fc82-5ecc-a7b1-6f4cdbeddb95)
   )
   (label
     "GEAR1"
@@ -4278,6 +4314,50 @@
     (uuid 3d27e30e-f6a5-5e3e-ae14-b9c083faab74)
   )
   (label
+    "DGND"
+    (at 304.57 172.54 180)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 815f2b9a-1a13-586c-bfa8-b839223e02fb)
+  )
+  (label
+    "VIN"
+    (at 160 15.84 90)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 4a30dd88-eb77-5450-abb0-cdbc3bbea271)
+  )
+  (label
+    "DGND"
+    (at 160 36.16 270)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid c18fb1ef-bd68-5166-966f-96835b9d5736)
+  )
+  (label
+    "VIN"
+    (at 196.76 20.92 180)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 77e61e2b-c038-58bc-a4b9-d2c9c44e9876)
+  )
+  (label
     "SW"
     (at 196.76 23.46 180)
     (effects
@@ -4287,6 +4367,39 @@
       (justify left bottom)
     )
     (uuid 2f232bdd-e6fc-57c0-87f3-73af1841e35f)
+  )
+  (label
+    "DGND"
+    (at 196.76 26 180)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 0b86a8a6-c4a8-57cc-8a05-6b5bfe7c6d93)
+  )
+  (label
+    "5V"
+    (at 196.76 28.54 180)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid e10e80c4-9cd8-5dfa-96a1-61c4b0ab0457)
+  )
+  (label
+    "DGND"
+    (at 196.76 31.08 180)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 85c552f5-a1b5-55d9-a363-066d76321795)
   )
   (label
     "SW"
@@ -4300,6 +4413,50 @@
     (uuid d8ddf6bc-0af8-5f47-8c53-0babad6d7eb9)
   )
   (label
+    "5V"
+    (at 274.16 26 0)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 618177cd-c76d-53ae-848c-7aa1be269e48)
+  )
+  (label
+    "5V"
+    (at 108 51.84 90)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 3bdc434b-36e4-5500-bf6b-dedf50a0eb7e)
+  )
+  (label
+    "DGND"
+    (at 108 72.16 270)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 11e79a98-2489-5142-b4bb-08fe5f07586f)
+  )
+  (label
+    "DGND"
+    (at 305.84 26 180)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid f35abd69-ff7b-5631-8c22-9e9f16103c2b)
+  )
+  (label
     "SW"
     (at 326.16 26 0)
     (effects
@@ -4309,6 +4466,28 @@
       (justify left bottom)
     )
     (uuid c406c469-c444-5cbd-88d3-8121fbace82b)
+  )
+  (label
+    "5V"
+    (at 160 68.35 270)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid 00582e11-3628-5b3d-b47e-0e6e3292776c)
+  )
+  (label
+    "3V3"
+    (at 212 68.35 270)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid b1a4217b-1069-5e8a-8ede-0c8ed0263dd4)
   )
   (label
     "DIV"
@@ -4353,6 +4532,17 @@
       (justify left bottom)
     )
     (uuid 9755a50f-14fb-5355-b75b-0a166f3358ce)
+  )
+  (label
+    "AGND"
+    (at 316 104.35 270)
+    (effects
+      (font
+        (size 1.27 1.27)
+      )
+      (justify left bottom)
+    )
+    (uuid b0678fd6-c75e-5b3b-a766-27c6795d9a50)
   )
   (no_connect
     (at 102.92 106.89)
@@ -4653,138 +4843,6 @@
     )
   )
   (symbol
-    (lib_id "LV_V1:+PWR")
-    (at 96.57 24.73 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid bf2ef565-b081-5db3-8a97-1413e175b519)
-    (property
-      "Reference"
-      "#PWR01"
-      (at 96.57 27.27 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "VIN"
-      (at 96.57 22.19 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 96.57 24.73 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 96.57 24.73 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid 0a7399fb-3c51-5204-9b3e-934f85e0d1a6)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR01")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
-    (lib_id "LV_V1:GND")
-    (at 96.57 27.27 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid c182a11f-db2a-582e-94da-ee925639c5f9)
-    (property
-      "Reference"
-      "#PWR02"
-      (at 96.57 29.81 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "DGND"
-      (at 96.57 24.73 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 96.57 27.27 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 96.57 27.27 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid 51cbfe13-ee40-56fe-9e73-ecc2c25622ac)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR02")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
     (lib_id "LV_V1:OPAMP8")
     (at 160 98 0)
     (unit 1)
@@ -4878,138 +4936,6 @@
     )
   )
   (symbol
-    (lib_id "LV_V1:+PWR")
-    (at 160 78.95 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid b0c86a6b-6df7-5ad7-adba-6eff22e7f398)
-    (property
-      "Reference"
-      "#PWR03"
-      (at 160 81.49 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "5V"
-      (at 160 76.41 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 160 78.95 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 160 78.95 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid 0a49e649-166a-59bf-9305-c9b077cf5797)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR03")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
-    (lib_id "LV_V1:GND")
-    (at 160 117.05 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 41ac259e-26af-5342-9491-f3253c9cfe5a)
-    (property
-      "Reference"
-      "#PWR04"
-      (at 160 119.59 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "AGND"
-      (at 160 114.51 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 160 117.05 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 160 117.05 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid f4000164-ea92-5a83-9653-9cd0c36b11bb)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR04")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
     (lib_id "LV_V1:R")
     (at 212 98 0)
     (unit 1)
@@ -5073,72 +4999,6 @@
         (path
           "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
           (reference "R6")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
-    (lib_id "LV_V1:+PWR")
-    (at 212 87.84 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 22e4aff2-9ce6-55f4-a573-f272d1ab07c7)
-    (property
-      "Reference"
-      "#PWR05"
-      (at 212 90.38 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "3V3"
-      (at 212 85.3 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 212 87.84 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 212 87.84 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid 017c2e29-1f67-5ef0-ab57-d9b47d1ec0f4)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR05")
           (unit 1)
         )
       )
@@ -5214,72 +5074,6 @@
     )
   )
   (symbol
-    (lib_id "LV_V1:GND")
-    (at 264 108.16 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 02ed1656-052f-5c32-a7ba-a9ca596b1188)
-    (property
-      "Reference"
-      "#PWR06"
-      (at 264 110.7 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "AGND"
-      (at 264 105.62 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 264 108.16 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 264 108.16 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid 4ff5602d-ceac-5ac6-8ba2-320a79f56f73)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR06")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
     (lib_id "LV_V1:CP")
     (at 108 134 0)
     (unit 1)
@@ -5343,72 +5137,6 @@
         (path
           "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
           (reference "C3")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
-    (lib_id "LV_V1:GND")
-    (at 108 144.16 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 14b4fbf6-6537-570c-82e3-eb7e8899d44f)
-    (property
-      "Reference"
-      "#PWR07"
-      (at 108 146.7 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "AGND"
-      (at 108 141.62 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 108 144.16 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 108 144.16 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid 67d10e9b-1f4e-5402-84ad-f61003c053f0)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR07")
           (unit 1)
         )
       )
@@ -5484,72 +5212,6 @@
     )
   )
   (symbol
-    (lib_id "LV_V1:GND")
-    (at 160 144.16 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 9757a06e-0931-52e6-a1a8-bce0660a84bb)
-    (property
-      "Reference"
-      "#PWR08"
-      (at 160 146.7 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "AGND"
-      (at 160 141.62 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 160 144.16 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 160 144.16 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid f24e015d-bffc-59e6-8a80-a126970ed034)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR08")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
     (lib_id "LV_V1:R")
     (at 212 134 0)
     (unit 1)
@@ -5613,138 +5275,6 @@
         (path
           "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
           (reference "P_LINK")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
-    (lib_id "LV_V1:GND")
-    (at 212 123.84 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 0f594bc2-38ad-5dd3-a4ce-11f0597f61d1)
-    (property
-      "Reference"
-      "#PWR09"
-      (at 212 126.38 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "AGND"
-      (at 212 121.3 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 212 123.84 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 212 123.84 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid 41dc7d4c-18ed-56ff-8044-31fd2ebf3d2b)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR09")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
-    (lib_id "LV_V1:GND")
-    (at 212 144.16 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 96aa56e8-913e-522d-9268-6d099516bd30)
-    (property
-      "Reference"
-      "#PWR10"
-      (at 212 146.7 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "DGND"
-      (at 212 141.62 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 212 144.16 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 212 144.16 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid ef38e7da-f032-5a90-9673-10689ace6ec3)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR10")
           (unit 1)
         )
       )
@@ -5972,402 +5502,6 @@
     )
   )
   (symbol
-    (lib_id "LV_V1:GND")
-    (at 65.59 41.87 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 6b18b1cf-df7e-5694-9313-093c3a97a1b0)
-    (property
-      "Reference"
-      "#PWR11"
-      (at 65.59 44.41 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "DGND"
-      (at 65.59 39.33 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 65.59 41.87 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 65.59 41.87 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid 025f01da-9c63-510f-9f5e-9bfdc48c20a2)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR11")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
-    (lib_id "LV_V1:GND")
-    (at 65.59 44.41 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid a6745728-3a8a-5259-b636-2a1ca79e9ec1)
-    (property
-      "Reference"
-      "#PWR12"
-      (at 65.59 46.95 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "DGND"
-      (at 65.59 41.87 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 65.59 44.41 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 65.59 44.41 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid 65f91d9d-b176-5b37-9ccb-efdb6e4c8c82)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR12")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
-    (lib_id "LV_V1:+PWR")
-    (at 65.59 46.95 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 0b108c30-9127-5446-84e1-ae1d8c4727c3)
-    (property
-      "Reference"
-      "#PWR13"
-      (at 65.59 49.49 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "3V3"
-      (at 65.59 44.41 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 65.59 46.95 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 65.59 46.95 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid 7890a4c9-2892-508d-99f0-b6b1ebdd32c6)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR13")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
-    (lib_id "LV_V1:+PWR")
-    (at 22.41 85.05 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 6822c855-d503-5d19-b5fd-4c174a5c8947)
-    (property
-      "Reference"
-      "#PWR14"
-      (at 22.41 87.59 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "5V"
-      (at 22.41 82.51 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 22.41 85.05 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 22.41 85.05 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid 220a0aa7-fe98-5bab-a269-1242599448ff)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR14")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
-    (lib_id "LV_V1:GND")
-    (at 22.41 87.59 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid c7a6ec48-8195-5b71-8290-93e90c277fbc)
-    (property
-      "Reference"
-      "#PWR15"
-      (at 22.41 90.13 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "DGND"
-      (at 22.41 85.05 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 22.41 87.59 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 22.41 87.59 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid 1e02965d-edf5-5c18-bc9a-008ca657f5bd)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR15")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
-    (lib_id "LV_V1:+PWR")
-    (at 22.41 90.13 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 40a6f0ca-1a73-507b-88ce-edb83c14a913)
-    (property
-      "Reference"
-      "#PWR16"
-      (at 22.41 92.67 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "3V3"
-      (at 22.41 87.59 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 22.41 90.13 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 22.41 90.13 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid 04745b9f-ad3c-50f3-9b9c-b8a33a8b5b8e)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR16")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
     (lib_id "LV_V1:CONN4")
     (at 108 170 0)
     (unit 1)
@@ -6439,138 +5573,6 @@
         (path
           "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
           (reference "OLED")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
-    (lib_id "LV_V1:GND")
-    (at 96.57 166.19 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 3ffe84b8-ca43-52b2-8e29-9eafe09e4ae9)
-    (property
-      "Reference"
-      "#PWR17"
-      (at 96.57 168.73 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "DGND"
-      (at 96.57 163.65 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 96.57 166.19 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 96.57 166.19 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid 13a23de3-eb81-532f-8f10-d352d0996985)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR17")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
-    (lib_id "LV_V1:+PWR")
-    (at 96.57 168.73 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 2c66149c-f72a-5a5c-b298-3f31904657ca)
-    (property
-      "Reference"
-      "#PWR18"
-      (at 96.57 171.27 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "3V3"
-      (at 96.57 166.19 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 96.57 168.73 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 96.57 168.73 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid a23f6ca1-da25-5d83-8ea3-1fa652121e8d)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR18")
           (unit 1)
         )
       )
@@ -6654,138 +5656,6 @@
     )
   )
   (symbol
-    (lib_id "LV_V1:+PWR")
-    (at 148.57 166.19 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid f4b33af4-aaee-5273-969e-b41ae00271c8)
-    (property
-      "Reference"
-      "#PWR19"
-      (at 148.57 168.73 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "3V3"
-      (at 148.57 163.65 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 148.57 166.19 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 148.57 166.19 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid ffb35121-de81-5ad3-ad49-bef31fe621a2)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR19")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
-    (lib_id "LV_V1:GND")
-    (at 148.57 173.81 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 967cb130-8841-5eab-8925-ed32d55b0095)
-    (property
-      "Reference"
-      "#PWR20"
-      (at 148.57 176.35 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "DGND"
-      (at 148.57 171.27 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 148.57 173.81 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 148.57 173.81 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid 82befdd8-150e-5674-806e-8af11773d94d)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR20")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
     (lib_id "LV_V1:CONN4")
     (at 212 170 0)
     (unit 1)
@@ -6857,138 +5727,6 @@
         (path
           "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
           (reference "J7")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
-    (lib_id "LV_V1:+PWR")
-    (at 200.57 166.19 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 870b3a61-7847-514d-aa66-d97883c50057)
-    (property
-      "Reference"
-      "#PWR21"
-      (at 200.57 168.73 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "3V3"
-      (at 200.57 163.65 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 200.57 166.19 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 200.57 166.19 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid 35412a46-2624-5074-8a9f-fcb7f6daa762)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR21")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
-    (lib_id "LV_V1:GND")
-    (at 200.57 173.81 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 81d78d39-188a-5ef9-a2c8-0401374481ad)
-    (property
-      "Reference"
-      "#PWR22"
-      (at 200.57 176.35 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "DGND"
-      (at 200.57 171.27 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 200.57 173.81 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 200.57 173.81 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid d5283ef7-4aa1-5175-b20e-71ababe69c6b)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR22")
           (unit 1)
         )
       )
@@ -7068,138 +5806,6 @@
     )
   )
   (symbol
-    (lib_id "LV_V1:+PWR")
-    (at 252.57 167.46 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 35aa9c9c-e468-500a-a6fb-d1d837e0e24d)
-    (property
-      "Reference"
-      "#PWR23"
-      (at 252.57 170 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "3V3"
-      (at 252.57 164.92 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 252.57 167.46 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 252.57 167.46 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid 0d928155-23e5-5663-a4ab-535a377eae7a)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR23")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
-    (lib_id "LV_V1:GND")
-    (at 252.57 172.54 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 3596aee8-8207-508f-810b-1765722d1d57)
-    (property
-      "Reference"
-      "#PWR24"
-      (at 252.57 175.08 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "DGND"
-      (at 252.57 170 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 252.57 172.54 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 252.57 172.54 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid 43f1e437-aeb7-58d5-be33-970772180580)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR24")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
     (lib_id "LV_V1:CONN3")
     (at 316 170 0)
     (unit 1)
@@ -7273,138 +5879,6 @@
     )
   )
   (symbol
-    (lib_id "LV_V1:+PWR")
-    (at 304.57 167.46 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 7bd4c2fd-f905-5c73-a347-83ef522483e5)
-    (property
-      "Reference"
-      "#PWR25"
-      (at 304.57 170 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "3V3"
-      (at 304.57 164.92 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 304.57 167.46 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 304.57 167.46 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid 31b786b0-4916-593d-a630-49e7b86335af)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR25")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
-    (lib_id "LV_V1:GND")
-    (at 304.57 172.54 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid e6f7dc04-7c6a-518b-ae4c-5ab0d9d88e37)
-    (property
-      "Reference"
-      "#PWR26"
-      (at 304.57 175.08 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "DGND"
-      (at 304.57 170 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 304.57 172.54 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 304.57 172.54 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid 0cec3d2e-a593-5bd9-8ba1-48721624789e)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR26")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
     (lib_id "LV_V1:CP")
     (at 160 26 0)
     (unit 1)
@@ -7468,138 +5942,6 @@
         (path
           "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
           (reference "C1")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
-    (lib_id "LV_V1:+PWR")
-    (at 160 15.84 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid f3b73a3c-329f-55a8-aff8-2baeac15fb8f)
-    (property
-      "Reference"
-      "#PWR27"
-      (at 160 18.38 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "VIN"
-      (at 160 13.3 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 160 15.84 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 160 15.84 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid 6086d8fe-c857-501b-ae21-7f73b287f092)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR27")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
-    (lib_id "LV_V1:GND")
-    (at 160 36.16 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 19ad8a24-4d06-5ad7-b2ae-3bab3affb8f8)
-    (property
-      "Reference"
-      "#PWR28"
-      (at 160 38.7 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "DGND"
-      (at 160 33.62 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 160 36.16 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 160 36.16 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid 27fc13a8-7908-571e-8126-dcca3c57520b)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR28")
           (unit 1)
         )
       )
@@ -7687,270 +6029,6 @@
     )
   )
   (symbol
-    (lib_id "LV_V1:+PWR")
-    (at 196.76 20.92 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 14434111-112a-597b-9874-109ae7a842fd)
-    (property
-      "Reference"
-      "#PWR29"
-      (at 196.76 23.46 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "VIN"
-      (at 196.76 18.38 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 196.76 20.92 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 196.76 20.92 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid 5ad59a25-9d4e-5b54-8d25-a022feba657e)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR29")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
-    (lib_id "LV_V1:GND")
-    (at 196.76 26 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 333776be-f9f3-518c-89bf-6fa66d563582)
-    (property
-      "Reference"
-      "#PWR30"
-      (at 196.76 28.54 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "DGND"
-      (at 196.76 23.46 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 196.76 26 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 196.76 26 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid 730c7153-c127-5bf3-8298-3ad5ce51b1aa)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR30")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
-    (lib_id "LV_V1:+PWR")
-    (at 196.76 28.54 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 189db29b-fa48-5291-a569-12e093ea15d9)
-    (property
-      "Reference"
-      "#PWR31"
-      (at 196.76 31.08 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "5V"
-      (at 196.76 26 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 196.76 28.54 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 196.76 28.54 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid a878483c-572b-53ad-babe-38744ac4717a)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR31")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
-    (lib_id "LV_V1:GND")
-    (at 196.76 31.08 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 40c4fcac-59d1-503b-854e-34e2e04ca8e2)
-    (property
-      "Reference"
-      "#PWR32"
-      (at 196.76 33.62 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "DGND"
-      (at 196.76 28.54 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 196.76 31.08 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 196.76 31.08 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid ecef042f-582a-5d31-8d19-b0a346085842)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR32")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
     (lib_id "LV_V1:L")
     (at 264 26 0)
     (unit 1)
@@ -8014,72 +6092,6 @@
         (path
           "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
           (reference "L1")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
-    (lib_id "LV_V1:+PWR")
-    (at 274.16 26 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 9ad7b54d-bf99-5f58-8a2f-44eb031863b1)
-    (property
-      "Reference"
-      "#PWR33"
-      (at 274.16 28.54 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "5V"
-      (at 274.16 23.46 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 274.16 26 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 274.16 26 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid 7f1341bb-7542-5f9f-8e3a-64bd11af6526)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR33")
           (unit 1)
         )
       )
@@ -8155,138 +6167,6 @@
     )
   )
   (symbol
-    (lib_id "LV_V1:+PWR")
-    (at 108 51.84 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid fe5606d8-9d5e-585f-b536-4fa7472a9b4c)
-    (property
-      "Reference"
-      "#PWR34"
-      (at 108 54.38 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "5V"
-      (at 108 49.3 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 108 51.84 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 108 51.84 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid a3a841de-8cbf-51a9-8857-173b85d09d73)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR34")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
-    (lib_id "LV_V1:GND")
-    (at 108 72.16 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 6f00c401-ba54-508a-9e74-f1e9ee077ddc)
-    (property
-      "Reference"
-      "#PWR35"
-      (at 108 74.7 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "DGND"
-      (at 108 69.62 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 108 72.16 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 108 72.16 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid b0a4691f-a9a5-5341-96c5-253bcc92ab32)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR35")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
     (lib_id "LV_V1:D")
     (at 316 26 0)
     (unit 1)
@@ -8350,72 +6230,6 @@
         (path
           "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
           (reference "D9")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
-    (lib_id "LV_V1:GND")
-    (at 305.84 26 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 6f833d66-55b0-5f8d-a7ee-f78076646fef)
-    (property
-      "Reference"
-      "#PWR36"
-      (at 305.84 28.54 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "DGND"
-      (at 305.84 23.46 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 305.84 26 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 305.84 26 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid 1042eeb2-83ba-54dd-9c9d-a03855d17589)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR36")
           (unit 1)
         )
       )
@@ -8487,72 +6301,6 @@
     )
   )
   (symbol
-    (lib_id "LV_V1:+PWR")
-    (at 160 68.35 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid d347883d-e25e-5806-af14-c19e3e1452d4)
-    (property
-      "Reference"
-      "#PWR37"
-      (at 160 70.89 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "5V"
-      (at 160 65.81 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 160 68.35 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 160 68.35 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid dc4b318c-f2c0-5110-b849-30c4dae40019)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR37")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
     (lib_id "LV_V1:TP")
     (at 212 62 0)
     (unit 1)
@@ -8612,72 +6360,6 @@
         (path
           "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
           (reference "TP2")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
-    (lib_id "LV_V1:+PWR")
-    (at 212 68.35 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid ccce1f6a-2656-5e79-a913-17655f88188f)
-    (property
-      "Reference"
-      "#PWR38"
-      (at 212 70.89 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "3V3"
-      (at 212 65.81 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 212 68.35 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 212 68.35 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid bd2ae27f-77fc-5ab5-99f0-181187351095)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR38")
           (unit 1)
         )
       )
@@ -9003,72 +6685,6 @@
         (path
           "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
           (reference "TP7")
-          (unit 1)
-        )
-      )
-    )
-  )
-  (symbol
-    (lib_id "LV_V1:GND")
-    (at 316 104.35 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid 3a85bee6-c43d-5046-a8bc-67355a2db73a)
-    (property
-      "Reference"
-      "#PWR39"
-      (at 316 106.89 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Value"
-      "AGND"
-      (at 316 101.81 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-      )
-    )
-    (property
-      "Footprint"
-      ""
-      (at 316 104.35 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (property
-      "Datasheet"
-      "~"
-      (at 316 104.35 0)
-      (effects
-        (font
-          (size 1.27 1.27)
-        )
-        hide
-      )
-    )
-    (pin
-      "1"
-      (uuid 5dc0afe5-bf8b-5ac7-ae6d-b3fd4b4a5a48)
-    )
-    (instances
-      (project
-        "弱电板V1"
-        (path
-          "/ebb9fe6d-641d-5be1-858d-fba98bcf36b4"
-          (reference "#PWR39")
           (unit 1)
         )
       )
