@@ -7,7 +7,7 @@
 | 板型 | 版本 | 资料入口 |
 | --- | --- | --- |
 | 弱电板 | [LV2R · 当前](pcb/weak_LV2R/README.md) | [专业版工程](pcb/weak_LV2R/LV2R/) · [原理图](pcb/weak_LV2R/LV2R_docs/Schematic.png) · [BOM](pcb/weak_LV2R/LV2R_docs/BOM.csv) · [验证计划](pcb/weak_LV2R/LV2R_docs/Acceptance.md) |
-| 强电板 | [20261227 · 待修订](pcb/strong_20261227/README.md) | **禁止投板、上电或直连 LV2R** · [工程与风险](pcb/strong_20261227/) · [封装和间距](pcb/strong_20261227/Geometry.md) · [接口和功率](pcb/strong_20261227/Electrical.md) |
+| 强电板 | [20261227 · 待修订](pcb/strong_20261227/README.md) | **禁止投板、上电或直连 LV2R** · [复核记录](pcb/strong_20261227/02_review/README.md) · [封装和间距](pcb/strong_20261227/02_review/Geometry.md) · [接口和功率](pcb/strong_20261227/02_review/Electrical.md) |
 | 弱电板 | [V1.1 · 历史](pcb/weak_V1.1/README.md) | [PCB](pcb/weak_V1.1/pcb/) · [原理图](pcb/weak_V1.1/schematic/) · [BOM](pcb/weak_V1.1/bom_lv/) |
 | 模拟前端板 | [V1 · 早期单板](pcb/README.md#frontend-v1) | [PCB](pcb/kicad/) · [原理图](schematic/原理图_模拟前端板V1.pdf) · [BOM](bom/) · [设计说明](doc/前端设计说明与电压预算.md) |
 

@@ -5,7 +5,7 @@
 | 板型与版本 | 用途 | 板框 | 工程与资料 |
 | --- | --- | --- | --- |
 | [弱电板 LV2R](weak_LV2R/) | 当前设计复核版 | 100 × 80 mm | [嘉立创 EDA 专业版工程](weak_LV2R/LV2R/) · [BOM](weak_LV2R/LV2R_docs/BOM.csv) · [复核报告](weak_LV2R/LV2R_docs/README.md) |
-| [强电板 20261227](strong_20261227/) | 待修订，禁止投板、上电或直连 LV2R | 80 × 80 mm | [原工程与复核记录](strong_20261227/README.md) · [定位图](strong_20261227/Review.svg) · [J5 接口](strong_20261227/Interface.csv) |
+| [强电板 20261227](strong_20261227/) | 待修订，禁止投板、上电或直连 LV2R | 80 × 80 mm | [原工程与复核记录](strong_20261227/README.md) · [定位图](strong_20261227/02_review/Review.svg) · [J5 接口](strong_20261227/03_data/Interface.csv) |
 | [弱电板 V1.1](weak_V1.1/) | 历史版 | 100 × 80 mm | [KiCad 7 与导入包](weak_V1.1/pcb/kicad/) · [BOM](weak_V1.1/bom_lv/) · [原理图](weak_V1.1/schematic/原理图_弱电板V1.pdf) |
 | [模拟前端板 V1](#frontend-v1) | 早期单板方案 | 100 × 70 mm | [KiCad 7](kicad/) · [迁移工程](TI_B_Instrumentation%20%282%29/) · [BOM](../bom/) |
 

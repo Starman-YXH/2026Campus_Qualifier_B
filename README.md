@@ -4,7 +4,7 @@
 
 **弱电板当前版本为 [LV2R](01_hardware/pcb/weak_LV2R/README.md)。** 已完成工程文件检查，实物试装、整机标定和功率分析仪比测待做。早期 [弱电板 V1.1](01_hardware/pcb/weak_V1.1/README.md) 及其 [BOM](01_hardware/pcb/weak_V1.1/bom_lv/) 收在同一版本目录。
 
-> **[强电板复核与原工程](01_hardware/pcb/strong_20261227/README.md) · 待修订，禁止投板、上电或直连 LV2R。** T1、T2 的八个钻孔均大于铜盘，板外保护及取样接口待复核。[查看问题定位图](01_hardware/pcb/strong_20261227/Review.svg)
+> **[强电板复核与原工程](01_hardware/pcb/strong_20261227/README.md) · 待修订，禁止投板、上电或直连 LV2R。** T1、T2 的八个钻孔均大于铜盘，板外保护及取样接口待复核。[查看问题定位图](01_hardware/pcb/strong_20261227/02_review/Review.svg)
 
 ## 1. 项目目标
 
