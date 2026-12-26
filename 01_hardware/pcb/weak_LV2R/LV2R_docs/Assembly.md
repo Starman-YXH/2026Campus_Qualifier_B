@@ -4,7 +4,7 @@ LV2R / 100 × 80 MM / 嘉立创 EDA 专业版
 
 > **工程审查版** · 尚未试装或通电。J5p 仅接隔离、已带负载的浮地小信号。J7 串电流表，J8 并电压表，绝不能用短路帽短接 J8。电池接头须试配，蓝丸取向以 USB 朝左为准。
 
-[逐孔核验](DrillAudit.csv) · [DRC 记录](DRC.json)
+[逐孔核验](../03_data/cam/DrillAudit.csv) · [DRC 记录](../03_data/DRC.json)
 
 ## 01　每板用量与采购链接
 

@@ -4,7 +4,7 @@
 
 | 板型与版本 | 用途 | 板框 | 工程与资料 |
 | --- | --- | --- | --- |
-| [弱电板 LV2R](weak_LV2R/) | 当前设计复核版 | 100 × 80 mm | [嘉立创 EDA 专业版工程](weak_LV2R/LV2R/) · [BOM](weak_LV2R/LV2R_docs/BOM.csv) · [复核报告](weak_LV2R/LV2R_docs/README.md) |
+| [弱电板 LV2R](weak_LV2R/) | 当前设计复核版 | 100 × 80 mm | [嘉立创 EDA 专业版工程](weak_LV2R/LV2R/) · [BOM](weak_LV2R/03_data/BOM.csv) · [复核报告](weak_LV2R/LV2R_docs/README.md) |
 | [强电板 20261227](strong_20261227/) | 待修订，禁止投板、上电或直连 LV2R | 80 × 80 mm | [原工程与复核记录](strong_20261227/README.md) · [定位图](strong_20261227/02_review/Review.svg) · [J5 接口](strong_20261227/03_data/Interface.csv) |
 | [弱电板 V1.1](weak_V1.1/) | 历史版 | 100 × 80 mm | [KiCad 7 与导入包](weak_V1.1/pcb/kicad/) · [BOM](weak_V1.1/bom_lv/) · [原理图](weak_V1.1/schematic/原理图_弱电板V1.pdf) |
 | [模拟前端板 V1](#frontend-v1) | 早期单板方案 | 100 × 70 mm | [KiCad 7](kicad/) · [迁移工程](TI_B_Instrumentation%20%282%29/) · [BOM](../bom/) |
@@ -13,11 +13,11 @@
 
 - **LV2R** 使用 15.24 mm 蓝丸排距，板上有三个双运放和一个中点缓冲运放。保留整个 [LV2R 工程文件夹](weak_LV2R/LV2R/)，在专业版打开 `LV2R.eprj3`。丝印中保留的 `v2.0` 对应这套工程，布线对照页中的 LV2 仅作对照。
 - **V1.1** 使用 17.78 mm 蓝丸排距，原设计包含 LM358 和 LM2596。历史文件名里的 `弱电板V1` 属于 V1.1 这套交付物。更早的 [V1.0 快照](https://github.com/Starman-YXH/2026Campus_Qualifier_B/tree/59e1aca/01_hardware/pcb_lv) 只在 Git 历史中查阅。
-- 两版的排母、供电和接口不同。装配时请按同一行选取 PCB、原理图及 BOM。LV2R 的 [DRC](weak_LV2R/LV2R_docs/DRC.json) 仅覆盖软件检查，实物配合与测量精度待验证。
+- 两版的排母、供电和接口不同。装配时请按同一行选取 PCB、原理图及 BOM。LV2R 的 [DRC](weak_LV2R/03_data/DRC.json) 仅覆盖软件检查，实物配合与测量精度待验证。
 
 ## 当前版常用入口
 
-[PCB 顶层](weak_LV2R/LV2R_docs/PCB.png) · [底层](weak_LV2R/LV2R_docs/Bottom.png) · [原理图](weak_LV2R/LV2R_docs/Schematic.png) · [装配表](weak_LV2R/LV2R_docs/Assembly.md) · [引脚表](weak_LV2R/LV2R_docs/Pins.csv) · [验收计划](weak_LV2R/LV2R_docs/Acceptance.md)
+[PCB 顶层](weak_LV2R/LV2R_docs/PCB.png) · [底层](weak_LV2R/LV2R_docs/Bottom.png) · [原理图](weak_LV2R/LV2R_docs/Schematic.png) · [装配表](weak_LV2R/LV2R_docs/Assembly.md) · [引脚表](weak_LV2R/03_data/Pins.csv) · [验收计划](weak_LV2R/LV2R_docs/Acceptance.md)
 
 ---
 

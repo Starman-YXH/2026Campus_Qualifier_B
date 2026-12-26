@@ -24,7 +24,7 @@
 | --- | --- |
 | 打开工程 | [嘉立创 EDA 专业版工程目录](01_hardware/pcb/weak_LV2R/LV2R/) · [打开方法和版本说明](01_hardware/pcb/weak_LV2R/README.md) |
 | 查看设计 | [原理图](01_hardware/pcb/weak_LV2R/LV2R_docs/Schematic.png) · [PCB 顶层](01_hardware/pcb/weak_LV2R/LV2R_docs/PCB.png) · [底层](01_hardware/pcb/weak_LV2R/LV2R_docs/Bottom.png) |
-| 装配与联调 | [装配表](01_hardware/pcb/weak_LV2R/LV2R_docs/Assembly.md) · [BOM](01_hardware/pcb/weak_LV2R/LV2R_docs/BOM.csv) · [引脚表](01_hardware/pcb/weak_LV2R/LV2R_docs/Pins.csv) |
+| 装配与联调 | [装配表](01_hardware/pcb/weak_LV2R/LV2R_docs/Assembly.md) · [BOM](01_hardware/pcb/weak_LV2R/03_data/BOM.csv) · [引脚表](01_hardware/pcb/weak_LV2R/03_data/Pins.csv) |
 | 设计复核 | [布线与 DRC](01_hardware/pcb/weak_LV2R/LV2R_docs/README.md) · [电路核算](01_hardware/pcb/weak_LV2R/LV2R_docs/Analog.md) · [验证与验收计划](01_hardware/pcb/weak_LV2R/LV2R_docs/Acceptance.md) |
 
 ## 2. 目录结构
