@@ -1,0 +1,66 @@
+{
+  "file_sha256": "af48bf03630589029319a69ff624b1edd54a24e4a38db81bc473b7b4b4ed0d4f",
+  "system": "JLCEDA Pro 4.1.128",
+  "page": "P1",
+  "board": "PCB1",
+  "sch": [
+    {
+      "type": "warn",
+      "rule": "ATTRMATCHCODE",
+      "primitives": [
+        {
+          "primitiveId": "776f0713c5d933d1",
+          "sheet": "c1873f6a1f9bc97e",
+          "name": "T1($1I11)"
+        },
+        {
+          "primitiveId": "0e07f42f6c83363e",
+          "sheet": "c1873f6a1f9bc97e",
+          "name": "T2($1I17)"
+        }
+      ]
+    }
+  ],
+  "pcb": {
+    "state": "passed",
+    "totalCount": 0,
+    "failedItems": 0,
+    "violations": [],
+    "checkedAt": 1798305243088,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 0
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 0
+      },
+      {
+        "name": "Netlist Error",
+        "count": 0
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ]
+  },
+  "review": "待修订。软件 PCB 检查没有识别 T1/T2 的负环宽。"
+}

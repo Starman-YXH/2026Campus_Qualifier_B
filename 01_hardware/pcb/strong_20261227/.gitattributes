@@ -1,0 +1,7 @@
+*.eprj2 binary
+*.csv -text
+*.md text eol=lf
+*.svg text eol=lf
+*.json text eol=lf
+SHA256.txt text eol=lf
+.gitattributes text eol=lf
