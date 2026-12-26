@@ -1,6 +1,6 @@
 # LV2R　弱电板布线复核
 
-[返回弱电板索引](../README.md)
+[返回弱电板索引](../README.md) · [封装与孔径](Mechanical.md) · [电路预算](Analog.md) · [标定与验收](Acceptance.md) · [检查数据](../03_data/)
 
 本报告对照的是 LV2 和 LV2R。仓库另行保留的 V1.1 属于更早的设计。请在本地保留整个 LV2R 文件夹，在嘉立创 EDA 专业版打开 [LV2R.eprj3](../LV2R/LV2R.eprj3)。器件库名称和板面文字仍含 LV2 或 v2.0，辨认版本请看工程名与 [PCB 文件指纹](../03_data/Audit.json)。
 
