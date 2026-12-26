@@ -1,13 +1,29 @@
-# 2026 电赛校赛 B 题 — 项目仓库
+# 2026 电赛校赛 B 题 · 单相功率分析仪
 
 > TI Cup 2026 Campus Qualifier · Problem B
-> 状态：目录骨架已建立，内容待填充
+
+**弱电板当前版本为 [LV2R](01_hardware/pcb_lv2r/README.md)。** 已完成工程文件检查，实物试装、整机标定和功率分析仪比测待做。早期 [弱电板 V1.1](01_hardware/pcb_lv/README.md) 及其 [BOM](01_hardware/bom_lv/) 保留在原目录。
 
 ## 1. 项目目标
 
-（待填：B 题完整任务描述、技术指标、评分要点。题目原件放 `00_docs/`。）
+采用电池供电，测量外部隔离变压器副边的电压、电流、有功功率、功率因数及谐波，支持相位补偿和波形显示。利用原、副边有功功率计算变压器效率，另通过外接直流表测量整机输入功率。
 
-核心链路：**互感器取样 → 信号调理 → ADC 采样 → DFT/FFT 分析 → 参数计算 → 显示/上传**
+| 目标 | 设计要求 |
+| --- | --- |
+| 副边量程 | 0.5–50 Vrms、0.1–4 Arms，负载总视在功率 ≤ 200 VA |
+| 测量误差 | 电压、电流 ≤ 1%，THD、基波及 2–10 次谐波有效值 ≤ 2% |
+| 供电 | 电池外置，整机正常工作功耗 ≤ 2 W |
+
+以上为设计目标，验收以原题原文和指定的参考功率分析仪为准。
+
+### 弱电板资料
+
+| 用途 | 文件 |
+| --- | --- |
+| 打开工程 | [嘉立创 EDA 专业版工程目录](01_hardware/pcb_lv2r/LV2R/) · [打开方法和版本说明](01_hardware/pcb_lv2r/README.md) |
+| 查看设计 | [原理图](01_hardware/pcb_lv2r/LV2R_docs/Schematic.png) · [PCB 顶层](01_hardware/pcb_lv2r/LV2R_docs/PCB.png) · [底层](01_hardware/pcb_lv2r/LV2R_docs/Bottom.png) |
+| 装配与联调 | [装配表](01_hardware/pcb_lv2r/LV2R_docs/Assembly.md) · [BOM](01_hardware/pcb_lv2r/LV2R_docs/BOM.csv) · [引脚表](01_hardware/pcb_lv2r/LV2R_docs/Pins.csv) |
+| 设计复核 | [布线与 DRC](01_hardware/pcb_lv2r/LV2R_docs/README.md) · [电路核算](01_hardware/pcb_lv2r/LV2R_docs/Analog.md) · [验证与验收计划](01_hardware/pcb_lv2r/LV2R_docs/Acceptance.md) |
 
 ## 2. 目录结构
 
@@ -67,7 +83,7 @@
   git add .gitattributes
   ```
 
-- 首次配置身份（本机尚未配置，需先执行）：
+- 首次使用 Git 时配置提交身份：
 
   ```bash
   git config --global user.name  "你的名字"

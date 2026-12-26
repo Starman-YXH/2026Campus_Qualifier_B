@@ -1,0 +1,85 @@
+{
+  "stage": "发布前原始保存稿，非发布版。铺铜重建后的复查见 DRC.json。",
+  "board_sha256": "b07bf921ee3dc44fe90aa9d12d9e15c19a82b785408c8549ae3d63148b272491",
+  "schematic": [],
+  "pcb": {
+    "state": "failed",
+    "totalCount": 2,
+    "failedItems": 0,
+    "violations": [
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1535.1102,
+          "y": -2724.1287450000004
+        },
+        "obj1": "46777cb8438bd8af",
+        "obj1Type": "Copper Region(Filled)",
+        "obj2": "ff56589428b7147b",
+        "obj2Type": "Track",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0.9619640000000105,
+        "clearance": 0.98425,
+        "globalIndex": "err0"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1527.839755,
+          "y": -2701.67167
+        },
+        "obj1": "46777cb8438bd8af",
+        "obj1Type": "Copper Region(Filled)",
+        "obj2": "bf970993adcbd7f2",
+        "obj2Type": "Track",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0.9619640000000105,
+        "clearance": 0.98425,
+        "globalIndex": "err1"
+      }
+    ],
+    "checkedAt": 1798303647236,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 1
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 0
+      },
+      {
+        "name": "Netlist Error",
+        "count": 0
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ]
+  }
+}

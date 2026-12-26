@@ -1,0 +1,4389 @@
+{
+  "version": "2.0.0",
+  "projectId": "6931c84efb74c6ececde758245c6a3877ef65ea755bb51f2bb6d19ba3e826ade",
+  "components": {
+    "c15cee7b4aa58de2": {
+      "props": {
+        "Name": "F103C8 BluePill",
+        "Designator": "U0",
+        "Footprint": "62926b36d54b7d73",
+        "Description": "",
+        "Value": "F103C8 BluePill",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_BP40",
+        "Unique ID": "c15cee7b4aa58de2",
+        "Channel ID": "$1ie1",
+        "DeviceName": "LV2_BP40_F103C8 BluePill",
+        "FootprintName": "LV2_BP40",
+        "Device": "04cd1997ddaae86b",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "NRST",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "5": {
+          "name": "",
+          "number": "5",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "6": {
+          "name": "",
+          "number": "6",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "7": {
+          "name": "",
+          "number": "7",
+          "net": "KEY1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "8": {
+          "name": "",
+          "number": "8",
+          "net": "KEY0",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "9": {
+          "name": "",
+          "number": "9",
+          "net": "ADC_I2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "10": {
+          "name": "",
+          "number": "10",
+          "net": "ADC_V2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "11": {
+          "name": "",
+          "number": "11",
+          "net": "ADC_I1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "12": {
+          "name": "",
+          "number": "12",
+          "net": "ADC_V1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "13": {
+          "name": "",
+          "number": "13",
+          "net": "ADC_IH",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "14": {
+          "name": "",
+          "number": "14",
+          "net": "ADC_VH",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "15": {
+          "name": "",
+          "number": "15",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "16": {
+          "name": "",
+          "number": "16",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "17": {
+          "name": "",
+          "number": "17",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "18": {
+          "name": "",
+          "number": "18",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "19": {
+          "name": "",
+          "number": "19",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "20": {
+          "name": "",
+          "number": "20",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "21": {
+          "name": "",
+          "number": "21",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "22": {
+          "name": "",
+          "number": "22",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "23": {
+          "name": "",
+          "number": "23",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "24": {
+          "name": "",
+          "number": "24",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "25": {
+          "name": "",
+          "number": "25",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "26": {
+          "name": "",
+          "number": "26",
+          "net": "TX",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "27": {
+          "name": "",
+          "number": "27",
+          "net": "RX",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "28": {
+          "name": "",
+          "number": "28",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "29": {
+          "name": "",
+          "number": "29",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "30": {
+          "name": "",
+          "number": "30",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "31": {
+          "name": "",
+          "number": "31",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "32": {
+          "name": "",
+          "number": "32",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "33": {
+          "name": "",
+          "number": "33",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "34": {
+          "name": "",
+          "number": "34",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "35": {
+          "name": "",
+          "number": "35",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "36": {
+          "name": "",
+          "number": "36",
+          "net": "SCL",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "37": {
+          "name": "",
+          "number": "37",
+          "net": "SDA",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "38": {
+          "name": "",
+          "number": "38",
+          "net": "5V",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "39": {
+          "name": "",
+          "number": "39",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "40": {
+          "name": "",
+          "number": "40",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "50abcb3107355319": {
+      "props": {
+        "Name": "ISO IN",
+        "Designator": "J5p",
+        "Footprint": "96906212f59f89a6",
+        "Description": "",
+        "Value": "ISO IN",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_HD10",
+        "Unique ID": "50abcb3107355319",
+        "Channel ID": "$1ie2",
+        "DeviceName": "LV2_HD10_ISO IN",
+        "FootprintName": "LV2_HD10",
+        "Device": "2da07d1124de9e63",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "V1P",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "V1N",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "I1P",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "I1N",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "5": {
+          "name": "",
+          "number": "5",
+          "net": "V2P",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "6": {
+          "name": "",
+          "number": "6",
+          "net": "V2N",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "7": {
+          "name": "",
+          "number": "7",
+          "net": "I2P",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "8": {
+          "name": "",
+          "number": "8",
+          "net": "I2N",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "9": {
+          "name": "",
+          "number": "9",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "10": {
+          "name": "",
+          "number": "10",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "eacc33d763857c67": {
+      "props": {
+        "Name": "NRST",
+        "Designator": "TP1",
+        "Footprint": "2564a5ceac01ca1d",
+        "Description": "",
+        "Value": "NRST",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_TP",
+        "Unique ID": "eacc33d763857c67",
+        "Channel ID": "$1ie3",
+        "DeviceName": "LV2_TP_NRST",
+        "FootprintName": "LV2_TP",
+        "Device": "110424bc3bf19dea",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "NRST",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "f01c51d04e2affd8": {
+      "props": {
+        "Name": "RS8558XK",
+        "Designator": "U1",
+        "Footprint": "203cb63017588190",
+        "Description": "",
+        "Value": "RS8558XK",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_SOP8",
+        "Unique ID": "f01c51d04e2affd8",
+        "Channel ID": "$1ie4",
+        "DeviceName": "LV2_SOP8_RS8558XK",
+        "FootprintName": "LV2_SOP8",
+        "Device": "115db556109d166c",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "V1O",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "V1M",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "V1S",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "5": {
+          "name": "",
+          "number": "5",
+          "net": "I1S",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "6": {
+          "name": "",
+          "number": "6",
+          "net": "I1M",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "7": {
+          "name": "",
+          "number": "7",
+          "net": "I1O",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "8": {
+          "name": "",
+          "number": "8",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "7ea6456143e6c6b5": {
+      "props": {
+        "Name": "100n",
+        "Designator": "C1",
+        "Footprint": "3b216628d80d976c",
+        "Description": "",
+        "Value": "100n",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_C08",
+        "Unique ID": "7ea6456143e6c6b5",
+        "Channel ID": "$1ie5",
+        "DeviceName": "LV2_C08_100n",
+        "FootprintName": "LV2_C08",
+        "Device": "201044f6dece97df",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "4d3778b7468a00ca": {
+      "props": {
+        "Name": "10k",
+        "Designator": "R11",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "10k",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "4d3778b7468a00ca",
+        "Channel ID": "$1ie6",
+        "DeviceName": "LV2_R08_10k",
+        "FootprintName": "LV2_R08",
+        "Device": "7aab0c906276e3c5",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "V1N",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "V1M",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "6466e72d2283428c": {
+      "props": {
+        "Name": "20k",
+        "Designator": "R12",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "20k",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "6466e72d2283428c",
+        "Channel ID": "$1ie7",
+        "DeviceName": "LV2_R08_20k",
+        "FootprintName": "LV2_R08",
+        "Device": "af71646c5bcc54f0",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "V1O",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "V1M",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "849b2432daa5f1a2": {
+      "props": {
+        "Name": "10k",
+        "Designator": "R13",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "10k",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "849b2432daa5f1a2",
+        "Channel ID": "$1ie8",
+        "DeviceName": "LV2_R08_10k",
+        "FootprintName": "LV2_R08",
+        "Device": "7aab0c906276e3c5",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "V1P",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "V1S",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "b82c53667724a75a": {
+      "props": {
+        "Name": "20k",
+        "Designator": "R14",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "20k",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "b82c53667724a75a",
+        "Channel ID": "$1ie9",
+        "DeviceName": "LV2_R08_20k",
+        "FootprintName": "LV2_R08",
+        "Device": "af71646c5bcc54f0",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "VMID",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "V1S",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "3c07f896b5857080": {
+      "props": {
+        "Name": "2n2",
+        "Designator": "C11",
+        "Footprint": "3b216628d80d976c",
+        "Description": "",
+        "Value": "2n2",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_C08",
+        "Unique ID": "3c07f896b5857080",
+        "Channel ID": "$1ie10",
+        "DeviceName": "LV2_C08_2n2",
+        "FootprintName": "LV2_C08",
+        "Device": "526ffadd1245acd7",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "V1O",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "V1M",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "22a4e14d996ce610": {
+      "props": {
+        "Name": "2n2",
+        "Designator": "C12",
+        "Footprint": "3b216628d80d976c",
+        "Description": "",
+        "Value": "2n2",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_C08",
+        "Unique ID": "22a4e14d996ce610",
+        "Channel ID": "$1ie11",
+        "DeviceName": "LV2_C08_2n2",
+        "FootprintName": "LV2_C08",
+        "Device": "526ffadd1245acd7",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "VMID",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "V1S",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "f453f53b30d1045b": {
+      "props": {
+        "Name": "3k3",
+        "Designator": "R15",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "3k3",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "f453f53b30d1045b",
+        "Channel ID": "$1ie12",
+        "DeviceName": "LV2_R08_3k3",
+        "FootprintName": "LV2_R08",
+        "Device": "c3e2881a3d43e546",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "ADC_V1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "V1O",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "3cb28014841cd5e4": {
+      "props": {
+        "Name": "10n",
+        "Designator": "C13",
+        "Footprint": "3b216628d80d976c",
+        "Description": "",
+        "Value": "10n",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_C08",
+        "Unique ID": "3cb28014841cd5e4",
+        "Channel ID": "$1ie13",
+        "DeviceName": "LV2_C08_10n",
+        "FootprintName": "LV2_C08",
+        "Device": "7496bddccac3d033",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "ADC_V1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "5fbb75b216be7a01": {
+      "props": {
+        "Name": "ADC_V1",
+        "Designator": "TP2",
+        "Footprint": "2564a5ceac01ca1d",
+        "Description": "",
+        "Value": "ADC_V1",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_TP",
+        "Unique ID": "5fbb75b216be7a01",
+        "Channel ID": "$1ie14",
+        "DeviceName": "LV2_TP_ADC_V1",
+        "FootprintName": "LV2_TP",
+        "Device": "3ea9df116821aa8d",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "ADC_V1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "a939928eb3245bb8": {
+      "props": {
+        "Name": "10k",
+        "Designator": "R21",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "10k",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "a939928eb3245bb8",
+        "Channel ID": "$1ie15",
+        "DeviceName": "LV2_R08_10k",
+        "FootprintName": "LV2_R08",
+        "Device": "7aab0c906276e3c5",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "I1M",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "I1N",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "071482dd96215a5f": {
+      "props": {
+        "Name": "20k",
+        "Designator": "R22",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "20k",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "071482dd96215a5f",
+        "Channel ID": "$1ie16",
+        "DeviceName": "LV2_R08_20k",
+        "FootprintName": "LV2_R08",
+        "Device": "af71646c5bcc54f0",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "I1M",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "I1O",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "0d95caa0502d7404": {
+      "props": {
+        "Name": "10k",
+        "Designator": "R23",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "10k",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "0d95caa0502d7404",
+        "Channel ID": "$1ie17",
+        "DeviceName": "LV2_R08_10k",
+        "FootprintName": "LV2_R08",
+        "Device": "7aab0c906276e3c5",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "I1S",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "I1P",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "ee72fd43ee751ecd": {
+      "props": {
+        "Name": "20k",
+        "Designator": "R24",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "20k",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "ee72fd43ee751ecd",
+        "Channel ID": "$1ie18",
+        "DeviceName": "LV2_R08_20k",
+        "FootprintName": "LV2_R08",
+        "Device": "af71646c5bcc54f0",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "I1S",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "VMID",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "32d114e7ff2110d2": {
+      "props": {
+        "Name": "2n2",
+        "Designator": "C21",
+        "Footprint": "3b216628d80d976c",
+        "Description": "",
+        "Value": "2n2",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_C08",
+        "Unique ID": "32d114e7ff2110d2",
+        "Channel ID": "$1ie19",
+        "DeviceName": "LV2_C08_2n2",
+        "FootprintName": "LV2_C08",
+        "Device": "526ffadd1245acd7",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "I1M",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "I1O",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "b8f2afb36d69f72f": {
+      "props": {
+        "Name": "2n2",
+        "Designator": "C22",
+        "Footprint": "3b216628d80d976c",
+        "Description": "",
+        "Value": "2n2",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_C08",
+        "Unique ID": "b8f2afb36d69f72f",
+        "Channel ID": "$1ie20",
+        "DeviceName": "LV2_C08_2n2",
+        "FootprintName": "LV2_C08",
+        "Device": "526ffadd1245acd7",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "I1S",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "VMID",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "21d9defb28b8ef41": {
+      "props": {
+        "Name": "3k3",
+        "Designator": "R25",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "3k3",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "21d9defb28b8ef41",
+        "Channel ID": "$1ie21",
+        "DeviceName": "LV2_R08_3k3",
+        "FootprintName": "LV2_R08",
+        "Device": "c3e2881a3d43e546",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "I1O",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "ADC_I1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "7e43cf8453821a5f": {
+      "props": {
+        "Name": "10n",
+        "Designator": "C23",
+        "Footprint": "3b216628d80d976c",
+        "Description": "",
+        "Value": "10n",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_C08",
+        "Unique ID": "7e43cf8453821a5f",
+        "Channel ID": "$1ie22",
+        "DeviceName": "LV2_C08_10n",
+        "FootprintName": "LV2_C08",
+        "Device": "7496bddccac3d033",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "ADC_I1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "2d114d355f9ac448": {
+      "props": {
+        "Name": "ADC_I1",
+        "Designator": "TP3",
+        "Footprint": "2564a5ceac01ca1d",
+        "Description": "",
+        "Value": "ADC_I1",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_TP",
+        "Unique ID": "2d114d355f9ac448",
+        "Channel ID": "$1ie23",
+        "DeviceName": "LV2_TP_ADC_I1",
+        "FootprintName": "LV2_TP",
+        "Device": "2dc97cb8153ed08d",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "ADC_I1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "ba91424a531cc410": {
+      "props": {
+        "Name": "RS8558XK",
+        "Designator": "U2",
+        "Footprint": "203cb63017588190",
+        "Description": "",
+        "Value": "RS8558XK",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_SOP8",
+        "Unique ID": "ba91424a531cc410",
+        "Channel ID": "$1ie24",
+        "DeviceName": "LV2_SOP8_RS8558XK",
+        "FootprintName": "LV2_SOP8",
+        "Device": "115db556109d166c",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "V2O",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "V2M",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "V2S",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "5": {
+          "name": "",
+          "number": "5",
+          "net": "I2S",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "6": {
+          "name": "",
+          "number": "6",
+          "net": "I2M",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "7": {
+          "name": "",
+          "number": "7",
+          "net": "I2O",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "8": {
+          "name": "",
+          "number": "8",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "a7c47ab65df132cd": {
+      "props": {
+        "Name": "100n",
+        "Designator": "C2",
+        "Footprint": "3b216628d80d976c",
+        "Description": "",
+        "Value": "100n",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_C08",
+        "Unique ID": "a7c47ab65df132cd",
+        "Channel ID": "$1ie25",
+        "DeviceName": "LV2_C08_100n",
+        "FootprintName": "LV2_C08",
+        "Device": "201044f6dece97df",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "096f186dee3cfa07": {
+      "props": {
+        "Name": "10k",
+        "Designator": "R31",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "10k",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "096f186dee3cfa07",
+        "Channel ID": "$1ie26",
+        "DeviceName": "LV2_R08_10k",
+        "FootprintName": "LV2_R08",
+        "Device": "7aab0c906276e3c5",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "V2N",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "V2M",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "34b0ef70f02929b6": {
+      "props": {
+        "Name": "20k",
+        "Designator": "R32",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "20k",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "34b0ef70f02929b6",
+        "Channel ID": "$1ie27",
+        "DeviceName": "LV2_R08_20k",
+        "FootprintName": "LV2_R08",
+        "Device": "af71646c5bcc54f0",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "V2O",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "V2M",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "c16c14dc805626e8": {
+      "props": {
+        "Name": "10k",
+        "Designator": "R33",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "10k",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "c16c14dc805626e8",
+        "Channel ID": "$1ie28",
+        "DeviceName": "LV2_R08_10k",
+        "FootprintName": "LV2_R08",
+        "Device": "7aab0c906276e3c5",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "V2P",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "V2S",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "ee5a12cb32c71c6a": {
+      "props": {
+        "Name": "20k",
+        "Designator": "R34",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "20k",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "ee5a12cb32c71c6a",
+        "Channel ID": "$1ie29",
+        "DeviceName": "LV2_R08_20k",
+        "FootprintName": "LV2_R08",
+        "Device": "af71646c5bcc54f0",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "VMID",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "V2S",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "16264ae43d8d000c": {
+      "props": {
+        "Name": "2n2",
+        "Designator": "C31",
+        "Footprint": "3b216628d80d976c",
+        "Description": "",
+        "Value": "2n2",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_C08",
+        "Unique ID": "16264ae43d8d000c",
+        "Channel ID": "$1ie30",
+        "DeviceName": "LV2_C08_2n2",
+        "FootprintName": "LV2_C08",
+        "Device": "526ffadd1245acd7",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "V2O",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "V2M",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "99f45f9aadbe6c7e": {
+      "props": {
+        "Name": "2n2",
+        "Designator": "C32",
+        "Footprint": "3b216628d80d976c",
+        "Description": "",
+        "Value": "2n2",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_C08",
+        "Unique ID": "99f45f9aadbe6c7e",
+        "Channel ID": "$1ie31",
+        "DeviceName": "LV2_C08_2n2",
+        "FootprintName": "LV2_C08",
+        "Device": "526ffadd1245acd7",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "VMID",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "V2S",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "8595b5c336ffced2": {
+      "props": {
+        "Name": "3k3",
+        "Designator": "R35",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "3k3",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "8595b5c336ffced2",
+        "Channel ID": "$1ie32",
+        "DeviceName": "LV2_R08_3k3",
+        "FootprintName": "LV2_R08",
+        "Device": "c3e2881a3d43e546",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "ADC_V2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "V2O",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "d2eb26567b1a3027": {
+      "props": {
+        "Name": "10n",
+        "Designator": "C33",
+        "Footprint": "3b216628d80d976c",
+        "Description": "",
+        "Value": "10n",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_C08",
+        "Unique ID": "d2eb26567b1a3027",
+        "Channel ID": "$1ie33",
+        "DeviceName": "LV2_C08_10n",
+        "FootprintName": "LV2_C08",
+        "Device": "7496bddccac3d033",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "ADC_V2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "a0bbbe4d5aa66eca": {
+      "props": {
+        "Name": "ADC_V2",
+        "Designator": "TP4",
+        "Footprint": "2564a5ceac01ca1d",
+        "Description": "",
+        "Value": "ADC_V2",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_TP",
+        "Unique ID": "a0bbbe4d5aa66eca",
+        "Channel ID": "$1ie34",
+        "DeviceName": "LV2_TP_ADC_V2",
+        "FootprintName": "LV2_TP",
+        "Device": "843d5ade1097e4ae",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "ADC_V2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "77decc3f2d8020cd": {
+      "props": {
+        "Name": "10k",
+        "Designator": "R41",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "10k",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "77decc3f2d8020cd",
+        "Channel ID": "$1ie35",
+        "DeviceName": "LV2_R08_10k",
+        "FootprintName": "LV2_R08",
+        "Device": "7aab0c906276e3c5",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "I2M",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "I2N",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "f6786558647c23c4": {
+      "props": {
+        "Name": "20k",
+        "Designator": "R42",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "20k",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "f6786558647c23c4",
+        "Channel ID": "$1ie36",
+        "DeviceName": "LV2_R08_20k",
+        "FootprintName": "LV2_R08",
+        "Device": "af71646c5bcc54f0",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "I2M",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "I2O",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "484ad3be707a888a": {
+      "props": {
+        "Name": "10k",
+        "Designator": "R43",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "10k",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "484ad3be707a888a",
+        "Channel ID": "$1ie37",
+        "DeviceName": "LV2_R08_10k",
+        "FootprintName": "LV2_R08",
+        "Device": "7aab0c906276e3c5",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "I2S",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "I2P",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "83488d8ef905664e": {
+      "props": {
+        "Name": "20k",
+        "Designator": "R44",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "20k",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "83488d8ef905664e",
+        "Channel ID": "$1ie38",
+        "DeviceName": "LV2_R08_20k",
+        "FootprintName": "LV2_R08",
+        "Device": "af71646c5bcc54f0",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "I2S",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "VMID",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "ef46874b4f491c9b": {
+      "props": {
+        "Name": "2n2",
+        "Designator": "C41",
+        "Footprint": "3b216628d80d976c",
+        "Description": "",
+        "Value": "2n2",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_C08",
+        "Unique ID": "ef46874b4f491c9b",
+        "Channel ID": "$1ie39",
+        "DeviceName": "LV2_C08_2n2",
+        "FootprintName": "LV2_C08",
+        "Device": "526ffadd1245acd7",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "I2M",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "I2O",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "2daddd3e482c5990": {
+      "props": {
+        "Name": "2n2",
+        "Designator": "C42",
+        "Footprint": "3b216628d80d976c",
+        "Description": "",
+        "Value": "2n2",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_C08",
+        "Unique ID": "2daddd3e482c5990",
+        "Channel ID": "$1ie40",
+        "DeviceName": "LV2_C08_2n2",
+        "FootprintName": "LV2_C08",
+        "Device": "526ffadd1245acd7",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "I2S",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "VMID",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "b2172f76a5202e93": {
+      "props": {
+        "Name": "3k3",
+        "Designator": "R45",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "3k3",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "b2172f76a5202e93",
+        "Channel ID": "$1ie41",
+        "DeviceName": "LV2_R08_3k3",
+        "FootprintName": "LV2_R08",
+        "Device": "c3e2881a3d43e546",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "I2O",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "ADC_I2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "e83f12890834a8bf": {
+      "props": {
+        "Name": "10n",
+        "Designator": "C43",
+        "Footprint": "3b216628d80d976c",
+        "Description": "",
+        "Value": "10n",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_C08",
+        "Unique ID": "e83f12890834a8bf",
+        "Channel ID": "$1ie42",
+        "DeviceName": "LV2_C08_10n",
+        "FootprintName": "LV2_C08",
+        "Device": "7496bddccac3d033",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "ADC_I2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "edd7c3d85215a6c5": {
+      "props": {
+        "Name": "ADC_I2",
+        "Designator": "TP5",
+        "Footprint": "2564a5ceac01ca1d",
+        "Description": "",
+        "Value": "ADC_I2",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_TP",
+        "Unique ID": "edd7c3d85215a6c5",
+        "Channel ID": "$1ie43",
+        "DeviceName": "LV2_TP_ADC_I2",
+        "FootprintName": "LV2_TP",
+        "Device": "51e09391e28f782a",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "ADC_I2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "22a4291543cfd4cc": {
+      "props": {
+        "Name": "RS8558XK",
+        "Designator": "U3",
+        "Footprint": "203cb63017588190",
+        "Description": "",
+        "Value": "RS8558XK",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_SOP8",
+        "Unique ID": "22a4291543cfd4cc",
+        "Channel ID": "$1ie44",
+        "DeviceName": "LV2_SOP8_RS8558XK",
+        "FootprintName": "LV2_SOP8",
+        "Device": "115db556109d166c",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "VHO",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "VHM",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "VHS",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "5": {
+          "name": "",
+          "number": "5",
+          "net": "IHS",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "6": {
+          "name": "",
+          "number": "6",
+          "net": "IHM",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "7": {
+          "name": "",
+          "number": "7",
+          "net": "IHO",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "8": {
+          "name": "",
+          "number": "8",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "9a52e1a6e987c8a9": {
+      "props": {
+        "Name": "100n",
+        "Designator": "C3",
+        "Footprint": "3b216628d80d976c",
+        "Description": "",
+        "Value": "100n",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_C08",
+        "Unique ID": "9a52e1a6e987c8a9",
+        "Channel ID": "$1ie45",
+        "DeviceName": "LV2_C08_100n",
+        "FootprintName": "LV2_C08",
+        "Device": "201044f6dece97df",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "ecbdd3daccfbb642": {
+      "props": {
+        "Name": "2k",
+        "Designator": "R51",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "2k",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "ecbdd3daccfbb642",
+        "Channel ID": "$1ie46",
+        "DeviceName": "LV2_R08_2k",
+        "FootprintName": "LV2_R08",
+        "Device": "1dff2fe777ac4a9a",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "VMID",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "VHM",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "839468363971ff5f": {
+      "props": {
+        "Name": "20k",
+        "Designator": "R52",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "20k",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "839468363971ff5f",
+        "Channel ID": "$1ie47",
+        "DeviceName": "LV2_R08_20k",
+        "FootprintName": "LV2_R08",
+        "Device": "af71646c5bcc54f0",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "VHO",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "VHM",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "d8175ea5bc4fcb35": {
+      "props": {
+        "Name": "10k",
+        "Designator": "R53",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "10k",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "d8175ea5bc4fcb35",
+        "Channel ID": "$1ie48",
+        "DeviceName": "LV2_R08_10k",
+        "FootprintName": "LV2_R08",
+        "Device": "7aab0c906276e3c5",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "V2O",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "VHS",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "706482e10a5183ac": {
+      "props": {
+        "Name": "3k3",
+        "Designator": "R55",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "3k3",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "706482e10a5183ac",
+        "Channel ID": "$1ie49",
+        "DeviceName": "LV2_R08_3k3",
+        "FootprintName": "LV2_R08",
+        "Device": "c3e2881a3d43e546",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "ADC_VH",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "VHO",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "833e38dc79ac3372": {
+      "props": {
+        "Name": "10n",
+        "Designator": "C53",
+        "Footprint": "3b216628d80d976c",
+        "Description": "",
+        "Value": "10n",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_C08",
+        "Unique ID": "833e38dc79ac3372",
+        "Channel ID": "$1ie50",
+        "DeviceName": "LV2_C08_10n",
+        "FootprintName": "LV2_C08",
+        "Device": "7496bddccac3d033",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "ADC_VH",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "0be6588f1f8ddd01": {
+      "props": {
+        "Name": "ADC_VH",
+        "Designator": "TP6",
+        "Footprint": "2564a5ceac01ca1d",
+        "Description": "",
+        "Value": "ADC_VH",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_TP",
+        "Unique ID": "0be6588f1f8ddd01",
+        "Channel ID": "$1ie51",
+        "DeviceName": "LV2_TP_ADC_VH",
+        "FootprintName": "LV2_TP",
+        "Device": "73a43c2f36a0dc2e",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "ADC_VH",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "3240194e05d7d4af": {
+      "props": {
+        "Name": "2k",
+        "Designator": "R61",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "2k",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "3240194e05d7d4af",
+        "Channel ID": "$1ie52",
+        "DeviceName": "LV2_R08_2k",
+        "FootprintName": "LV2_R08",
+        "Device": "1dff2fe777ac4a9a",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "IHM",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "VMID",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "a6be42a0c1ca542a": {
+      "props": {
+        "Name": "20k",
+        "Designator": "R62",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "20k",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "a6be42a0c1ca542a",
+        "Channel ID": "$1ie53",
+        "DeviceName": "LV2_R08_20k",
+        "FootprintName": "LV2_R08",
+        "Device": "af71646c5bcc54f0",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "IHM",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "IHO",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "9cf5736cc2ce31cd": {
+      "props": {
+        "Name": "10k",
+        "Designator": "R63",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "10k",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "9cf5736cc2ce31cd",
+        "Channel ID": "$1ie54",
+        "DeviceName": "LV2_R08_10k",
+        "FootprintName": "LV2_R08",
+        "Device": "7aab0c906276e3c5",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "IHS",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "I2O",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "1c8b86e86388be29": {
+      "props": {
+        "Name": "3k3",
+        "Designator": "R65",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "3k3",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "1c8b86e86388be29",
+        "Channel ID": "$1ie55",
+        "DeviceName": "LV2_R08_3k3",
+        "FootprintName": "LV2_R08",
+        "Device": "c3e2881a3d43e546",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "IHO",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "ADC_IH",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "92d63a4be14fcc83": {
+      "props": {
+        "Name": "10n",
+        "Designator": "C63",
+        "Footprint": "3b216628d80d976c",
+        "Description": "",
+        "Value": "10n",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_C08",
+        "Unique ID": "92d63a4be14fcc83",
+        "Channel ID": "$1ie56",
+        "DeviceName": "LV2_C08_10n",
+        "FootprintName": "LV2_C08",
+        "Device": "7496bddccac3d033",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "ADC_IH",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "85f449a4e3314d3d": {
+      "props": {
+        "Name": "ADC_IH",
+        "Designator": "TP7",
+        "Footprint": "2564a5ceac01ca1d",
+        "Description": "",
+        "Value": "ADC_IH",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_TP",
+        "Unique ID": "85f449a4e3314d3d",
+        "Channel ID": "$1ie57",
+        "DeviceName": "LV2_TP_ADC_IH",
+        "FootprintName": "LV2_TP",
+        "Device": "6e84a4c83fd5bb21",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "ADC_IH",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "46de53e91f9d3fbf": {
+      "props": {
+        "Name": "RS8557XF",
+        "Designator": "U4",
+        "Footprint": "9627a163b7fea92b",
+        "Description": "",
+        "Value": "RS8557XF",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_SOT23-5",
+        "Unique ID": "46de53e91f9d3fbf",
+        "Channel ID": "$1ie58",
+        "DeviceName": "LV2_SOT23-5_RS8557XF",
+        "FootprintName": "LV2_SOT23-5",
+        "Device": "cb712e9fdd82bac5",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "VMID",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "HALF",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "VMID",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "5": {
+          "name": "",
+          "number": "5",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "31bef50e8ec80adc": {
+      "props": {
+        "Name": "10k",
+        "Designator": "R1",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "10k",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "31bef50e8ec80adc",
+        "Channel ID": "$1ie61",
+        "DeviceName": "LV2_R08_10k",
+        "FootprintName": "LV2_R08",
+        "Device": "7aab0c906276e3c5",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "HALF",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "1a2f219846e20945": {
+      "props": {
+        "Name": "10k",
+        "Designator": "R2",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "10k",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "1a2f219846e20945",
+        "Channel ID": "$1ie62",
+        "DeviceName": "LV2_R08_10k",
+        "FootprintName": "LV2_R08",
+        "Device": "7aab0c906276e3c5",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "HALF",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "7bef669b601ae657": {
+      "props": {
+        "Name": "1u",
+        "Designator": "C4",
+        "Footprint": "3b216628d80d976c",
+        "Description": "",
+        "Value": "1u",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_C08",
+        "Unique ID": "7bef669b601ae657",
+        "Channel ID": "$1ie60",
+        "DeviceName": "LV2_C08_1u",
+        "FootprintName": "LV2_C08",
+        "Device": "2c9f09c381ea57de",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "HALF",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "d569c9505889020a": {
+      "props": {
+        "Name": "100n",
+        "Designator": "C5",
+        "Footprint": "3b216628d80d976c",
+        "Description": "",
+        "Value": "100n",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_C08",
+        "Unique ID": "d569c9505889020a",
+        "Channel ID": "$1ie59",
+        "DeviceName": "LV2_C08_100n",
+        "FootprintName": "LV2_C08",
+        "Device": "201044f6dece97df",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "c7b17509421a35a1": {
+      "props": {
+        "Name": "VMID",
+        "Designator": "TP8",
+        "Footprint": "2564a5ceac01ca1d",
+        "Description": "",
+        "Value": "VMID",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_TP",
+        "Unique ID": "c7b17509421a35a1",
+        "Channel ID": "$1ie63",
+        "DeviceName": "LV2_TP_VMID",
+        "FootprintName": "LV2_TP",
+        "Device": "d331584314d37629",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "VMID",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "e6aa5ef7af0a59fa": {
+      "props": {
+        "Name": "GND",
+        "Designator": "TP9",
+        "Footprint": "2564a5ceac01ca1d",
+        "Description": "",
+        "Value": "GND",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_TP",
+        "Unique ID": "e6aa5ef7af0a59fa",
+        "Channel ID": "$1ie64",
+        "DeviceName": "LV2_TP_GND",
+        "FootprintName": "LV2_TP",
+        "Device": "13fb0d6a40fe93ea",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "584fde498db255f5": {
+      "props": {
+        "Name": "OLED",
+        "Designator": "J1",
+        "Footprint": "817a5871f4afed13",
+        "Description": "",
+        "Value": "OLED",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_HD4",
+        "Unique ID": "584fde498db255f5",
+        "Channel ID": "$1ie72",
+        "DeviceName": "LV2_HD4_OLED",
+        "FootprintName": "LV2_HD4",
+        "Device": "be8a8f47eb4abc1a",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "SCL",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "SDA",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "a34417159e2d4f45": {
+      "props": {
+        "Name": "UART",
+        "Designator": "J2",
+        "Footprint": "3bf8f5b67ca5d1fe",
+        "Description": "",
+        "Value": "UART",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_HD3",
+        "Unique ID": "a34417159e2d4f45",
+        "Channel ID": "$1ie76",
+        "DeviceName": "LV2_HD3_UART",
+        "FootprintName": "LV2_HD3",
+        "Device": "20081d253242a6b5",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "TX",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "RX",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "dfeab54740f24ae9": {
+      "props": {
+        "Name": "KEY0",
+        "Designator": "J3",
+        "Footprint": "a6f85175d6083c20",
+        "Description": "",
+        "Value": "KEY0",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_HD2",
+        "Unique ID": "dfeab54740f24ae9",
+        "Channel ID": "$1ie80",
+        "DeviceName": "LV2_HD2_KEY0",
+        "FootprintName": "LV2_HD2",
+        "Device": "a7d34ad20010045e",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "KEY0",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "ccf8fdeef6f49e23": {
+      "props": {
+        "Name": "KEY1",
+        "Designator": "J4",
+        "Footprint": "a6f85175d6083c20",
+        "Description": "",
+        "Value": "KEY1",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_HD2",
+        "Unique ID": "ccf8fdeef6f49e23",
+        "Channel ID": "$1ie84",
+        "DeviceName": "LV2_HD2_KEY1",
+        "FootprintName": "LV2_HD2",
+        "Device": "c904a50188d2f550",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "KEY1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "494022341bc6bec2": {
+      "props": {
+        "Name": "4k7",
+        "Designator": "R3",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "4k7",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "494022341bc6bec2",
+        "Channel ID": "$1ie73",
+        "DeviceName": "LV2_R08_4k7",
+        "FootprintName": "LV2_R08",
+        "Device": "23b959d563c8a56b",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "KEY0",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "0f5ebef8fefeb7c6": {
+      "props": {
+        "Name": "4k7",
+        "Designator": "R4",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "4k7",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "0f5ebef8fefeb7c6",
+        "Channel ID": "$1ie77",
+        "DeviceName": "LV2_R08_4k7",
+        "FootprintName": "LV2_R08",
+        "Device": "23b959d563c8a56b",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "KEY1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "6ee3187d3141ea46": {
+      "props": {
+        "Name": "4k7",
+        "Designator": "R5",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "4k7",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "6ee3187d3141ea46",
+        "Channel ID": "$1ie81",
+        "DeviceName": "LV2_R08_4k7",
+        "FootprintName": "LV2_R08",
+        "Device": "23b959d563c8a56b",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "SCL",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "a3de52f98868bc7e": {
+      "props": {
+        "Name": "4k7",
+        "Designator": "R6",
+        "Footprint": "8eca7bcbad98edd6",
+        "Description": "",
+        "Value": "4k7",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_R08",
+        "Unique ID": "a3de52f98868bc7e",
+        "Channel ID": "$1ie85",
+        "DeviceName": "LV2_R08_4k7",
+        "FootprintName": "LV2_R08",
+        "Device": "23b959d563c8a56b",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "SDA",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "62c51143da7fe666": {
+      "props": {
+        "Name": "2S BAT",
+        "Designator": "J6",
+        "Footprint": "673f9271046a162d",
+        "Description": "",
+        "Value": "2S BAT",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_XH2",
+        "Unique ID": "62c51143da7fe666",
+        "Channel ID": "$1ie65",
+        "DeviceName": "LV2_XH2_2S BAT",
+        "FootprintName": "LV2_XH2",
+        "Device": "99bcf4fa60f6b7d4",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "BAT_A",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "BAT_B",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "46fd9806bfde66a6": {
+      "props": {
+        "Name": "Idc LINK",
+        "Designator": "J7",
+        "Footprint": "a6f85175d6083c20",
+        "Description": "",
+        "Value": "Idc LINK",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_HD2",
+        "Unique ID": "46fd9806bfde66a6",
+        "Channel ID": "$1ie67",
+        "DeviceName": "LV2_HD2_Idc LINK",
+        "FootprintName": "LV2_HD2",
+        "Device": "1b27f1ea64c97afc",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "FUSED",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "MEAS",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "59d477d179f39901": {
+      "props": {
+        "Name": "Udc FLOAT",
+        "Designator": "J8",
+        "Footprint": "a6f85175d6083c20",
+        "Description": "",
+        "Value": "Udc FLOAT",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_HD2",
+        "Unique ID": "59d477d179f39901",
+        "Channel ID": "$1ie68",
+        "DeviceName": "LV2_HD2_Udc FLOAT",
+        "FootprintName": "LV2_HD2",
+        "Device": "408044dc1b1d7853",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "MEAS",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "BAT_B",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "83e99331fd0ad3dc": {
+      "props": {
+        "Name": "500m",
+        "Designator": "F1",
+        "Footprint": "4ee2bd8701885834",
+        "Description": "",
+        "Value": "500m",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_F12",
+        "Unique ID": "83e99331fd0ad3dc",
+        "Channel ID": "$1ie66",
+        "DeviceName": "LV2_F12_500m",
+        "FootprintName": "LV2_F12",
+        "Device": "e79676797456e9ac",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "BAT_A",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "FUSED",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "b6b4d37df17742f1": {
+      "props": {
+        "Name": "SS14",
+        "Designator": "D1",
+        "Footprint": "dac0fe650d65669b",
+        "Description": "",
+        "Value": "SS14",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_SMA",
+        "Unique ID": "b6b4d37df17742f1",
+        "Channel ID": "$1ie74",
+        "DeviceName": "LV2_SMA_SS14",
+        "FootprintName": "LV2_SMA",
+        "Device": "382c5a0e555fc266",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "VIN",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "MEAS",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "dfdb8727e60e67ac": {
+      "props": {
+        "Name": "SS14",
+        "Designator": "D2",
+        "Footprint": "dac0fe650d65669b",
+        "Description": "",
+        "Value": "SS14",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_SMA",
+        "Unique ID": "dfdb8727e60e67ac",
+        "Channel ID": "$1ie78",
+        "DeviceName": "LV2_SMA_SS14",
+        "FootprintName": "LV2_SMA",
+        "Device": "382c5a0e555fc266",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "VIN",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "BAT_B",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "58f0479be7269c45": {
+      "props": {
+        "Name": "SS14",
+        "Designator": "D3",
+        "Footprint": "dac0fe650d65669b",
+        "Description": "",
+        "Value": "SS14",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_SMA",
+        "Unique ID": "58f0479be7269c45",
+        "Channel ID": "$1ie82",
+        "DeviceName": "LV2_SMA_SS14",
+        "FootprintName": "LV2_SMA",
+        "Device": "382c5a0e555fc266",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "MEAS",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "56609b12896be2af": {
+      "props": {
+        "Name": "SS14",
+        "Designator": "D4",
+        "Footprint": "dac0fe650d65669b",
+        "Description": "",
+        "Value": "SS14",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_SMA",
+        "Unique ID": "56609b12896be2af",
+        "Channel ID": "$1ie86",
+        "DeviceName": "LV2_SMA_SS14",
+        "FootprintName": "LV2_SMA",
+        "Device": "382c5a0e555fc266",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "BAT_B",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "3acc61a9743afcb7": {
+      "props": {
+        "Name": "LDL1117S50R",
+        "Designator": "U5",
+        "Footprint": "89452c3a73d4e30f",
+        "Description": "",
+        "Value": "LDL1117S50R",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_SOT223",
+        "Unique ID": "3acc61a9743afcb7",
+        "Channel ID": "$1ie69",
+        "DeviceName": "LV2_SOT223_LDL1117S50R",
+        "FootprintName": "LV2_SOT223",
+        "Device": "554246940e795808",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "5V",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "VIN",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "5V",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "8366bf78358187fe": {
+      "props": {
+        "Name": "10u25",
+        "Designator": "C6",
+        "Footprint": "8a73ae344444c0e7",
+        "Description": "",
+        "Value": "10u25",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_C12",
+        "Unique ID": "8366bf78358187fe",
+        "Channel ID": "$1ie70",
+        "DeviceName": "LV2_C12_10u25",
+        "FootprintName": "LV2_C12",
+        "Device": "aad3898873ec310a",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "VIN",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "e40ee4bb7189f449": {
+      "props": {
+        "Name": "10u25",
+        "Designator": "C7",
+        "Footprint": "8a73ae344444c0e7",
+        "Description": "",
+        "Value": "10u25",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_C12",
+        "Unique ID": "e40ee4bb7189f449",
+        "Channel ID": "$1ie71",
+        "DeviceName": "LV2_C12_10u25",
+        "FootprintName": "LV2_C12",
+        "Device": "aad3898873ec310a",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "5V",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "25772305835b20b7": {
+      "props": {
+        "Name": "VIN",
+        "Designator": "TP10",
+        "Footprint": "2564a5ceac01ca1d",
+        "Description": "",
+        "Value": "VIN",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_TP",
+        "Unique ID": "25772305835b20b7",
+        "Channel ID": "$1ie75",
+        "DeviceName": "LV2_TP_VIN",
+        "FootprintName": "LV2_TP",
+        "Device": "daae5f9cfcba0938",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "VIN",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "3331cabeb1715782": {
+      "props": {
+        "Name": "5V",
+        "Designator": "TP11",
+        "Footprint": "2564a5ceac01ca1d",
+        "Description": "",
+        "Value": "5V",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_TP",
+        "Unique ID": "3331cabeb1715782",
+        "Channel ID": "$1ie79",
+        "DeviceName": "LV2_TP_5V",
+        "FootprintName": "LV2_TP",
+        "Device": "bf36663a39327221",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "5V",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "7c3fbc050492bed3": {
+      "props": {
+        "Name": "3V3",
+        "Designator": "TP12",
+        "Footprint": "2564a5ceac01ca1d",
+        "Description": "",
+        "Value": "3V3",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_TP",
+        "Unique ID": "7c3fbc050492bed3",
+        "Channel ID": "$1ie83",
+        "DeviceName": "LV2_TP_3V3",
+        "FootprintName": "LV2_TP",
+        "Device": "1a822a7e3f2da690",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "1331ad237d9e1fb4": {
+      "props": {
+        "Name": "GND",
+        "Designator": "TP13",
+        "Footprint": "2564a5ceac01ca1d",
+        "Description": "",
+        "Value": "GND",
+        "UserDocLink": "~",
+        "Add into BOM": "yes",
+        "Origin Footprint": "LV2_TP",
+        "Unique ID": "1331ad237d9e1fb4",
+        "Channel ID": "$1ie87",
+        "DeviceName": "LV2_TP_GND",
+        "FootprintName": "LV2_TP",
+        "Device": "13fb0d6a40fe93ea",
+        "Group ID": "",
+        "Reuse Block": "",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    }
+  },
+  "designRule": {
+    "trackPhysics": {
+      "copperThickness1oz": {
+        "name": "copperThickness1oz",
+        "isDefault": true,
+        "unit": "mm",
+        "strokeValue": {
+          "1": {
+            "default": 0.254,
+            "min": 0.127,
+            "max": 2.54
+          }
+        }
+      }
+    },
+    "netRule": {
+      "3V3": {
+        "net": "3V3",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "5V": {
+        "net": "5V",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "ADC_I1": {
+        "net": "ADC_I1",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "ADC_I2": {
+        "net": "ADC_I2",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "ADC_IH": {
+        "net": "ADC_IH",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "ADC_V1": {
+        "net": "ADC_V1",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "ADC_V2": {
+        "net": "ADC_V2",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "ADC_VH": {
+        "net": "ADC_VH",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "BAT_A": {
+        "net": "BAT_A",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "BAT_B": {
+        "net": "BAT_B",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "FUSED": {
+        "net": "FUSED",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "GND": {
+        "net": "GND",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "HALF": {
+        "net": "HALF",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "I1M": {
+        "net": "I1M",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "I1N": {
+        "net": "I1N",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "I1O": {
+        "net": "I1O",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "I1P": {
+        "net": "I1P",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "I1S": {
+        "net": "I1S",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "I2M": {
+        "net": "I2M",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "I2N": {
+        "net": "I2N",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "I2O": {
+        "net": "I2O",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "I2P": {
+        "net": "I2P",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "I2S": {
+        "net": "I2S",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "IHM": {
+        "net": "IHM",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "IHO": {
+        "net": "IHO",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "IHS": {
+        "net": "IHS",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "KEY0": {
+        "net": "KEY0",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "KEY1": {
+        "net": "KEY1",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "MEAS": {
+        "net": "MEAS",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "NRST": {
+        "net": "NRST",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "RX": {
+        "net": "RX",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "SCL": {
+        "net": "SCL",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "SDA": {
+        "net": "SDA",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "TX": {
+        "net": "TX",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "V1M": {
+        "net": "V1M",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "V1N": {
+        "net": "V1N",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "V1O": {
+        "net": "V1O",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "V1P": {
+        "net": "V1P",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "V1S": {
+        "net": "V1S",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "V2M": {
+        "net": "V2M",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "V2N": {
+        "net": "V2N",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "V2O": {
+        "net": "V2O",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "V2P": {
+        "net": "V2P",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "V2S": {
+        "net": "V2S",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "VHM": {
+        "net": "VHM",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "VHO": {
+        "net": "VHO",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "VHS": {
+        "net": "VHS",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "VIN": {
+        "net": "VIN",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "VMID": {
+        "net": "VMID",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      }
+    }
+  },
+  "netClass": {},
+  "equalLengthNetGroup": {},
+  "differentialPair": {},
+  "differentialPairGroups": {}
+}
