@@ -1,0 +1,3 @@
+# Preserve the original EDA bytes and exported reports across checkouts.
+LV2R/** -text
+LV2R_docs/** -text
