@@ -2,7 +2,7 @@
 
 > TI Cup 2026 Campus Qualifier · Problem B
 
-**弱电板当前版本为 [LV2R](01_hardware/pcb_lv2r/README.md)。** 已完成工程文件检查，实物试装、整机标定和功率分析仪比测待做。早期 [弱电板 V1.1](01_hardware/pcb_lv/README.md) 及其 [BOM](01_hardware/bom_lv/) 保留在原目录。
+**弱电板当前版本为 [LV2R](01_hardware/pcb/weak_LV2R/README.md)。** 已完成工程文件检查，实物试装、整机标定和功率分析仪比测待做。早期 [弱电板 V1.1](01_hardware/pcb/weak_V1.1/README.md) 及其 [BOM](01_hardware/pcb/weak_V1.1/bom_lv/) 收在同一版本目录。
 
 ## 1. 项目目标
 
@@ -16,21 +16,21 @@
 
 以上为设计目标，验收以原题原文和指定的参考功率分析仪为准。
 
-### 弱电板资料
+### [PCB 版本索引](01_hardware/pcb/README.md) · 当前弱电板资料
 
 | 用途 | 文件 |
 | --- | --- |
-| 打开工程 | [嘉立创 EDA 专业版工程目录](01_hardware/pcb_lv2r/LV2R/) · [打开方法和版本说明](01_hardware/pcb_lv2r/README.md) |
-| 查看设计 | [原理图](01_hardware/pcb_lv2r/LV2R_docs/Schematic.png) · [PCB 顶层](01_hardware/pcb_lv2r/LV2R_docs/PCB.png) · [底层](01_hardware/pcb_lv2r/LV2R_docs/Bottom.png) |
-| 装配与联调 | [装配表](01_hardware/pcb_lv2r/LV2R_docs/Assembly.md) · [BOM](01_hardware/pcb_lv2r/LV2R_docs/BOM.csv) · [引脚表](01_hardware/pcb_lv2r/LV2R_docs/Pins.csv) |
-| 设计复核 | [布线与 DRC](01_hardware/pcb_lv2r/LV2R_docs/README.md) · [电路核算](01_hardware/pcb_lv2r/LV2R_docs/Analog.md) · [验证与验收计划](01_hardware/pcb_lv2r/LV2R_docs/Acceptance.md) |
+| 打开工程 | [嘉立创 EDA 专业版工程目录](01_hardware/pcb/weak_LV2R/LV2R/) · [打开方法和版本说明](01_hardware/pcb/weak_LV2R/README.md) |
+| 查看设计 | [原理图](01_hardware/pcb/weak_LV2R/LV2R_docs/Schematic.png) · [PCB 顶层](01_hardware/pcb/weak_LV2R/LV2R_docs/PCB.png) · [底层](01_hardware/pcb/weak_LV2R/LV2R_docs/Bottom.png) |
+| 装配与联调 | [装配表](01_hardware/pcb/weak_LV2R/LV2R_docs/Assembly.md) · [BOM](01_hardware/pcb/weak_LV2R/LV2R_docs/BOM.csv) · [引脚表](01_hardware/pcb/weak_LV2R/LV2R_docs/Pins.csv) |
+| 设计复核 | [布线与 DRC](01_hardware/pcb/weak_LV2R/LV2R_docs/README.md) · [电路核算](01_hardware/pcb/weak_LV2R/LV2R_docs/Analog.md) · [验证与验收计划](01_hardware/pcb/weak_LV2R/LV2R_docs/Acceptance.md) |
 
 ## 2. 目录结构
 
 | 目录 | 用途 | 关键交付物 |
 | --- | --- | --- |
 | `00_docs/` | 赛题、数据手册、参考标准 | 题目、评分标准、芯片手册、国标 |
-| `01_hardware/` | 原理图、PCB、BOM、互感器与调理电路 | 打样文件、BOM、设计计算书 |
+| [`01_hardware/`](01_hardware/README.md) | 原理图、PCB、BOM、互感器与调理电路 | 打样文件、BOM、设计计算书 |
 | `02_firmware/` | MCU 程序、ADC 采样、显示、按键 | 可编译工程、发布固件 |
 | `03_algorithms/` | DFT/FFT、THD、相位补偿、功率计算 | 算法实现 + 公式推导 |
 | `04_test/` | 测试记录、校准数据、误差分析 | 原始数据、误差报告 |

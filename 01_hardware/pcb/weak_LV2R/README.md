@@ -1,6 +1,6 @@
 # LV2R · 单相功率分析仪弱电板
 
-[项目首页](../../README.md) · [弱电板 V1.1](../pcb_lv/README.md) · [本版复核报告](LV2R_docs/README.md)
+[项目首页](../../../README.md) · [全部 PCB 版本](../README.md) · [弱电板 V1.1](../weak_V1.1/README.md) · [本版复核报告](LV2R_docs/README.md)
 
 **设计复核版，尚未制板或实测。** 板框 100 × 80 mm，双层。J5p 只接隔离且已接好负载的差分小信号。各对额定 0.200 Vrms，峰值上限 0.600 V。接线前请核对[接口与输入条件](LV2R_docs/Analog.md)和[引脚表](LV2R_docs/Pins.csv)。
 

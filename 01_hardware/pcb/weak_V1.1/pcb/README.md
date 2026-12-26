@@ -36,7 +36,7 @@ B 题《单相功率分析仪》两块板方案中的**低压板**，按《PCB �
 ## 生成（幂等，可重跑）
 
 ```bash
-cd 01_hardware/pcb_lv/gen
+cd 01_hardware/pcb/weak_V1.1/pcb/gen
 python pcb_fab.py        # 布线 + DRC（含孔到孔/铜到板边）+ Gerber + 渲染 + BOM
 python gen_sch.py        # 原理图 SVG/HTML
 python gen_kicad.py      # KiCad 工程 + 导入 zip
