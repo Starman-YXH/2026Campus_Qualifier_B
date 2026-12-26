@@ -6,7 +6,7 @@
 
 **本版供设计复核。** 本机嘉立创 EDA 专业版 4.1.128 重开检查的原理图为 0 条，PCB 为 0 项违规、0 项规则执行失败。尚未制板、试装、通电或用参考功率分析仪比测。不能据此判定实物精度、噪声、功耗或隔离合格。
 
-[交互对照，下载后在浏览器打开，默认查看 TP8](Compare.html)　·　[顶层](PCB.png)　·　[底层](Bottom.png)　·　[原理图](Schematic.png)　·　[最终 DRC](../03_data/DRC.json)
+[交互对照，下载后在浏览器打开，默认查看 TP8](Compare.html)　·　[顶层](../01_project/PCB.png)　·　[底层](../01_project/Bottom.png)　·　[原理图](../01_project/Schematic.png)　·　[最终 DRC](../03_data/DRC.json)
 
 ## 本次入库复核
 
@@ -52,7 +52,7 @@ KEY1 保留 [L415、L416 两条短线](../03_data/routing/LV2R_Segments.csv)，�
 
 - 节点位置和方向见 [旧版](../03_data/history/LV2_Angles.csv) 与 [新版](../03_data/routing/LV2R_Angles.csv)。原始线段见 [旧版](../03_data/history/LV2_Segments.csv) 与 [新版](../03_data/routing/LV2R_Segments.csv)。
 - 分网长度与过孔见 [旧版](../03_data/history/LV2_Nets.csv) 与 [新版](../03_data/routing/LV2R_Nets.csv)。对层地铜投影见 [旧版](../03_data/history/LV2_Return.csv) 与 [新版](../03_data/routing/LV2R_Return.csv)。汇总与文件指纹见 [Audit.json](../03_data/Audit.json)。
-- [交互页](Compare.html) 用工程坐标显示焊盘、线段、过孔和节点类别。它省略了铺铜、阻焊与丝印，正式工程和[专业版顶层图](PCB.png)、[底层图](Bottom.png)保留这些图层。交互页脚本已检查网络、图层与视区切换逻辑，未做用户浏览器实机兼容测试。
+- [交互页](Compare.html) 用工程坐标显示焊盘、线段、过孔和节点类别。它省略了铺铜、阻焊与丝印，正式工程和[专业版顶层图](../01_project/PCB.png)、[底层图](../01_project/Bottom.png)保留这些图层。交互页脚本已检查网络、图层与视区切换逻辑，未做用户浏览器实机兼容测试。
 
 ## 布线取舍与剩余风险
 
@@ -72,7 +72,7 @@ KEY1 保留 [L415、L416 两条短线](../03_data/routing/LV2R_Segments.csv)，�
 |引脚与 BOM|[原理图网表](../03_data/circuit/schNet.json)、[PCB 网表](../03_data/circuit/pcbNet.json)与原板逐脚匹配，共 87 个实例、233 个脚、49 个命名网、23 个 NC。原生 BOM 与 LV2 一致。|
 |走线与铜层|[逐段反查](../03_data/cam/CAM_segments.csv) 在导出的铜层中匹配到顶层 341 段、底层 78 段的起止点、层别和线宽。此项不覆盖整幅铜区布尔运算的等价性。|
 |焊盘与孔|[焊盘反查](../03_data/cam/GerberPads.csv)、[逐孔表](../03_data/cam/DrillAudit.csv)、[过孔与丝印](../03_data/cam/ViaCheck.csv)、[CAM 摘要](../03_data/cam/CAM_check.json)。插件孔 67 个、过孔 65 个。标称孔径和中心匹配，过孔未开阻焊窗。最小孔壁间距 0.831 mm，孔壁距板边最小 2.80 mm。|
-|导出与装配|[Gerber 与钻孔，仅供复核](../03_data/cam/LV2R_Gerber_REVIEW_ONLY.zip) · [封装及孔公差](Mechanical.md) · [1∶1 试配纸样](Fit.html) · [装配表](Assembly.md) · [采购 BOM](../03_data/BOM.csv) · [原生 BOM](../03_data/EDA_BOM.csv) · [逐脚表](../03_data/Pins.csv)|
+|导出与装配|[Gerber 与钻孔，仅供复核](../03_data/cam/LV2R_Gerber_REVIEW_ONLY.zip) · [封装及孔公差](Mechanical.md) · [1∶1 试配纸样](../01_project/Fit.html) · [装配表](../01_project/Assembly.md) · [采购 BOM](../03_data/BOM.csv) · [原生 BOM](../03_data/EDA_BOM.csv) · [逐脚表](../03_data/Pins.csv)|
 
 [电路与误差预算](Analog.md) 和 [低压验证、标定与验收计划](Acceptance.md) 沿用原设计依据。根据重开后网表重新计算了 [96 行理想小信号响应](../03_data/circuit/Ideal_AC.csv)。该计算没有模拟布线寄生、供电噪声、互感器或 ADC 的真实误差。器件资料及采购链接沿用原工程记录，本轮没有重新询价或确认实物。
 

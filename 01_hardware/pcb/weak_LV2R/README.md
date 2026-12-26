@@ -10,16 +10,16 @@
 2. 用嘉立创 EDA 专业版打开 [LV2R/LV2R.eprj3](LV2R/LV2R.eprj3)。工程由专业版 4.1.128 复核。单独下载索引文件无法打开完整工程。
 3. 在工程树中打开 [原理图](LV2R/sch/LV2R/LV2R.esch2) 或 [PCB](LV2R/pcb/LV2R.epcb2)。板上仍有 v2.0 字样，请按目录区分版本。V1.1 的线束和物料表请勿直接套用。
 
-[![LV2R 顶层预览](LV2R_docs/PCB.png)](LV2R_docs/PCB.png)
+[![LV2R 顶层预览](01_project/PCB.png)](01_project/PCB.png)
 
-[底层预览](LV2R_docs/Bottom.png) · [原理图预览](LV2R_docs/Schematic.png) · [LV2 与 LV2R 布线对照](LV2R_docs/Compare.html)
+[底层预览](01_project/Bottom.png) · [原理图预览](01_project/Schematic.png) · [LV2 与 LV2R 布线对照](LV2R_docs/Compare.html)
 
 ## 装配和复核
 
 | 任务 | 资料 |
 | --- | --- |
-| 选料与装配 | [装配表及采购链接](LV2R_docs/Assembly.md) · [采购 BOM](03_data/BOM.csv) · [EDA 原生 BOM](03_data/EDA_BOM.csv) |
-| 核对孔径与尺寸 | [封装依据和公差](LV2R_docs/Mechanical.md) · [逐孔数据](03_data/cam/DrillAudit.csv) · [1∶1 试配纸样](LV2R_docs/Fit.html) |
+| 选料与装配 | [装配表及采购链接](01_project/Assembly.md) · [采购 BOM](03_data/BOM.csv) · [EDA 原生 BOM](03_data/EDA_BOM.csv) |
+| 核对孔径与尺寸 | [封装依据和公差](LV2R_docs/Mechanical.md) · [逐孔数据](03_data/cam/DrillAudit.csv) · [1∶1 试配纸样](01_project/Fit.html) |
 | 检查电路与量程 | [设计预算](LV2R_docs/Analog.md) · [理想小信号计算](03_data/circuit/Ideal_AC.csv) |
 | 检查制造数据 | [重开后 DRC](03_data/DRC.json) · [CAM 复核](03_data/cam/CAM_check.json) · [Gerber 和钻孔，仅供复核](03_data/cam/LV2R_Gerber_REVIEW_ONLY.zip) |
 | 低压联调与标定 | [验收计划](LV2R_docs/Acceptance.md) · [空白记录表](03_data/TestLog.csv) |

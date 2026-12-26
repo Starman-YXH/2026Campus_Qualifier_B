@@ -17,7 +17,7 @@
 
 ## 当前版常用入口
 
-[PCB 顶层](weak_LV2R/LV2R_docs/PCB.png) · [底层](weak_LV2R/LV2R_docs/Bottom.png) · [原理图](weak_LV2R/LV2R_docs/Schematic.png) · [装配表](weak_LV2R/LV2R_docs/Assembly.md) · [引脚表](weak_LV2R/03_data/Pins.csv) · [验收计划](weak_LV2R/LV2R_docs/Acceptance.md)
+[PCB 顶层](weak_LV2R/01_project/PCB.png) · [底层](weak_LV2R/01_project/Bottom.png) · [原理图](weak_LV2R/01_project/Schematic.png) · [装配表](weak_LV2R/01_project/Assembly.md) · [引脚表](weak_LV2R/03_data/Pins.csv) · [验收计划](weak_LV2R/LV2R_docs/Acceptance.md)
 
 ---
 
